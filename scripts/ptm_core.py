@@ -41,6 +41,7 @@ KD_SCHEMA = "paths-to-modernity-knowledge-debt-v1"
 SCRIPTS_SCHEMA = "paths-to-modernity-scripts-graph-v1"
 EVAL_SCHEMA = "paths-to-modernity-evaluation-v1"
 VERIFICATION_SCHEMA = "paths-to-modernity-verification-receipt-v1"
+SYNTHESIS_SCHEMA = "paths-to-modernity-synthesis-v1"
 
 INTENT_STATUSES = {"exploring", "clarified", "crystallized", "reopened", "superseded"}
 SPEC_STATUSES = {"draft", "enforced", "deprecated", "superseded"}
@@ -63,6 +64,14 @@ EVAL_REVIEWER_MODES = {
     "joint",
     "legacy",
 }
+SYNTHESIS_KINDS = {
+    "stage_milestone",
+    "topic_synthesis",
+    "kd_reckoning",
+    "epistemic_pivot",
+}
+SYNTHESIS_STATUSES = {"draft", "endorsed", "superseded"}
+SYNTHESIS_TRIGGERS = {"user_directed", "milestone_boundary", "kd_reckoning"}
 TRIAGE_MODES = {
     "understood_agreed",
     "not_understood_prototype",
@@ -75,6 +84,8 @@ SPEC_ID_RE = re.compile(r"^SPEC-\d{3}$")
 KD_ID_RE = re.compile(r"^KD-\d{3}$")
 PLAN_ID_RE = re.compile(r"^(LT|MT|ST|WP)-\d{3}$")
 EVAL_ID_RE = re.compile(r"^EVAL-\d{3}$")
+SYNTHESIS_ID_RE = re.compile(r"^SYN-\d{3}$")
+THREAD_ID_RE = re.compile(r"^THR-\d{3}$")
 
 IGNORED_DIRS = {
     ".git",
@@ -1797,6 +1808,7 @@ def load_all_federated_graphs(repo_root: Path) -> dict[str, Any]:
     specs, spec_edges = load_spec_graph(repo_root)
     kds, kd_edges = load_knowledge_debt_graph(repo_root)
     evals = load_evaluations(repo_root)
+    syntheses = load_syntheses(repo_root)
 
     plan_payload: dict[str, Any] = {"nodes": [], "edges": []}
     plan_root = repo_root / "_aiHumanInteract" / "plan"
@@ -1873,6 +1885,13 @@ def load_all_federated_graphs(repo_root: Path) -> dict[str, Any]:
         for k in sorted(specs)
     ]
     plan_node_dicts = [dict(n) for n in plan_payload.get("nodes", [])]
+    kd_node_dicts = [
+        {
+            **kds[k].as_payload(),
+            "impact_preview": compute_kd_rejection_impact(repo_root, k),
+        }
+        for k in sorted(kds)
+    ]
     script_node_dicts = [dict(n) for n in scripts_payload.get("nodes", [])]
 
     verification_report = attach_verification_and_evaluations(
@@ -1882,6 +1901,16 @@ def load_all_federated_graphs(repo_root: Path) -> dict[str, Any]:
         plan_nodes=plan_node_dicts,
         script_nodes=script_node_dicts,
         script_edges=scripts_payload.get("edges", []),
+        evaluations=evals,
+    )
+
+    syntheses_payload = attach_syntheses_to_federated(
+        syntheses=syntheses,
+        intent_nodes=intent_node_dicts,
+        spec_nodes=spec_node_dicts,
+        plan_nodes=plan_node_dicts,
+        kd_nodes=kd_node_dicts,
+        script_nodes=script_node_dicts,
         evaluations=evals,
     )
 
@@ -1899,13 +1928,7 @@ def load_all_federated_graphs(repo_root: Path) -> dict[str, Any]:
             "nodes": plan_node_dicts,
         },
         "knowledge_debt": {
-            "nodes": [
-                {
-                    **kds[k].as_payload(),
-                    "impact_preview": compute_kd_rejection_impact(repo_root, k),
-                }
-                for k in sorted(kds)
-            ],
+            "nodes": kd_node_dicts,
             "edges": kd_edges,
         },
         "scripts": {
@@ -1917,6 +1940,7 @@ def load_all_federated_graphs(repo_root: Path) -> dict[str, Any]:
             "node_count": len(evals),
             "nodes": [evals[k].as_payload() for k in sorted(evals)],
         },
+        "syntheses": syntheses_payload,
         "verification_report": verification_report,
         "cross_edges": cross_edges,
     }
@@ -2746,3 +2770,413 @@ def build_evaluation_views(repo_root: Path) -> dict[str, Any]:
             json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
     return payload
+
+
+# ============================================================================
+# 5. STAGE & TOPIC SYNTHESIS CHRONICLES (SYN-### · 认知结晶 / 阶段志)
+# ============================================================================
+
+
+@dataclass(frozen=True)
+class SynthesisNode:
+    syn_id: str
+    title: str
+    kind: str
+    status: str
+    trigger_mode: str
+    user_prompt: str | None
+    updated: str
+    endorsed_date: str | None
+    endorsement_note: str | None
+    summary: str
+    origin_question: str
+    pivotal_shifts: tuple[str, ...]
+    crystallized_conclusions: tuple[str, ...]
+    open_horizons: tuple[str, ...]
+    intent_refs: tuple[str, ...]
+    spec_refs: tuple[str, ...]
+    plan_refs: tuple[str, ...]
+    resolved_kd_refs: tuple[str, ...]
+    open_kd_refs: tuple[str, ...]
+    eval_refs: tuple[str, ...]
+    script_refs: tuple[str, ...]
+    thread_refs: tuple[str, ...]
+    supersedes: tuple[str, ...]
+    source: str
+    body: str
+
+    def as_payload(self) -> dict[str, Any]:
+        return {
+            "schema_version": SYNTHESIS_SCHEMA,
+            "id": self.syn_id,
+            "title": self.title,
+            "kind": self.kind,
+            "status": self.status,
+            "trigger_mode": self.trigger_mode,
+            "user_prompt": self.user_prompt,
+            "updated": self.updated,
+            "endorsed_date": self.endorsed_date,
+            "endorsement_note": self.endorsement_note,
+            "summary": self.summary,
+            "origin_question": self.origin_question,
+            "pivotal_shifts": list(self.pivotal_shifts),
+            "crystallized_conclusions": list(self.crystallized_conclusions),
+            "open_horizons": list(self.open_horizons),
+            "intent_refs": list(self.intent_refs),
+            "spec_refs": list(self.spec_refs),
+            "plan_refs": list(self.plan_refs),
+            "resolved_kd_refs": list(self.resolved_kd_refs),
+            "open_kd_refs": list(self.open_kd_refs),
+            "eval_refs": list(self.eval_refs),
+            "script_refs": list(self.script_refs),
+            "thread_refs": list(self.thread_refs),
+            "supersedes": list(self.supersedes),
+            "source": self.source,
+            "body": self.body,
+        }
+
+
+def load_syntheses(repo_root: Path) -> dict[str, SynthesisNode]:
+    """Load `_aiHumanInteract/syntheses/SYN-*.md` (or `syntheses/nodes/SYN-*.md`)."""
+    repo_root = repo_root.resolve()
+    syn_root = repo_root / "_aiHumanInteract" / "syntheses"
+    if not syn_root.is_dir():
+        return {}
+
+    candidate_files: list[Path] = sorted(syn_root.glob("*.md"))
+    nodes_subdir = syn_root / "nodes"
+    if nodes_subdir.is_dir():
+        candidate_files.extend(sorted(nodes_subdir.glob("*.md")))
+
+    nodes: dict[str, SynthesisNode] = {}
+    for path in candidate_files:
+        if path.name.lower() == "readme.md":
+            continue
+        rel = path.relative_to(repo_root).as_posix()
+        meta, body = parse_front_matter(path)
+        schema_ver = meta.get("schema_version")
+        if schema_ver is not None and str(schema_ver).strip() != SYNTHESIS_SCHEMA:
+            raise PtmGraphError(
+                f"{rel}: unsupported schema_version {schema_ver!r} (expected {SYNTHESIS_SCHEMA!r})"
+            )
+        sid = str(meta.get("id", "")).strip()
+        if not SYNTHESIS_ID_RE.fullmatch(sid):
+            raise PtmGraphError(f"{rel}: invalid synthesis ID {sid!r} (expected SYN-###)")
+        if path.stem != sid:
+            raise PtmGraphError(f"{rel}: filename must match {sid}.md")
+        if sid in nodes:
+            raise PtmGraphError(f"{rel}: duplicate synthesis ID {sid!r}")
+
+        title = str(meta.get("title", "")).strip()
+        if not title:
+            raise PtmGraphError(f"{rel}: title must be non-empty")
+
+        kind = str(meta.get("kind", "stage_milestone")).strip()
+        if kind not in SYNTHESIS_KINDS:
+            raise PtmGraphError(
+                f"{rel}: invalid kind {kind!r} (expected {sorted(SYNTHESIS_KINDS)})"
+            )
+
+        status = str(meta.get("status", "draft")).strip()
+        if status not in SYNTHESIS_STATUSES:
+            raise PtmGraphError(
+                f"{rel}: invalid status {status!r} (expected {sorted(SYNTHESIS_STATUSES)})"
+            )
+
+        trigger_mode = str(meta.get("trigger_mode", "milestone_boundary")).strip()
+        if trigger_mode not in SYNTHESIS_TRIGGERS:
+            raise PtmGraphError(
+                f"{rel}: invalid trigger_mode {trigger_mode!r} (expected {sorted(SYNTHESIS_TRIGGERS)})"
+            )
+
+        raw_prompt = meta.get("user_prompt")
+        user_prompt = str(raw_prompt).strip() if raw_prompt else None
+        updated = _check_iso_date(meta.get("updated"), rel)
+
+        raw_end_date = meta.get("endorsed_date")
+        endorsed_date = _check_iso_date(raw_end_date, rel) if raw_end_date else None
+        raw_end_note = meta.get("endorsement_note")
+        endorsement_note = str(raw_end_note).strip() if raw_end_note else None
+
+        summary = str(meta.get("summary", "")).strip()
+        if not summary:
+            raise PtmGraphError(f"{rel}: summary must be non-empty")
+
+        origin_question = str(meta.get("origin_question", "")).strip()
+
+        def _str_list(key: str, pattern: re.Pattern[str] | None = None) -> tuple[str, ...]:
+            raw = meta.get(key, [])
+            if not isinstance(raw, list):
+                raise PtmGraphError(f"{rel}: {key} must be a list")
+            deduped: list[str] = []
+            for x in raw:
+                item = str(x).strip()
+                if not item:
+                    continue
+                if pattern and not pattern.fullmatch(item):
+                    raise PtmGraphError(f"{rel}: invalid ID {item!r} in {key}")
+                if item not in deduped:
+                    deduped.append(item)
+            return tuple(deduped)
+
+        resolved_kds = _str_list("resolved_kd_refs", KD_ID_RE)
+        open_kds = _str_list("open_kd_refs", KD_ID_RE)
+        overlap_kds = set(resolved_kds) & set(open_kds)
+        if overlap_kds:
+            raise PtmGraphError(
+                f"{rel}: KD bookmark(s) {sorted(overlap_kds)} cannot appear in both resolved_kd_refs and open_kd_refs"
+            )
+
+        supersedes = _str_list("supersedes", SYNTHESIS_ID_RE)
+        if sid in supersedes:
+            raise PtmGraphError(f"{rel}: {sid} cannot supersede itself")
+
+        nodes[sid] = SynthesisNode(
+            syn_id=sid,
+            title=title,
+            kind=kind,
+            status=status,
+            trigger_mode=trigger_mode,
+            user_prompt=user_prompt,
+            updated=updated,
+            endorsed_date=endorsed_date,
+            endorsement_note=endorsement_note,
+            summary=summary,
+            origin_question=origin_question,
+            pivotal_shifts=_str_list("pivotal_shifts"),
+            crystallized_conclusions=_str_list("crystallized_conclusions"),
+            open_horizons=_str_list("open_horizons"),
+            intent_refs=_str_list("intent_refs", INTENT_ID_RE),
+            spec_refs=_str_list("spec_refs", SPEC_ID_RE),
+            plan_refs=_str_list("plan_refs", PLAN_ID_RE),
+            resolved_kd_refs=resolved_kds,
+            open_kd_refs=open_kds,
+            eval_refs=_str_list("eval_refs", EVAL_ID_RE),
+            script_refs=_str_list("script_refs"),
+            thread_refs=_str_list("thread_refs", THREAD_ID_RE),
+            supersedes=supersedes,
+            source=rel,
+            body=body,
+        )
+
+    for sid, snode in nodes.items():
+        for sup_id in snode.supersedes:
+            if sup_id not in nodes:
+                raise PtmGraphError(
+                    f"{snode.source}: supersedes references unknown synthesis {sup_id!r}"
+                )
+    return nodes
+
+
+def attach_syntheses_to_federated(
+    *,
+    syntheses: Mapping[str, SynthesisNode],
+    intent_nodes: list[dict[str, Any]],
+    spec_nodes: list[dict[str, Any]],
+    plan_nodes: list[dict[str, Any]],
+    kd_nodes: list[dict[str, Any]],
+    script_nodes: list[dict[str, Any]],
+    evaluations: Mapping[str, EvaluationNode],
+) -> dict[str, Any]:
+    """Validate synthesis cross-graph citations, compute live KD reckoning, and bind reverse pointers."""
+    intent_by_id = {n["id"]: n for n in intent_nodes}
+    spec_by_id = {n["id"]: n for n in spec_nodes}
+    plan_by_id = {n["id"]: n for n in plan_nodes}
+    kd_by_id = {n["id"]: n for n in kd_nodes}
+
+    superseded_by_map: dict[str, list[str]] = defaultdict(list)
+    for sid, snode in sorted(syntheses.items()):
+        for old_id in snode.supersedes:
+            superseded_by_map[old_id].append(sid)
+
+    syns_by_target: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
+    enriched_nodes: list[dict[str, Any]] = []
+
+    for sid in sorted(syntheses):
+        syn = syntheses[sid]
+        for iid in syn.intent_refs:
+            if intent_by_id and iid not in intent_by_id:
+                raise PtmGraphError(f"{syn.source}: intent_refs references unknown {iid!r}")
+        for spid in syn.spec_refs:
+            if spec_by_id and spid not in spec_by_id:
+                raise PtmGraphError(f"{syn.source}: spec_refs references unknown {spid!r}")
+        for pid in syn.plan_refs:
+            if plan_by_id and pid not in plan_by_id:
+                raise PtmGraphError(f"{syn.source}: plan_refs references unknown {pid!r}")
+        for eid in syn.eval_refs:
+            if evaluations and eid not in evaluations:
+                raise PtmGraphError(f"{syn.source}: eval_refs references unknown {eid!r}")
+
+        resolved_debts: list[dict[str, Any]] = []
+        open_debts: list[dict[str, Any]] = []
+        drift_warnings: list[str] = []
+
+        for kid in syn.resolved_kd_refs:
+            if kd_by_id and kid not in kd_by_id:
+                raise PtmGraphError(f"{syn.source}: resolved_kd_refs references unknown {kid!r}")
+            kn = kd_by_id.get(kid)
+            if kn:
+                if kn["status"] == "open":
+                    drift_warnings.append(
+                        f"{kid} 在阶段志中列为已清偿，但当前书签状态仍为 open"
+                    )
+                resolved_debts.append(
+                    {
+                        "id": kid,
+                        "term": kn["term"],
+                        "status": kn["status"],
+                        "resolution_note": kn.get("resolution_note"),
+                        "counterproposal": kn.get("counterproposal"),
+                    }
+                )
+            else:
+                resolved_debts.append({"id": kid, "term": kid, "status": "unknown"})
+
+        for kid in syn.open_kd_refs:
+            if kd_by_id and kid not in kd_by_id:
+                raise PtmGraphError(f"{syn.source}: open_kd_refs references unknown {kid!r}")
+            kn = kd_by_id.get(kid)
+            if kn:
+                if kn["status"] != "open":
+                    drift_warnings.append(
+                        f"{kid} 在阶段志中列为未决边界，但现已清偿为 {kn['status']}"
+                    )
+                open_debts.append(
+                    {
+                        "id": kid,
+                        "term": kn["term"],
+                        "status": kn["status"],
+                        "revisit_when": kn.get("revisit_when"),
+                    }
+                )
+            else:
+                open_debts.append({"id": kid, "term": kid, "status": "open"})
+
+        payload = syn.as_payload()
+        payload["superseded_by"] = sorted(superseded_by_map.get(sid, []))
+        payload["debt_reckoning"] = {
+            "resolved_count": len(resolved_debts),
+            "open_count": len(open_debts),
+            "resolved_debts": resolved_debts,
+            "open_debts": open_debts,
+            "drift_warnings": drift_warnings,
+        }
+        enriched_nodes.append(payload)
+
+        brief = {
+            "id": syn.syn_id,
+            "title": syn.title,
+            "kind": syn.kind,
+            "status": syn.status,
+            "trigger_mode": syn.trigger_mode,
+            "user_prompt": syn.user_prompt,
+            "updated": syn.updated,
+            "summary": syn.summary,
+            "pivotal_shifts": list(syn.pivotal_shifts[:2]),
+        }
+        for iid in syn.intent_refs:
+            syns_by_target[iid][sid] = brief
+        for spid in syn.spec_refs:
+            syns_by_target[spid][sid] = brief
+        for pid in syn.plan_refs:
+            syns_by_target[pid][sid] = brief
+        for kid in (*syn.resolved_kd_refs, *syn.open_kd_refs):
+            syns_by_target[kid][sid] = brief
+        for srel in syn.script_refs:
+            syns_by_target[f"SCR:{srel}"][sid] = brief
+
+    for group in (intent_nodes, spec_nodes, plan_nodes, kd_nodes, script_nodes):
+        for n in group:
+            nid = n["id"]
+            n["syntheses"] = [
+                syns_by_target[nid][k] for k in sorted(syns_by_target.get(nid, ()))
+            ]
+
+    return {
+        "schema_version": SYNTHESIS_SCHEMA,
+        "node_count": len(enriched_nodes),
+        "endorsed_count": sum(1 for x in enriched_nodes if x["status"] == "endorsed"),
+        "draft_count": sum(1 for x in enriched_nodes if x["status"] == "draft"),
+        "superseded_count": sum(1 for x in enriched_nodes if x["status"] == "superseded"),
+        "source_of_truth": ["_aiHumanInteract/syntheses/SYN-*.md"],
+        "nodes": enriched_nodes,
+    }
+
+
+def build_synthesis_views(repo_root: Path) -> dict[str, Any]:
+    """Validate syntheses and write `_aiHumanInteract/syntheses/structure/index.json` if present."""
+    repo_root = repo_root.resolve()
+    federated = load_all_federated_graphs(repo_root)
+    payload = dict(federated.get("syntheses") or {})
+    if payload.get("node_count", 0) > 0 or (repo_root / "_aiHumanInteract" / "syntheses").is_dir():
+        struct_dir = repo_root / "_aiHumanInteract" / "syntheses" / "structure"
+        struct_dir.mkdir(parents=True, exist_ok=True)
+        (struct_dir / "index.json").write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+    return payload
+
+
+def endorse_synthesis(
+    repo_root: Path,
+    syn_id: str,
+    *,
+    note: str | None = None,
+) -> dict[str, Any]:
+    """Mark a `SYN-###` chronicle as human-endorsed (`status: endorsed`), preventing silent auto-endorsement."""
+    repo_root = repo_root.resolve()
+    sid = syn_id.strip().upper()
+    if not SYNTHESIS_ID_RE.fullmatch(sid):
+        raise PtmGraphError(f"Invalid synthesis ID {syn_id!r} (expected SYN-###)")
+
+    candidates = [
+        repo_root / "_aiHumanInteract" / "syntheses" / f"{sid}.md",
+        repo_root / "_aiHumanInteract" / "syntheses" / "nodes" / f"{sid}.md",
+    ]
+    syn_path = next((p for p in candidates if p.is_file()), None)
+    if syn_path is None:
+        raise PtmGraphError(f"Missing synthesis chronicle for {sid} under _aiHumanInteract/syntheses/")
+
+    meta, body = parse_front_matter(syn_path)
+    today = date.today().isoformat()
+    prev_status = str(meta.get("status", "draft"))
+    meta["status"] = "endorsed"
+    meta["updated"] = today
+    meta["endorsed_date"] = today
+    if note and note.strip():
+        meta["endorsement_note"] = note.strip()
+
+    # Also mark any superseded older syntheses as `superseded`
+    superseded_updated: list[str] = []
+    for old_id in meta.get("supersedes", []) or []:
+        old_sid = str(old_id).strip().upper()
+        for cand in (
+            repo_root / "_aiHumanInteract" / "syntheses" / f"{old_sid}.md",
+            repo_root / "_aiHumanInteract" / "syntheses" / "nodes" / f"{old_sid}.md",
+        ):
+            if cand.is_file():
+                old_meta, old_body = parse_front_matter(cand)
+                if old_meta.get("status") != "superseded":
+                    old_meta["status"] = "superseded"
+                    old_meta["updated"] = today
+                    cand.write_text(format_front_matter(old_meta, old_body), encoding="utf-8")
+                    superseded_updated.append(old_sid)
+
+    if note and note.strip():
+        endorsement_section = (
+            f"\n\n## 主体确证与签注 (Human Endorsement · {today})\n\n"
+            f"- **Status:** `{prev_status}` → `endorsed`\n"
+            f"- **Owner Endorsement Note:** {note.strip()}\n"
+        )
+        body = body.rstrip() + endorsement_section
+
+    syn_path.write_text(format_front_matter(meta, body), encoding="utf-8")
+    return {
+        "synthesis_id": sid,
+        "previous_status": prev_status,
+        "status": "endorsed",
+        "endorsed_date": today,
+        "endorsement_note": meta.get("endorsement_note"),
+        "superseded_syntheses": superseded_updated,
+        "path": syn_path.relative_to(repo_root).as_posix(),
+    }

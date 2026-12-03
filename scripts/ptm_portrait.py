@@ -164,6 +164,22 @@ def build_portrait_digest(
         for e in eval_nodes
     ]
 
+    syn_group = federated.get("syntheses") or {}
+    syn_nodes = [
+        s for s in syn_group.get("nodes", []) if s.get("status") != "superseded"
+    ]
+    syn_highlights = [
+        {
+            "id": s["id"],
+            "title": s["title"],
+            "kind": s["kind"],
+            "status": s["status"],
+            "trigger_mode": s["trigger_mode"],
+            "summary": s["summary"][:140],
+        }
+        for s in sorted(syn_nodes, key=lambda x: (x.get("updated", ""), x["id"]), reverse=True)[:5]
+    ]
+
     return {
         "intents": intents,
         "specs": specs,
@@ -190,6 +206,12 @@ def build_portrait_digest(
                 for t in ep_mem.get("threads", [])
                 if t.get("status") == "active"
             ][:3],
+        },
+        "syntheses": {
+            "total_count": syn_group.get("node_count", 0),
+            "endorsed_count": syn_group.get("endorsed_count", 0),
+            "draft_count": syn_group.get("draft_count", 0),
+            "recent": syn_highlights,
         },
         "evaluations": eval_highlights,
         "knowledge_debt": kds,
@@ -277,7 +299,22 @@ def deterministic_portrait_body(digest: Mapping[str, Any]) -> str:
     hub_str = f"；赫布高连接枢纽：{hub_items}" if hubs else ""
     kd_line = f"- **评鉴关注、认知书签与关联枢纽 (Evaluations, Watchlist & Hubs):** {ev_prefix}{kd_str}{hub_str}。"
 
-    return "\n".join([intent_line, spec_line, plan_line, kd_line])
+    lines = [intent_line, spec_line, plan_line, kd_line]
+    syn_info = digest.get("syntheses") or {}
+    recent_syns = syn_info.get("recent") or []
+    if recent_syns:
+        syn_parts = [
+            f"`{s['id']}` [{s['status']}] {s['title']}（{s['summary']}）"
+            for s in recent_syns[:3]
+        ]
+        lines.append(
+            f"- **认知结晶与阶段志 (Stage & Topic Syntheses):** 共 {syn_info.get('total_count', 0)} 篇"
+            f"（已签注确证 {syn_info.get('endorsed_count', 0)} · 待审草稿 {syn_info.get('draft_count', 0)}）· "
+            + " · ".join(syn_parts)
+            + "。"
+        )
+
+    return "\n".join(lines)
 
 
 def call_subagent_llm(digest: Mapping[str, Any], config: Mapping[str, str]) -> str:

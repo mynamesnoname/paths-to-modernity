@@ -1,16 +1,16 @@
 {
   "schema_version": "paths-to-modernity-hebbian-associative-v1",
-  "embedding_backend": "mlx",
-  "embedding_model": "mlx-community/Qwen3-Embedding-0.6B-4bit-DWQ",
+  "embedding_backend": "hash",
+  "embedding_model": "ptm-stdlib-ngram-384",
   "node_count": 30,
-  "synapse_count": 116,
+  "synapse_count": 125,
   "hubs": [
     {
       "id": "SPEC-001",
       "graph": "specs",
       "title": "核心光谱画布零模态阻塞与显式授权铁律",
-      "degree": 11,
-      "associative_strength": 3.5811,
+      "degree": 14,
+      "associative_strength": 5.1353,
       "access_count": 0,
       "is_hub": true
     },
@@ -18,17 +18,8 @@
       "id": "WP-001",
       "graph": "plan",
       "title": "实现光谱谱峰直接选中画布与工作台会话入口",
-      "degree": 11,
-      "associative_strength": 3.5613,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "WP-006",
-      "graph": "plan",
-      "title": "端到端验证直接画布会话与三态分拣契约",
-      "degree": 11,
-      "associative_strength": 3.4993,
+      "degree": 12,
+      "associative_strength": 5.0177,
       "access_count": 0,
       "is_hub": true
     },
@@ -36,8 +27,8 @@
       "id": "SPEC-004",
       "graph": "specs",
       "title": "三态技术分拣闸门与知识债状态机契约",
-      "degree": 11,
-      "associative_strength": 3.4073,
+      "degree": 12,
+      "associative_strength": 4.1595,
       "access_count": 0,
       "is_hub": true
     },
@@ -46,25 +37,43 @@
       "graph": "specs",
       "title": "建筑极简柔和视觉与模块单向解耦开发标准",
       "degree": 11,
-      "associative_strength": 3.2667,
+      "associative_strength": 3.9873,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "INT-005",
+      "id": "INT-001",
       "graph": "intent",
-      "title": "实证检验直接画布与书签流是否消除伪同意摩擦",
-      "degree": 12,
-      "associative_strength": 3.1253,
+      "title": "让科学光谱 Agent 交互更快且具备直接操作感",
+      "degree": 10,
+      "associative_strength": 3.7831,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:src/workbench_api.py",
-      "graph": "scripts",
-      "title": "src/workbench_api.py",
+      "id": "ST-001",
+      "graph": "plan",
+      "title": "落地直接操作画布与三态技术分拣核心",
       "degree": 9,
-      "associative_strength": 2.8056,
+      "associative_strength": 3.7637,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "KD-001",
+      "graph": "knowledge_debt",
+      "title": "Hebbian Spreading Activation (Base + Flip 双路激活检索)",
+      "degree": 10,
+      "associative_strength": 3.5531,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "WP-006",
+      "graph": "plan",
+      "title": "端到端验证直接画布会话与三态分拣契约",
+      "degree": 9,
+      "associative_strength": 3.4994,
       "access_count": 0,
       "is_hub": true
     },
@@ -73,25 +82,7 @@
       "graph": "plan",
       "title": "采用显式三态技术分拣闸门连接知识债书签",
       "degree": 8,
-      "associative_strength": 2.6132,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:web/SpectralCanvas.ts",
-      "graph": "scripts",
-      "title": "web/SpectralCanvas.ts",
-      "degree": 9,
-      "associative_strength": 2.5957,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:src/triage_gate.py",
-      "graph": "scripts",
-      "title": "src/triage_gate.py",
-      "degree": 9,
-      "associative_strength": 2.5915,
+      "associative_strength": 3.3172,
       "access_count": 0,
       "is_hub": true
     },
@@ -100,34 +91,16 @@
       "graph": "plan",
       "title": "建立直接画布交互与认知分拣闸门",
       "degree": 8,
-      "associative_strength": 2.4858,
+      "associative_strength": 3.1401,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:tests/test_workbench.py",
-      "graph": "scripts",
-      "title": "tests/test_workbench.py",
+      "id": "SPEC-002",
+      "graph": "specs",
+      "title": "统一谱峰可寻址标识词典 (PeakHandle)",
       "degree": 8,
-      "associative_strength": 2.4426,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "INT-002",
-      "graph": "intent",
-      "title": "对未理解技术采用三态分拣与可回溯知识债书签",
-      "degree": 8,
-      "associative_strength": 2.3995,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "MT-002",
-      "graph": "plan",
-      "title": "实现跨会话谱峰持久存储与可选审计回放",
-      "degree": 7,
-      "associative_strength": 2.2587,
+      "associative_strength": 3.1244,
       "access_count": 0,
       "is_hub": true
     },
@@ -136,25 +109,34 @@
       "graph": "knowledge_debt",
       "title": "Append-Only Event Sourcing 状态事件溯源存储",
       "degree": 8,
-      "associative_strength": 2.2161,
+      "associative_strength": 3.0581,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "INT-001",
-      "graph": "intent",
-      "title": "让科学光谱 Agent 交互更快且具备直接操作感",
-      "degree": 7,
-      "associative_strength": 2.191,
+      "id": "SCR:src/triage_gate.py",
+      "graph": "scripts",
+      "title": "src/triage_gate.py",
+      "degree": 12,
+      "associative_strength": 3.0201,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "ST-001",
-      "graph": "plan",
-      "title": "落地直接操作画布与三态技术分拣核心",
-      "degree": 7,
-      "associative_strength": 2.1617,
+      "id": "SCR:src/workbench_api.py",
+      "graph": "scripts",
+      "title": "src/workbench_api.py",
+      "degree": 11,
+      "associative_strength": 3.008,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:web/SpectralCanvas.ts",
+      "graph": "scripts",
+      "title": "web/SpectralCanvas.ts",
+      "degree": 11,
+      "associative_strength": 2.9264,
       "access_count": 0,
       "is_hub": true
     },
@@ -163,7 +145,7 @@
       "graph": "plan",
       "title": "落地轻量键值谱峰特征持久存储",
       "degree": 7,
-      "associative_strength": 2.1596,
+      "associative_strength": 2.9148,
       "access_count": 0,
       "is_hub": true
     },
@@ -171,53 +153,35 @@
       "id": "SCR:src/spectral_store.py",
       "graph": "scripts",
       "title": "src/spectral_store.py",
-      "degree": 7,
-      "associative_strength": 2.1586,
+      "degree": 11,
+      "associative_strength": 2.8877,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "INT-003",
+      "id": "INT-002",
       "graph": "intent",
-      "title": "跨会话保持谱峰特征可寻址与历史审计",
+      "title": "对未理解技术采用三态分拣与可回溯知识债书签",
       "degree": 7,
-      "associative_strength": 2.0152,
+      "associative_strength": 2.7234,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "KD-001",
-      "graph": "knowledge_debt",
-      "title": "Hebbian Spreading Activation (Base + Flip 双路激活检索)",
-      "degree": 8,
-      "associative_strength": 2.0038,
+      "id": "SCR:tests/test_workbench.py",
+      "graph": "scripts",
+      "title": "tests/test_workbench.py",
+      "degree": 11,
+      "associative_strength": 2.6484,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SPEC-002",
-      "graph": "specs",
-      "title": "统一谱峰可寻址标识词典 (PeakHandle)",
+      "id": "INT-005",
+      "graph": "intent",
+      "title": "实证检验直接画布与书签流是否消除伪同意摩擦",
       "degree": 6,
-      "associative_strength": 1.9229,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "ST-002",
-      "graph": "plan",
-      "title": "构建谱峰存储与审计扩展点",
-      "degree": 6,
-      "associative_strength": 1.8974,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "WP-003",
-      "graph": "plan",
-      "title": "备选方案：基于启发式风险分静默跳过技术声明",
-      "degree": 6,
-      "associative_strength": 1.7192,
+      "associative_strength": 2.6003,
       "access_count": 0,
       "is_hub": true
     },
@@ -225,26 +189,17 @@
       "id": "WP-005",
       "graph": "plan",
       "title": "构建追加式事件溯源回放审计器（受 KD-002 书签约束）",
-      "degree": 5,
-      "associative_strength": 1.5757,
+      "degree": 6,
+      "associative_strength": 2.5844,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "LT-001",
-      "graph": "plan",
-      "title": "交付低摩擦、可追溯的科学光谱协同工作台",
-      "degree": 5,
-      "associative_strength": 1.5065,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:src/event_replay_audit.py",
-      "graph": "scripts",
-      "title": "src/event_replay_audit.py",
-      "degree": 5,
-      "associative_strength": 1.4595,
+      "id": "INT-003",
+      "graph": "intent",
+      "title": "跨会话保持谱峰特征可寻址与历史审计",
+      "degree": 6,
+      "associative_strength": 2.5348,
       "access_count": 0,
       "is_hub": true
     },
@@ -253,16 +208,43 @@
       "graph": "knowledge_debt",
       "title": "Apple Silicon MLX 4-bit 端侧量化嵌入 (Qwen3-Embedding-0.6B)",
       "degree": 6,
-      "associative_strength": 1.3081,
+      "associative_strength": 2.4903,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "INT-004",
-      "graph": "intent",
-      "title": "备选意图：对用户完全隐藏底层算法与数据策略",
-      "degree": 5,
-      "associative_strength": 1.2792,
+      "id": "ST-002",
+      "graph": "plan",
+      "title": "构建谱峰存储与审计扩展点",
+      "degree": 6,
+      "associative_strength": 2.3403,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "WP-003",
+      "graph": "plan",
+      "title": "备选方案：基于启发式风险分静默跳过技术声明",
+      "degree": 7,
+      "associative_strength": 1.9346,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:src/event_replay_audit.py",
+      "graph": "scripts",
+      "title": "src/event_replay_audit.py",
+      "degree": 8,
+      "associative_strength": 1.8706,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "MT-002",
+      "graph": "plan",
+      "title": "实现跨会话谱峰持久存储与可选审计回放",
+      "degree": 4,
+      "associative_strength": 1.28,
       "access_count": 0,
       "is_hub": true
     },
@@ -270,8 +252,17 @@
       "id": "SPEC-005",
       "graph": "specs",
       "title": "废止旧规范：按内部风险分静默省略技术披露",
+      "degree": 6,
+      "associative_strength": 1.1879,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "LT-001",
+      "graph": "plan",
+      "title": "交付低摩擦、可追溯的科学光谱协同工作台",
       "degree": 4,
-      "associative_strength": 1.0331,
+      "associative_strength": 1.0643,
       "access_count": 0,
       "is_hub": true
     }
@@ -281,8 +272,8 @@
       "id": "SPEC-001",
       "graph": "specs",
       "title": "核心光谱画布零模态阻塞与显式授权铁律",
-      "degree": 11,
-      "associative_strength": 3.5811,
+      "degree": 14,
+      "associative_strength": 5.1353,
       "access_count": 0,
       "is_hub": true
     },
@@ -290,17 +281,8 @@
       "id": "WP-001",
       "graph": "plan",
       "title": "实现光谱谱峰直接选中画布与工作台会话入口",
-      "degree": 11,
-      "associative_strength": 3.5613,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "WP-006",
-      "graph": "plan",
-      "title": "端到端验证直接画布会话与三态分拣契约",
-      "degree": 11,
-      "associative_strength": 3.4993,
+      "degree": 12,
+      "associative_strength": 5.0177,
       "access_count": 0,
       "is_hub": true
     },
@@ -308,8 +290,8 @@
       "id": "SPEC-004",
       "graph": "specs",
       "title": "三态技术分拣闸门与知识债状态机契约",
-      "degree": 11,
-      "associative_strength": 3.4073,
+      "degree": 12,
+      "associative_strength": 4.1595,
       "access_count": 0,
       "is_hub": true
     },
@@ -318,25 +300,43 @@
       "graph": "specs",
       "title": "建筑极简柔和视觉与模块单向解耦开发标准",
       "degree": 11,
-      "associative_strength": 3.2667,
+      "associative_strength": 3.9873,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "INT-005",
+      "id": "INT-001",
       "graph": "intent",
-      "title": "实证检验直接画布与书签流是否消除伪同意摩擦",
-      "degree": 12,
-      "associative_strength": 3.1253,
+      "title": "让科学光谱 Agent 交互更快且具备直接操作感",
+      "degree": 10,
+      "associative_strength": 3.7831,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:src/workbench_api.py",
-      "graph": "scripts",
-      "title": "src/workbench_api.py",
+      "id": "ST-001",
+      "graph": "plan",
+      "title": "落地直接操作画布与三态技术分拣核心",
       "degree": 9,
-      "associative_strength": 2.8056,
+      "associative_strength": 3.7637,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "KD-001",
+      "graph": "knowledge_debt",
+      "title": "Hebbian Spreading Activation (Base + Flip 双路激活检索)",
+      "degree": 10,
+      "associative_strength": 3.5531,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "WP-006",
+      "graph": "plan",
+      "title": "端到端验证直接画布会话与三态分拣契约",
+      "degree": 9,
+      "associative_strength": 3.4994,
       "access_count": 0,
       "is_hub": true
     },
@@ -345,25 +345,7 @@
       "graph": "plan",
       "title": "采用显式三态技术分拣闸门连接知识债书签",
       "degree": 8,
-      "associative_strength": 2.6132,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:web/SpectralCanvas.ts",
-      "graph": "scripts",
-      "title": "web/SpectralCanvas.ts",
-      "degree": 9,
-      "associative_strength": 2.5957,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:src/triage_gate.py",
-      "graph": "scripts",
-      "title": "src/triage_gate.py",
-      "degree": 9,
-      "associative_strength": 2.5915,
+      "associative_strength": 3.3172,
       "access_count": 0,
       "is_hub": true
     },
@@ -372,34 +354,16 @@
       "graph": "plan",
       "title": "建立直接画布交互与认知分拣闸门",
       "degree": 8,
-      "associative_strength": 2.4858,
+      "associative_strength": 3.1401,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SCR:tests/test_workbench.py",
-      "graph": "scripts",
-      "title": "tests/test_workbench.py",
+      "id": "SPEC-002",
+      "graph": "specs",
+      "title": "统一谱峰可寻址标识词典 (PeakHandle)",
       "degree": 8,
-      "associative_strength": 2.4426,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "INT-002",
-      "graph": "intent",
-      "title": "对未理解技术采用三态分拣与可回溯知识债书签",
-      "degree": 8,
-      "associative_strength": 2.3995,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "MT-002",
-      "graph": "plan",
-      "title": "实现跨会话谱峰持久存储与可选审计回放",
-      "degree": 7,
-      "associative_strength": 2.2587,
+      "associative_strength": 3.1244,
       "access_count": 0,
       "is_hub": true
     },
@@ -408,25 +372,34 @@
       "graph": "knowledge_debt",
       "title": "Append-Only Event Sourcing 状态事件溯源存储",
       "degree": 8,
-      "associative_strength": 2.2161,
+      "associative_strength": 3.0581,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "INT-001",
-      "graph": "intent",
-      "title": "让科学光谱 Agent 交互更快且具备直接操作感",
-      "degree": 7,
-      "associative_strength": 2.191,
+      "id": "SCR:src/triage_gate.py",
+      "graph": "scripts",
+      "title": "src/triage_gate.py",
+      "degree": 12,
+      "associative_strength": 3.0201,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "ST-001",
-      "graph": "plan",
-      "title": "落地直接操作画布与三态技术分拣核心",
-      "degree": 7,
-      "associative_strength": 2.1617,
+      "id": "SCR:src/workbench_api.py",
+      "graph": "scripts",
+      "title": "src/workbench_api.py",
+      "degree": 11,
+      "associative_strength": 3.008,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:web/SpectralCanvas.ts",
+      "graph": "scripts",
+      "title": "web/SpectralCanvas.ts",
+      "degree": 11,
+      "associative_strength": 2.9264,
       "access_count": 0,
       "is_hub": true
     },
@@ -435,7 +408,7 @@
       "graph": "plan",
       "title": "落地轻量键值谱峰特征持久存储",
       "degree": 7,
-      "associative_strength": 2.1596,
+      "associative_strength": 2.9148,
       "access_count": 0,
       "is_hub": true
     },
@@ -443,53 +416,35 @@
       "id": "SCR:src/spectral_store.py",
       "graph": "scripts",
       "title": "src/spectral_store.py",
-      "degree": 7,
-      "associative_strength": 2.1586,
+      "degree": 11,
+      "associative_strength": 2.8877,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "INT-003",
+      "id": "INT-002",
       "graph": "intent",
-      "title": "跨会话保持谱峰特征可寻址与历史审计",
+      "title": "对未理解技术采用三态分拣与可回溯知识债书签",
       "degree": 7,
-      "associative_strength": 2.0152,
+      "associative_strength": 2.7234,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "KD-001",
-      "graph": "knowledge_debt",
-      "title": "Hebbian Spreading Activation (Base + Flip 双路激活检索)",
-      "degree": 8,
-      "associative_strength": 2.0038,
+      "id": "SCR:tests/test_workbench.py",
+      "graph": "scripts",
+      "title": "tests/test_workbench.py",
+      "degree": 11,
+      "associative_strength": 2.6484,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "SPEC-002",
-      "graph": "specs",
-      "title": "统一谱峰可寻址标识词典 (PeakHandle)",
+      "id": "INT-005",
+      "graph": "intent",
+      "title": "实证检验直接画布与书签流是否消除伪同意摩擦",
       "degree": 6,
-      "associative_strength": 1.9229,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "ST-002",
-      "graph": "plan",
-      "title": "构建谱峰存储与审计扩展点",
-      "degree": 6,
-      "associative_strength": 1.8974,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "WP-003",
-      "graph": "plan",
-      "title": "备选方案：基于启发式风险分静默跳过技术声明",
-      "degree": 6,
-      "associative_strength": 1.7192,
+      "associative_strength": 2.6003,
       "access_count": 0,
       "is_hub": true
     },
@@ -497,26 +452,17 @@
       "id": "WP-005",
       "graph": "plan",
       "title": "构建追加式事件溯源回放审计器（受 KD-002 书签约束）",
-      "degree": 5,
-      "associative_strength": 1.5757,
+      "degree": 6,
+      "associative_strength": 2.5844,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "LT-001",
-      "graph": "plan",
-      "title": "交付低摩擦、可追溯的科学光谱协同工作台",
-      "degree": 5,
-      "associative_strength": 1.5065,
-      "access_count": 0,
-      "is_hub": true
-    },
-    {
-      "id": "SCR:src/event_replay_audit.py",
-      "graph": "scripts",
-      "title": "src/event_replay_audit.py",
-      "degree": 5,
-      "associative_strength": 1.4595,
+      "id": "INT-003",
+      "graph": "intent",
+      "title": "跨会话保持谱峰特征可寻址与历史审计",
+      "degree": 6,
+      "associative_strength": 2.5348,
       "access_count": 0,
       "is_hub": true
     },
@@ -525,16 +471,43 @@
       "graph": "knowledge_debt",
       "title": "Apple Silicon MLX 4-bit 端侧量化嵌入 (Qwen3-Embedding-0.6B)",
       "degree": 6,
-      "associative_strength": 1.3081,
+      "associative_strength": 2.4903,
       "access_count": 0,
       "is_hub": true
     },
     {
-      "id": "INT-004",
-      "graph": "intent",
-      "title": "备选意图：对用户完全隐藏底层算法与数据策略",
-      "degree": 5,
-      "associative_strength": 1.2792,
+      "id": "ST-002",
+      "graph": "plan",
+      "title": "构建谱峰存储与审计扩展点",
+      "degree": 6,
+      "associative_strength": 2.3403,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "WP-003",
+      "graph": "plan",
+      "title": "备选方案：基于启发式风险分静默跳过技术声明",
+      "degree": 7,
+      "associative_strength": 1.9346,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "SCR:src/event_replay_audit.py",
+      "graph": "scripts",
+      "title": "src/event_replay_audit.py",
+      "degree": 8,
+      "associative_strength": 1.8706,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "MT-002",
+      "graph": "plan",
+      "title": "实现跨会话谱峰持久存储与可选审计回放",
+      "degree": 4,
+      "associative_strength": 1.28,
       "access_count": 0,
       "is_hub": true
     },
@@ -542,10 +515,28 @@
       "id": "SPEC-005",
       "graph": "specs",
       "title": "废止旧规范：按内部风险分静默省略技术披露",
-      "degree": 4,
-      "associative_strength": 1.0331,
+      "degree": 6,
+      "associative_strength": 1.1879,
       "access_count": 0,
       "is_hub": true
+    },
+    {
+      "id": "LT-001",
+      "graph": "plan",
+      "title": "交付低摩擦、可追溯的科学光谱协同工作台",
+      "degree": 4,
+      "associative_strength": 1.0643,
+      "access_count": 0,
+      "is_hub": true
+    },
+    {
+      "id": "INT-004",
+      "graph": "intent",
+      "title": "备选意图：对用户完全隐藏底层算法与数据策略",
+      "degree": 2,
+      "associative_strength": 0.64,
+      "access_count": 0,
+      "is_hub": false
     }
   ],
   "access_counts": {},
@@ -553,191 +544,434 @@
   "coactivation_events": [],
   "synapses": [
     {
-      "from": "INT-005",
-      "to": "WP-006",
-      "weight": 0.3866,
+      "from": "INT-001",
+      "to": "SPEC-001",
+      "weight": 0.48,
       "coactivations": 0,
-      "similarity": 0.8355,
+      "similarity": 0.8084,
       "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "SPEC-004",
-      "to": "WP-002",
-      "weight": 0.3818,
-      "coactivations": 0,
-      "similarity": 0.8291,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "WP-001",
-      "to": "WP-006",
-      "weight": 0.3775,
-      "coactivations": 0,
-      "similarity": 0.8233,
-      "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "INT-002",
       "to": "WP-002",
-      "weight": 0.3653,
+      "weight": 0.48,
       "coactivations": 0,
-      "similarity": 0.8071,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-005",
-      "to": "SPEC-001",
-      "weight": 0.3569,
-      "coactivations": 0,
-      "similarity": 0.7958,
+      "similarity": 0.7931,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
       "from": "INT-003",
-      "to": "MT-002",
-      "weight": 0.3559,
+      "to": "SPEC-002",
+      "weight": 0.48,
       "coactivations": 0,
-      "similarity": 0.7946,
+      "similarity": 0.8038,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
-      "from": "SPEC-001",
+      "from": "INT-003",
+      "to": "WP-004",
+      "weight": 0.48,
+      "coactivations": 0,
+      "similarity": 0.8508,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-003",
+      "to": "WP-005",
+      "weight": 0.48,
+      "coactivations": 0,
+      "similarity": 0.8467,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-005",
       "to": "WP-001",
-      "weight": 0.3517,
+      "weight": 0.48,
+      "coactivations": 0,
+      "similarity": 0.7898,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-005",
+      "to": "WP-006",
+      "weight": 0.48,
+      "coactivations": 0,
+      "similarity": 0.827,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "KD-001",
+      "to": "KD-003",
+      "weight": 0.48,
+      "coactivations": 0,
+      "similarity": 0.8485,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "KD-002",
+      "to": "ST-002",
+      "weight": 0.48,
+      "coactivations": 0,
+      "similarity": 0.7909,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "KD-003",
+      "to": "MT-001",
+      "weight": 0.48,
+      "coactivations": 0,
+      "similarity": 0.7906,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "KD-003",
+      "to": "ST-001",
+      "weight": 0.48,
+      "coactivations": 0,
+      "similarity": 0.7844,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "MT-001",
+      "to": "ST-001",
+      "weight": 0.48,
+      "coactivations": 0,
+      "similarity": 0.8456,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SPEC-002",
+      "to": "WP-004",
+      "weight": 0.48,
+      "coactivations": 0,
+      "similarity": 0.8362,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SPEC-002",
+      "to": "WP-005",
+      "weight": 0.48,
+      "coactivations": 0,
+      "similarity": 0.8214,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SPEC-003",
+      "to": "WP-001",
+      "weight": 0.48,
+      "coactivations": 0,
+      "similarity": 0.8188,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SPEC-003",
+      "to": "WP-006",
+      "weight": 0.48,
       "coactivations": 0,
       "similarity": 0.7889,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
+      "from": "SPEC-004",
+      "to": "WP-002",
+      "weight": 0.48,
+      "coactivations": 0,
+      "similarity": 0.784,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "WP-001",
+      "to": "WP-006",
+      "weight": 0.48,
+      "coactivations": 0,
+      "similarity": 0.8761,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "WP-004",
+      "to": "WP-005",
+      "weight": 0.48,
+      "coactivations": 0,
+      "similarity": 0.9208,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SPEC-001",
+      "to": "SPEC-003",
+      "weight": 0.4773,
+      "coactivations": 0,
+      "similarity": 0.7763,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
       "from": "INT-005",
-      "to": "WP-001",
-      "weight": 0.3498,
+      "to": "SPEC-003",
+      "weight": 0.4688,
       "coactivations": 0,
-      "similarity": 0.7864,
+      "similarity": 0.7651,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
-      "from": "SCR:src/workbench_api.py",
-      "to": "SCR:tests/test_workbench.py",
-      "weight": 0.3482,
+      "from": "ST-001",
+      "to": "WP-001",
+      "weight": 0.4654,
       "coactivations": 0,
-      "similarity": 0.7843,
+      "similarity": 0.7606,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
-      "from": "MT-001",
+      "from": "KD-001",
       "to": "ST-001",
-      "weight": 0.3463,
+      "weight": 0.4641,
       "coactivations": 0,
-      "similarity": 0.7817,
-      "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "MT-002",
-      "to": "ST-002",
-      "weight": 0.3425,
-      "coactivations": 0,
-      "similarity": 0.7766,
-      "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-001",
-      "to": "LT-001",
-      "weight": 0.3374,
-      "coactivations": 0,
-      "similarity": 0.7698,
+      "similarity": 0.7589,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
-      "from": "INT-001",
+      "from": "SPEC-001",
+      "to": "SPEC-004",
+      "weight": 0.4611,
+      "coactivations": 0,
+      "similarity": 0.7548,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "KD-001",
+      "to": "MT-001",
+      "weight": 0.4595,
+      "coactivations": 0,
+      "similarity": 0.7527,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "ST-001",
+      "to": "WP-006",
+      "weight": 0.4594,
+      "coactivations": 0,
+      "similarity": 0.7525,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "ST-001",
+      "to": "WP-002",
+      "weight": 0.4548,
+      "coactivations": 0,
+      "similarity": 0.7464,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SPEC-001",
       "to": "WP-001",
-      "weight": 0.3368,
+      "weight": 0.4488,
       "coactivations": 0,
-      "similarity": 0.7691,
+      "similarity": 0.7385,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
-      "from": "INT-003",
-      "to": "WP-004",
-      "weight": 0.3355,
+      "from": "SPEC-001",
+      "to": "WP-002",
+      "weight": 0.4446,
       "coactivations": 0,
-      "similarity": 0.7673,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-001",
-      "to": "SPEC-001",
-      "weight": 0.3327,
-      "coactivations": 0,
-      "similarity": 0.7636,
+      "similarity": 0.7328,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
       "from": "INT-002",
       "to": "SPEC-004",
-      "weight": 0.3319,
+      "weight": 0.4426,
       "coactivations": 0,
-      "similarity": 0.7626,
+      "similarity": 0.7302,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
-      "from": "WP-002",
-      "to": "WP-003",
-      "weight": 0.3315,
+      "from": "MT-001",
+      "to": "WP-001",
+      "weight": 0.4406,
       "coactivations": 0,
-      "similarity": 0.762,
+      "similarity": 0.7275,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
-      "from": "SCR:src/spectral_store.py",
-      "to": "WP-004",
-      "weight": 0.3294,
+      "from": "INT-001",
+      "to": "WP-002",
+      "weight": 0.4398,
       "coactivations": 0,
-      "similarity": 0.7591,
+      "similarity": 0.7264,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-001",
+      "to": "WP-001",
+      "weight": 0.4272,
+      "coactivations": 0,
+      "similarity": 0.7096,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-005",
+      "to": "SPEC-001",
+      "weight": 0.4259,
+      "coactivations": 0,
+      "similarity": 0.7078,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-001",
+      "to": "INT-005",
+      "weight": 0.4256,
+      "coactivations": 0,
+      "similarity": 0.7074,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "KD-001",
+      "to": "WP-001",
+      "weight": 0.4254,
+      "coactivations": 0,
+      "similarity": 0.7072,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
       "from": "ST-002",
       "to": "WP-004",
-      "weight": 0.324,
+      "weight": 0.4249,
       "coactivations": 0,
-      "similarity": 0.7519,
+      "similarity": 0.7066,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-002",
+      "to": "SPEC-001",
+      "weight": 0.4207,
+      "coactivations": 0,
+      "similarity": 0.7009,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-001",
+      "to": "INT-002",
+      "weight": 0.4201,
+      "coactivations": 0,
+      "similarity": 0.7002,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "ST-002",
       "to": "WP-005",
-      "weight": 0.3239,
+      "weight": 0.4181,
       "coactivations": 0,
-      "similarity": 0.7519,
+      "similarity": 0.6974,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "KD-003",
+      "to": "WP-001",
+      "weight": 0.4103,
+      "coactivations": 0,
+      "similarity": 0.687,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "KD-002",
+      "to": "WP-004",
+      "weight": 0.4099,
+      "coactivations": 0,
+      "similarity": 0.6866,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "KD-002",
+      "to": "WP-005",
+      "weight": 0.4063,
+      "coactivations": 0,
+      "similarity": 0.6818,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "KD-002",
+      "to": "SPEC-002",
+      "weight": 0.4044,
+      "coactivations": 0,
+      "similarity": 0.6792,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-003",
+      "to": "KD-002",
+      "weight": 0.3975,
+      "coactivations": 0,
+      "similarity": 0.67,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-001",
+      "to": "SPEC-004",
+      "weight": 0.3941,
+      "coactivations": 0,
+      "similarity": 0.6654,
+      "origin": "cross_graph_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "WP-002",
+      "to": "WP-003",
+      "weight": 0.378,
+      "coactivations": 0,
+      "similarity": 0.6441,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "INT-003",
-      "to": "SPEC-002",
-      "weight": 0.3229,
+      "to": "ST-002",
+      "weight": 0.3773,
       "coactivations": 0,
-      "similarity": 0.7505,
+      "similarity": 0.6431,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
@@ -746,7 +980,16 @@
       "to": "KD-003",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.3869,
+      "similarity": 0.5821,
+      "origin": "cross_graph_link",
+      "provenance": "associative"
+    },
+    {
+      "from": "INT-001",
+      "to": "LT-001",
+      "weight": 0.32,
+      "coactivations": 1,
+      "similarity": 0.1285,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -755,7 +998,7 @@
       "to": "SPEC-003",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.6233,
+      "similarity": 0.6761,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -763,9 +1006,9 @@
       "from": "INT-002",
       "to": "KD-001",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.5404,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.6413,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
@@ -773,16 +1016,7 @@
       "to": "MT-001",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.6231,
-      "origin": "cross_graph_link",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-002",
-      "to": "SPEC-001",
-      "weight": 0.32,
-      "coactivations": 1,
-      "similarity": 0.5625,
+      "similarity": 0.584,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -791,44 +1025,35 @@
       "to": "WP-003",
       "weight": 0.32,
       "coactivations": 0,
-      "similarity": 0.689,
+      "similarity": 0.499,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
       "from": "INT-003",
-      "to": "KD-002",
+      "to": "MT-002",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.6601,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-003",
-      "to": "WP-005",
-      "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.7238,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.1639,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
       "from": "INT-004",
       "to": "SPEC-005",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.623,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.1401,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
       "from": "INT-004",
       "to": "WP-003",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.6667,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.1364,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
@@ -836,7 +1061,7 @@
       "to": "SPEC-004",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.5485,
+      "similarity": 0.58,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -845,7 +1070,7 @@
       "to": "SCR:src/triage_gate.py",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.4515,
+      "similarity": 0.002,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -854,7 +1079,7 @@
       "to": "SCR:src/workbench_api.py",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.3996,
+      "similarity": 0.0926,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -863,7 +1088,7 @@
       "to": "SPEC-004",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.4616,
+      "similarity": 0.6312,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -872,7 +1097,7 @@
       "to": "WP-002",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.4822,
+      "similarity": 0.6606,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -880,9 +1105,9 @@
       "from": "KD-002",
       "to": "SCR:src/event_replay_audit.py",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.5869,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.1352,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
@@ -890,7 +1115,7 @@
       "to": "SCR:src/spectral_store.py",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.5403,
+      "similarity": 0.2168,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -899,17 +1124,8 @@
       "to": "SPEC-004",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.4678,
+      "similarity": 0.2117,
       "origin": "cross_graph_link",
-      "provenance": "associative"
-    },
-    {
-      "from": "KD-002",
-      "to": "WP-005",
-      "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.7307,
-      "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
@@ -917,16 +1133,7 @@
       "to": "SCR:src/workbench_api.py",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.357,
-      "origin": "cross_graph_link",
-      "provenance": "associative"
-    },
-    {
-      "from": "KD-003",
-      "to": "WP-001",
-      "weight": 0.32,
-      "coactivations": 1,
-      "similarity": 0.3594,
+      "similarity": 0.1132,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -935,7 +1142,7 @@
       "to": "SCR:src/workbench_api.py",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.5452,
+      "similarity": -0.034,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -943,9 +1150,9 @@
       "from": "LT-001",
       "to": "SPEC-001",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.6947,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.1462,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
@@ -953,7 +1160,7 @@
       "to": "SCR:src/triage_gate.py",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.483,
+      "similarity": 0.0992,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -962,7 +1169,7 @@
       "to": "SCR:web/SpectralCanvas.ts",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.5316,
+      "similarity": 0.1207,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -971,7 +1178,7 @@
       "to": "SPEC-003",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.613,
+      "similarity": 0.6452,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -980,7 +1187,7 @@
       "to": "SCR:src/event_replay_audit.py",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.5455,
+      "similarity": 0.0234,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -989,7 +1196,7 @@
       "to": "SCR:src/spectral_store.py",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.5884,
+      "similarity": 0.0886,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -997,36 +1204,36 @@
       "from": "MT-002",
       "to": "SPEC-002",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.6092,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.0802,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
       "from": "SCR:src/event_replay_audit.py",
       "to": "ST-002",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.6302,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.1128,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
       "from": "SCR:src/event_replay_audit.py",
       "to": "WP-005",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.6546,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.0494,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
       "from": "SCR:src/spectral_store.py",
       "to": "SPEC-002",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.6067,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.2129,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
@@ -1034,7 +1241,7 @@
       "to": "SPEC-003",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.5299,
+      "similarity": 0.2425,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -1042,9 +1249,18 @@
       "from": "SCR:src/spectral_store.py",
       "to": "ST-002",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.6332,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.2483,
+      "origin": "cross_graph_link",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/spectral_store.py",
+      "to": "WP-004",
+      "weight": 0.32,
+      "coactivations": 1,
+      "similarity": 0.2185,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
@@ -1052,7 +1268,7 @@
       "to": "SPEC-003",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.4489,
+      "similarity": 0.1143,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -1060,9 +1276,9 @@
       "from": "SCR:src/triage_gate.py",
       "to": "SPEC-004",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.646,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.1686,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
@@ -1070,7 +1286,7 @@
       "to": "ST-001",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.5401,
+      "similarity": 0.1157,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -1078,9 +1294,9 @@
       "from": "SCR:src/triage_gate.py",
       "to": "WP-002",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.6413,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.1402,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
@@ -1088,7 +1304,7 @@
       "to": "WP-006",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.4856,
+      "similarity": 0.1289,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -1097,7 +1313,7 @@
       "to": "SPEC-001",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.5662,
+      "similarity": 0.123,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -1106,7 +1322,7 @@
       "to": "SPEC-004",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.3954,
+      "similarity": 0.1085,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -1114,18 +1330,18 @@
       "from": "SCR:src/workbench_api.py",
       "to": "WP-001",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.7246,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.0984,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
       "from": "SCR:src/workbench_api.py",
       "to": "WP-006",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.6557,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.1205,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
@@ -1133,7 +1349,7 @@
       "to": "SPEC-001",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.4811,
+      "similarity": 0.1231,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -1142,7 +1358,7 @@
       "to": "SPEC-002",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.395,
+      "similarity": 0.1448,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -1151,7 +1367,7 @@
       "to": "SPEC-004",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.4331,
+      "similarity": 0.1087,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -1159,9 +1375,9 @@
       "from": "SCR:tests/test_workbench.py",
       "to": "WP-001",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.5744,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.1623,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
@@ -1169,7 +1385,7 @@
       "to": "WP-004",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.4693,
+      "similarity": 0.1343,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -1177,18 +1393,18 @@
       "from": "SCR:tests/test_workbench.py",
       "to": "WP-006",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.6621,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.217,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
       "from": "SCR:web/SpectralCanvas.ts",
       "to": "SPEC-001",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.6615,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.1642,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
@@ -1196,7 +1412,7 @@
       "to": "SPEC-002",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.4263,
+      "similarity": 0.1193,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -1205,7 +1421,7 @@
       "to": "SPEC-003",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.5637,
+      "similarity": 0.2003,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -1214,7 +1430,7 @@
       "to": "ST-001",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.5647,
+      "similarity": 0.1464,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -1222,17 +1438,8 @@
       "from": "SCR:web/SpectralCanvas.ts",
       "to": "WP-001",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.6838,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "SPEC-001",
-      "to": "WP-002",
-      "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.5979,
+      "similarity": 0.1853,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -1241,17 +1448,8 @@
       "to": "WP-006",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.7078,
+      "similarity": 0.7082,
       "origin": "cross_graph_link",
-      "provenance": "associative"
-    },
-    {
-      "from": "SPEC-002",
-      "to": "WP-004",
-      "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.7409,
-      "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
@@ -1259,17 +1457,8 @@
       "to": "ST-001",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.6189,
+      "similarity": 0.6688,
       "origin": "cross_graph_link",
-      "provenance": "associative"
-    },
-    {
-      "from": "SPEC-003",
-      "to": "WP-001",
-      "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.689,
-      "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
@@ -1277,7 +1466,7 @@
       "to": "WP-006",
       "weight": 0.32,
       "coactivations": 1,
-      "similarity": 0.5717,
+      "similarity": 0.6001,
       "origin": "cross_graph_link",
       "provenance": "associative"
     },
@@ -1285,315 +1474,198 @@
       "from": "SPEC-005",
       "to": "WP-003",
       "weight": 0.32,
-      "coactivations": 0,
-      "similarity": 0.708,
-      "origin": "cross_graph_seed",
+      "coactivations": 1,
+      "similarity": 0.1412,
+      "origin": "cross_graph_link",
       "provenance": "associative"
     },
     {
-      "from": "MT-002",
-      "to": "WP-004",
-      "weight": 0.3085,
+      "from": "SCR:src/spectral_store.py",
+      "to": "SCR:web/SpectralCanvas.ts",
+      "weight": 0.2959,
       "coactivations": 0,
-      "similarity": 0.7313,
+      "similarity": 0.5345,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
-      "from": "INT-001",
-      "to": "INT-005",
-      "weight": 0.3078,
+      "from": "SCR:src/workbench_api.py",
+      "to": "SCR:tests/test_workbench.py",
+      "weight": 0.2617,
       "coactivations": 0,
-      "similarity": 0.7304,
-      "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "ST-001",
-      "to": "WP-006",
-      "weight": 0.3061,
-      "coactivations": 0,
-      "similarity": 0.7282,
+      "similarity": 0.4889,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "SPEC-001",
-      "to": "SPEC-003",
-      "weight": 0.2998,
-      "coactivations": 0,
-      "similarity": 0.7197,
-      "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "MT-001",
-      "to": "WP-006",
-      "weight": 0.2969,
-      "coactivations": 0,
-      "similarity": 0.7159,
-      "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-002",
-      "to": "INT-004",
-      "weight": 0.2931,
-      "coactivations": 0,
-      "similarity": 0.7107,
-      "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "ST-001",
-      "to": "WP-002",
-      "weight": 0.2927,
-      "coactivations": 0,
-      "similarity": 0.7103,
-      "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "MT-002",
-      "to": "WP-005",
-      "weight": 0.2918,
-      "coactivations": 0,
-      "similarity": 0.709,
-      "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "MT-001",
-      "to": "WP-002",
-      "weight": 0.2819,
-      "coactivations": 0,
-      "similarity": 0.6959,
-      "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "MT-001",
-      "to": "WP-001",
-      "weight": 0.2807,
-      "coactivations": 0,
-      "similarity": 0.6943,
-      "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-005",
-      "to": "SPEC-003",
-      "weight": 0.2689,
-      "coactivations": 0,
-      "similarity": 0.6785,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "SPEC-003",
-      "to": "WP-006",
-      "weight": 0.2679,
-      "coactivations": 0,
-      "similarity": 0.6771,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "KD-002",
-      "to": "ST-002",
-      "weight": 0.267,
-      "coactivations": 0,
-      "similarity": 0.676,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "LT-001",
-      "to": "WP-001",
-      "weight": 0.2648,
-      "coactivations": 0,
-      "similarity": 0.673,
-      "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "LT-001",
-      "to": "WP-006",
-      "weight": 0.2643,
-      "coactivations": 0,
-      "similarity": 0.6724,
-      "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-005",
-      "to": "ST-001",
-      "weight": 0.2566,
-      "coactivations": 0,
-      "similarity": 0.6622,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "SPEC-004",
       "to": "WP-003",
-      "weight": 0.2506,
+      "weight": 0.256,
       "coactivations": 0,
-      "similarity": 0.6542,
+      "similarity": 0.4814,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
       "from": "INT-001",
-      "to": "SCR:web/SpectralCanvas.ts",
+      "to": "WP-003",
       "weight": 0.2363,
       "coactivations": 0,
-      "similarity": 0.6351,
+      "similarity": 0.455,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
-      "from": "INT-004",
-      "to": "INT-005",
-      "weight": 0.2296,
+      "from": "SCR:src/spectral_store.py",
+      "to": "SCR:src/workbench_api.py",
+      "weight": 0.2122,
       "coactivations": 0,
-      "similarity": 0.6262,
+      "similarity": 0.423,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
-      "from": "INT-003",
-      "to": "SCR:src/spectral_store.py",
-      "weight": 0.2292,
-      "coactivations": 0,
-      "similarity": 0.6256,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "KD-002",
-      "to": "WP-004",
-      "weight": 0.2222,
-      "coactivations": 0,
-      "similarity": 0.6163,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-005",
+      "from": "SCR:src/triage_gate.py",
       "to": "SCR:web/SpectralCanvas.ts",
-      "weight": 0.222,
+      "weight": 0.2059,
       "coactivations": 0,
-      "similarity": 0.616,
-      "origin": "cross_graph_seed",
+      "similarity": 0.4145,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/spectral_store.py",
+      "to": "SCR:src/triage_gate.py",
+      "weight": 0.1865,
+      "coactivations": 0,
+      "similarity": 0.3886,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/event_replay_audit.py",
+      "to": "SCR:web/SpectralCanvas.ts",
+      "weight": 0.1717,
+      "coactivations": 0,
+      "similarity": 0.3689,
+      "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "SCR:src/workbench_api.py",
       "to": "SCR:web/SpectralCanvas.ts",
-      "weight": 0.2174,
+      "weight": 0.1707,
       "coactivations": 0,
-      "similarity": 0.6099,
+      "similarity": 0.3676,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
-      "from": "SPEC-004",
-      "to": "SPEC-005",
-      "weight": 0.203,
+      "from": "SCR:src/event_replay_audit.py",
+      "to": "SCR:src/triage_gate.py",
+      "weight": 0.1637,
       "coactivations": 0,
-      "similarity": 0.5906,
+      "similarity": 0.3583,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/event_replay_audit.py",
+      "to": "SCR:src/spectral_store.py",
+      "weight": 0.1622,
+      "coactivations": 0,
+      "similarity": 0.3562,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:tests/test_workbench.py",
+      "to": "SCR:web/SpectralCanvas.ts",
+      "weight": 0.1622,
+      "coactivations": 0,
+      "similarity": 0.3562,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "SPEC-003",
       "to": "SPEC-005",
-      "weight": 0.1901,
+      "weight": 0.1612,
       "coactivations": 0,
-      "similarity": 0.5734,
+      "similarity": 0.355,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
-      "from": "INT-005",
-      "to": "SCR:src/event_replay_audit.py",
-      "weight": 0.1795,
+      "from": "SPEC-004",
+      "to": "SPEC-005",
+      "weight": 0.1417,
       "coactivations": 0,
-      "similarity": 0.5594,
+      "similarity": 0.3289,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "KD-001",
+      "to": "SPEC-005",
+      "weight": 0.1241,
+      "coactivations": 0,
+      "similarity": 0.3055,
       "origin": "cross_graph_seed",
       "provenance": "associative"
     },
     {
       "from": "SCR:src/triage_gate.py",
-      "to": "WP-003",
-      "weight": 0.1771,
+      "to": "SCR:src/workbench_api.py",
+      "weight": 0.1234,
       "coactivations": 0,
-      "similarity": 0.5562,
-      "origin": "cross_graph_seed",
+      "similarity": 0.3046,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SPEC-001",
+      "to": "SPEC-005",
+      "weight": 0.1209,
+      "coactivations": 0,
+      "similarity": 0.3012,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "SCR:src/spectral_store.py",
+      "to": "SCR:tests/test_workbench.py",
+      "weight": 0.1109,
+      "coactivations": 0,
+      "similarity": 0.2879,
+      "origin": "semantic_seed",
+      "provenance": "associative"
+    },
+    {
+      "from": "LT-001",
+      "to": "WP-003",
+      "weight": 0.1043,
+      "coactivations": 0,
+      "similarity": 0.2791,
+      "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
       "from": "SCR:src/triage_gate.py",
       "to": "SCR:tests/test_workbench.py",
-      "weight": 0.1744,
+      "weight": 0.1006,
       "coactivations": 0,
-      "similarity": 0.5526,
+      "similarity": 0.2742,
       "origin": "semantic_seed",
       "provenance": "associative"
     },
     {
-      "from": "INT-005",
-      "to": "KD-001",
-      "weight": 0.1452,
+      "from": "SCR:src/event_replay_audit.py",
+      "to": "SCR:tests/test_workbench.py",
+      "weight": 0.093,
       "coactivations": 0,
-      "similarity": 0.5135,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-003",
-      "to": "KD-001",
-      "weight": 0.1317,
-      "coactivations": 0,
-      "similarity": 0.4956,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-002",
-      "to": "KD-003",
-      "weight": 0.1292,
-      "coactivations": 0,
-      "similarity": 0.4923,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "KD-001",
-      "to": "KD-002",
-      "weight": 0.1269,
-      "coactivations": 0,
-      "similarity": 0.4892,
+      "similarity": 0.264,
       "origin": "semantic_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-004",
-      "to": "KD-003",
-      "weight": 0.1165,
-      "coactivations": 0,
-      "similarity": 0.4754,
-      "origin": "cross_graph_seed",
-      "provenance": "associative"
-    },
-    {
-      "from": "INT-005",
-      "to": "KD-003",
-      "weight": 0.1024,
-      "coactivations": 0,
-      "similarity": 0.4565,
-      "origin": "cross_graph_seed",
       "provenance": "associative"
     }
   ]

@@ -53,6 +53,7 @@ implementation.
 | [Scripts Graph](references/scripts-graph.md) | Extracting AST/import/call codebase dependencies and plan coverage under `_aiHumanInteract/scripts/` |
 | [Verification & evaluation](references/verification-and-evaluation.md) | Running deterministic test receipts with SHA-256 staleness tracking (`ptm.py verify`) or invoking an isolated perspective subagent to record substantive evaluations (`evaluations/EVAL-###.md`) |
 | [Episodic dialogue & SQLite memory](references/episodic-memory.md) | Logging or importing multi-topic conversation turns, disentangling `Turn -> Span -> Thread (THR-###)` in `_aiHumanInteract/.cache/memory.sqlite`, searching raw dialogue (`ptm.py memory search`), or folding settled threads into 1-line capsules |
+| [Stage & topic synthesis chronicles](references/synthesis-chronicles.md) | Consolidating stage milestones or user-specified topics/questions into human-readable `_aiHumanInteract/syntheses/SYN-###.md` chronicles (`ptm.py synthesis pack\|scaffold\|endorse`), preserving *Sinnesgenesis* (*Origin → Shifts → Crystallized Specs → KD Reckoning*) |
 | [Associative memory & portraits](references/hebbian-memory.md) | Running on-device embeddings + Hebbian spreading retrieval (`_aiHumanInteract/hebbian/`) or refreshing the subagent recovery portrait in `AGENTS.md` |
 | [Worked example](assets/plan-graph/example/README.md) | Learning how source records and generated views fit together |
 
@@ -113,10 +114,15 @@ Use the depth needed for the next commitment; omit ceremony on small tasks.
    clarifies an open `KD-###` bookmark, resolve it as `affirmed` (closing the
    gap) or `rejected` (computing impact across linked Plan, Spec, and Intent
    nodes to supersede and reorganize affected branches).
-8. **Refresh recovery state and subagent portrait.** On key milestones, update
-   `_aiHumanInteract/state/active.md` and invoke the subagent portrait summarizer
-   (`ptm portrait`) to keep `AGENTS.md` ready for instant recovery after context
-   compaction or session switches.
+8. **Consolidate stage syntheses and refresh recovery portraits.** At genuine
+   meaning boundaries (`MT/ST` completion, `KD` reckoning, or epistemic pivots) —
+   or **whenever the user explicitly commands a summary of a chosen topic, question,
+   or scope** — run `scripts/ptm.py synthesis pack <repo> [--topic "..." | --scope ...]`
+   and scaffold `_aiHumanInteract/syntheses/SYN-###.md` (`status: "draft"` until
+   human endorsement via `ptm.py synthesis endorse`) so *Why & Shift* (*Sinnesgenesis*)
+   and open `KD-###` boundaries remain legible to humans. Update
+   `_aiHumanInteract/state/active.md` and run `ptm.py portrait` to keep `AGENTS.md`
+   ready for instant recovery after context compaction or session switches.
 
 ## Repository-local infrastructure
 

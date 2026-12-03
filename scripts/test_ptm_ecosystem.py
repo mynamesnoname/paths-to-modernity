@@ -27,6 +27,7 @@ from ptm_core import (  # noqa: E402
     load_evaluations,
     load_intent_graph,
     load_spec_graph,
+    load_syntheses,
     resolve_knowledge_debt,
     scan_scripts_graph,
 )
@@ -619,6 +620,196 @@ class PtmFourGraphEcosystemTests(unittest.TestCase):
         p1.write_text(txt, encoding="utf-8")
         with self.assertRaises(PtmGraphError):
             load_intent_graph(self.repo)
+
+    def test_synthesis_chronicles_user_directed_pack_scaffold_endorse_and_studio(self) -> None:
+        # 1. Seeded SYN-001 (endorsed milestone) & SYN-002 (draft user_directed) load cleanly
+        syns = load_syntheses(self.repo)
+        self.assertEqual(set(syns), {"SYN-001", "SYN-002"})
+        self.assertEqual(syns["SYN-001"].status, "endorsed")
+        self.assertEqual(syns["SYN-001"].trigger_mode, "milestone_boundary")
+        self.assertEqual(syns["SYN-002"].status, "draft")
+        self.assertEqual(syns["SYN-002"].trigger_mode, "user_directed")
+        self.assertIn("PK-###", syns["SYN-002"].user_prompt or "")
+
+        # 2. User-commanded `synthesis pack --topic` gathers cross-graph + episodic dossier & splits KD status
+        pack_proc = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                str(SKILL_ROOT / "scripts" / "ptm.py"),
+                "synthesis",
+                "pack",
+                str(self.repo),
+                "--topic",
+                "三态技术分拣契约与赫布激活扩散",
+                "--embedding-backend",
+                "hash",
+            ],
+            check=True,
+            stdout=subprocess.PIPE,
+            text=True,
+        )
+        dossier = json.loads(pack_proc.stdout)
+        self.assertEqual(dossier["trigger_mode"], "user_directed")
+        self.assertEqual(dossier["user_prompt"], "三态技术分拣契约与赫布激活扩散")
+        refs = dossier["recommended_refs"]
+        self.assertTrue(len(refs["intent_refs"]) >= 1)
+        self.assertIn("SPEC-004", refs["spec_refs"])
+        self.assertIn("KD-001", refs["open_kd_refs"])
+        self.assertNotIn("KD-001", refs["resolved_kd_refs"])
+
+        # 3. Milestone subtree `synthesis pack --scope ST-001` walks descendant WPs
+        scope_proc = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                str(SKILL_ROOT / "scripts" / "ptm.py"),
+                "synthesis",
+                "pack",
+                str(self.repo),
+                "--scope",
+                "ST-001",
+                "--embedding-backend",
+                "hash",
+            ],
+            check=True,
+            stdout=subprocess.PIPE,
+            text=True,
+        )
+        scope_dossier = json.loads(scope_proc.stdout)
+        self.assertEqual(scope_dossier["trigger_mode"], "milestone_boundary")
+        for pid in ("ST-001", "WP-001", "WP-002", "WP-006"):
+            self.assertIn(pid, scope_dossier["recommended_refs"]["plan_refs"])
+
+        # 4. User-commanded `synthesis scaffold` defaults to `draft` (preventing Automatic Endorsement!)
+        scaf_proc = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                str(SKILL_ROOT / "scripts" / "ptm.py"),
+                "synthesis",
+                "scaffold",
+                str(self.repo),
+                "--topic",
+                "总结跨会话 PK-### 谱峰存储定版结论与事件溯源取舍",
+                "--title",
+                "专题阶段志：PK-### 存储收束与事件溯源边界复核",
+                "--auto-from-pack",
+                "--supersedes",
+                "SYN-002",
+                "--embedding-backend",
+                "hash",
+            ],
+            check=True,
+            stdout=subprocess.PIPE,
+            text=True,
+        )
+        scaf_out = json.loads(scaf_proc.stdout)
+        self.assertEqual(scaf_out["created_synthesis"], "SYN-003")
+        self.assertEqual(scaf_out["status"], "draft")
+        self.assertEqual(scaf_out["trigger_mode"], "user_directed")
+        self.assertTrue(
+            (self.repo / "_aiHumanInteract" / "syntheses" / "structure" / "index.json").is_file()
+        )
+
+        # 5. Explicit human endorsement transitions SYN-003 -> endorsed, SYN-002 -> superseded, & reinforces Hebbian
+        end_proc = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                str(SKILL_ROOT / "scripts" / "ptm.py"),
+                "synthesis",
+                "endorse",
+                str(self.repo),
+                "SYN-003",
+                "--note",
+                "经实验负责人复核确认：结论准确，保持 KD-002 开放观察。",
+                "--embedding-backend",
+                "hash",
+            ],
+            check=True,
+            stdout=subprocess.PIPE,
+            text=True,
+        )
+        end_out = json.loads(end_proc.stdout)
+        self.assertEqual(end_out["status"], "endorsed")
+        self.assertIn("SYN-002", end_out["superseded_syntheses"])
+        self.assertGreater(end_out["hebbian_pairs_reinforced"], 0)
+
+        # 6. Build ecosystem + portrait & verify Studio HTML + related_syntheses + portrait digest
+        subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                str(SKILL_ROOT / "scripts" / "ptm.py"),
+                "build",
+                str(self.repo),
+                "--embedding-backend",
+                "hash",
+                "--with-portrait",
+                "--portrait-mode",
+                "deterministic",
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
+        fed = load_all_federated_graphs(self.repo)
+        syn_map = {s["id"]: s for s in fed["syntheses"]["nodes"]}
+        self.assertEqual(syn_map["SYN-003"]["status"], "endorsed")
+        self.assertEqual(syn_map["SYN-002"]["status"], "superseded")
+
+        # Reverse node binding check
+        int_map = {i["id"]: i for i in fed["intent"]["nodes"]}
+        self.assertIn("SYN-001", {x["id"] for x in int_map["INT-001"]["syntheses"]})
+
+        # Hebbian `related` surfaces `related_syntheses` without altering `by_graph` keys
+        eng = HebbianAssociativeEngine(self.repo, backend="hash")
+        eng.sync_federated(fed, persist=False)
+        rel = eng.related(fed, node_id="SPEC-002")
+        self.assertIn("SYN-003", {s["id"] for s in rel["related_syntheses"]})
+
+        studio_html = (self.repo / "_aiHumanInteract" / "studio" / "index.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn('id="open-syntheses"', studio_html)
+        self.assertIn("SYN-003", studio_html)
+
+        agents_md = (self.repo / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn("认知结晶与阶段志", agents_md)
+        self.assertIn("SYN-003", agents_md)
+
+    def test_synthesis_validation_and_live_kd_drift_warning(self) -> None:
+        # Resolving KD-001 (`open` -> `affirmed`) produces a live drift warning on SYN-001 (`open_kd_refs: ["KD-001"]`)
+        resolve_knowledge_debt(
+            self.repo,
+            "KD-001",
+            verdict="affirmed",
+            note="长周期测试确认扩散召回信噪比稳定。",
+        )
+        fed = load_all_federated_graphs(self.repo)
+        syn1 = next(s for s in fed["syntheses"]["nodes"] if s["id"] == "SYN-001")
+        self.assertTrue(
+            any("KD-001" in w for w in syn1["debt_reckoning"]["drift_warnings"])
+        )
+
+        # Overlapping resolved_kd_refs and open_kd_refs must fail validation loudly
+        bad_syn = self.repo / "_aiHumanInteract" / "syntheses" / "SYN-099.md"
+        bad_syn.write_text(
+            '---\n'
+            'id: "SYN-099"\n'
+            'title: "Invalid Overlap"\n'
+            'kind: "kd_reckoning"\n'
+            'status: "draft"\n'
+            'trigger_mode: "kd_reckoning"\n'
+            'updated: "2026-11-25"\n'
+            'summary: "Broken KD overlap."\n'
+            'resolved_kd_refs: ["KD-002"]\n'
+            'open_kd_refs: ["KD-002"]\n'
+            '---\n\n# Broken\n',
+            encoding="utf-8",
+        )
+        with self.assertRaises(PtmGraphError):
+            load_syntheses(self.repo)
 
 
 class _EmbeddingHandler(http.server.BaseHTTPRequestHandler):

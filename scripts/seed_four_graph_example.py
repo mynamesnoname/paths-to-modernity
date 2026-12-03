@@ -10,7 +10,7 @@ from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SKILL_ROOT / "scripts"))
-from ptm_core import format_front_matter, run_formal_verification  # noqa: E402
+from ptm_core import SYNTHESIS_SCHEMA, format_front_matter, run_formal_verification  # noqa: E402
 from ptm_memory import EpisodicMemoryStore  # noqa: E402
 
 
@@ -1140,6 +1140,116 @@ def seed_example(target: Path) -> None:
         capsule_summary="全栈强制统一使用 PeakHandle (PK-###)，明令禁用 WaveItem、LineCursor、PeakIdx，固化为 SPEC-002。",
         node_refs=["SPEC-002"],
     )
+
+    # 6b. Seed Stage & User-Directed Synthesis Chronicles (`_aiHumanInteract/syntheses/SYN-###.md`)
+    syn_root = target / "_aiHumanInteract" / "syntheses"
+    syn_root.mkdir(parents=True, exist_ok=True)
+    syntheses = [
+        (
+            {
+                "schema_version": SYNTHESIS_SCHEMA,
+                "id": "SYN-001",
+                "title": "第一阶段志：从“更快操作”模糊直觉到零弹窗画布与诚实三态分拣",
+                "kind": "stage_milestone",
+                "status": "endorsed",
+                "trigger_mode": "milestone_boundary",
+                "user_prompt": None,
+                "updated": "2026-11-25",
+                "endorsed_date": "2026-11-25",
+                "endorsement_note": "第一阶段 ST-001 完结复盘确证：保留物理旋转选型脉络与 KD-001 开放边界。",
+                "summary": "记录“更快”一词经概念变体拆解与两份 SVG 认知原型对照后，如何确立零模态直选画布（SPEC-001）与拒绝伪同意的三态技术分拣契约（SPEC-004），并清偿端侧嵌入顾虑（KD-003）。",
+                "origin_question": "如何让科学光谱工作台像拨动实体仪器旋钮般顺手，同时避免责任人对不熟悉的底层技术被迫盲目点 Agree？",
+                "pivotal_shifts": [
+                    "概念重锚（INT-001）：将“更快”从单纯推理吞吐量（IV-1）澄清为缩短意图到视觉反馈的直接认知回路（IV-3）。",
+                    "物理旋转裁决（EVAL-001）：对照 direct-canvas.svg 与 modal-queue.svg 后，否决遮挡视线的审批队列与静默黑盒跳过（WP-003/SPEC-005），确立主画布直选 + 侧栏非阻塞三态声明（WP-001/WP-002）。",
+                    "实测消解顾虑（KD-003）：Apple Silicon 4-bit 量化嵌入实测仅占 ~350MB 内存且热编码 0.26s，正式取消 KD-003 知识债。",
+                ],
+                "crystallized_conclusions": [
+                    "顶层红线 SPEC-001：主画布零模态阻塞，且绝不将沉默或顺从视为架构扩权。",
+                    "可验证契约 SPEC-004：classify_disclosure 仅在 not_understood_prototype 分支自动挂起 KD 书签，由 tests/test_workbench.py 持续守门。",
+                ],
+                "open_horizons": [
+                    "赫布激活扩散参数 beta=0.22 在大规模长周期图谱下的召回信噪比仍挂于 KD-001 观察。",
+                ],
+                "intent_refs": ["INT-001", "INT-002", "INT-005"],
+                "spec_refs": ["SPEC-001", "SPEC-003", "SPEC-004"],
+                "plan_refs": ["MT-001", "ST-001", "WP-001", "WP-002", "WP-006"],
+                "resolved_kd_refs": ["KD-003"],
+                "open_kd_refs": ["KD-001"],
+                "eval_refs": ["EVAL-001", "EVAL-002"],
+                "script_refs": ["web/SpectralCanvas.ts", "src/triage_gate.py", "src/workbench_api.py", "tests/test_workbench.py"],
+                "thread_refs": ["THR-001", "THR-002"],
+                "supersedes": [],
+            },
+            "# SYN-001 · 第一阶段志：零弹窗画布与诚实三态分拣\n\n"
+            "## 1. 原初问题与语境 (Origin & Urstiftung)\n\n"
+            "项目起点并非现成规格书，而是实验员面对传统 Agent 频繁弹窗与黑话堆砌时的双重不适：既渴望像拨动实体旋钮一样直接点选谱线，又拒绝在不理解底层机制时被迫签署虚假的“同意”。\n\n"
+            "## 2. 认知转折与探针印证 (Sinnesgenesis & Pivotal Shifts)\n\n"
+            "- **从心理旋转走向物理旋转**：通过并排检视 `direct-canvas.svg` 与 `modal-queue.svg`，瞬间暴露模态审批流对实验心流的割裂，同时也排除了剥夺知情权的静默跳过方案（`WP-003`）。\n"
+            "- **用实测回执清偿算力疑虑**：针对端侧量化嵌入的内存顾虑（`KD-003`），以实测数据替代猜测并完成清偿。\n\n"
+            "## 3. 固化结论与常驻规范 (Crystallized Knowledge)\n\n"
+            "沉淀为 `SPEC-001`（零弹窗与显式授权不变量）、`SPEC-003`（单向无环编排标准）与 `SPEC-004`（三态分拣后置契约）。\n\n"
+            "## 4. 知识债对账单与未决地平线 (Debt Reckoning & Open Horizons)\n\n"
+            "- **已清偿知识债 (`resolved_kd_refs`):** `KD-003`\n"
+            "- **仍开放边界 (`open_kd_refs`):** `KD-001`（待节点规模扩大后复核扩散衰减阈值）\n\n"
+            "## 主体确证与签注 (Human Endorsement · 2026-11-25)\n\n"
+            "- **Status:** `draft` → `endorsed`\n"
+            "- **Owner Endorsement Note:** 第一阶段 ST-001 完结复盘确证：保留物理旋转选型脉络与 KD-001 开放边界。",
+        ),
+        (
+            {
+                "schema_version": SYNTHESIS_SCHEMA,
+                "id": "SYN-002",
+                "title": "专题认知结晶：跨会话谱峰标识 PK-### 存储演进与事件溯源未决边界",
+                "kind": "topic_synthesis",
+                "status": "draft",
+                "trigger_mode": "user_directed",
+                "user_prompt": "请总结跨会话谱峰标识 PK-### 存储演进与尚未闭合的事件溯源边界",
+                "updated": "2026-11-25",
+                "endorsed_date": None,
+                "endorsement_note": None,
+                "summary": "应用户指令专项汇总谱峰寻址规范（SPEC-002）与首期键值快照（WP-004）落地脉络，并明确多人并发事件溯源（WP-005 / KD-002）暂缓锁定的触发条件。",
+                "origin_question": "如何在跨周复盘时让快捷键与 Agent 稳定共指同一谱峰，同时避免首期过度设计沉重的事件溯源架构？",
+                "pivotal_shifts": [
+                    "术语收束（SPEC-002 / THR-004）：终结 WaveItem、LineCursor 等同义混名，确立全栈唯一标准词 PeakHandle (PK-###)。",
+                    "克制架构锁定（WP-004 vs WP-005）：首期以最小可逆字典快照满足单人跨会话寻址，将高迁移成本的追加式事件溯源挂入 KD-002。",
+                ],
+                "crystallized_conclusions": [
+                    "所有前后端接口统一以 PeakHandle (PK-###) 寻址谱峰特征（SPEC-002）。",
+                    "单人实验场景下 SpectralFeatureStore（WP-004）已通过实测回执覆盖。",
+                ],
+                "open_horizons": [
+                    "当多人协作出现谱峰标注并发覆写冲突时（EVAL-003 风险提示），触发 KD-002 重审并决定是否启动 WP-005。",
+                ],
+                "intent_refs": ["INT-003"],
+                "spec_refs": ["SPEC-002"],
+                "plan_refs": ["ST-002", "WP-004", "WP-005"],
+                "resolved_kd_refs": [],
+                "open_kd_refs": ["KD-002"],
+                "eval_refs": ["EVAL-003"],
+                "script_refs": ["src/spectral_store.py"],
+                "thread_refs": ["THR-003", "THR-004"],
+                "supersedes": [],
+            },
+            "# SYN-002 · 专题认知结晶：PK-### 存储演进与事件溯源边界\n\n"
+            "- **类型 (Kind):** `topic_synthesis` · **触发方式 (Trigger):** `user_directed` · **状态 (Status):** `draft`\n"
+            "- **用户指定总结范围 (User Prompt):** “请总结跨会话谱峰标识 PK-### 存储演进与尚未闭合的事件溯源边界”\n\n"
+            "## 1. 原初问题与语境 (Origin & Urstiftung)\n\n"
+            "实验员希望下周重开同一光谱时仍能精确引用既有谱峰，但对是否一开始就引入 Event Sourcing 抱有审慎怀疑。\n\n"
+            "## 2. 认知转折与探针印证 (Sinnesgenesis & Pivotal Shifts)\n\n"
+            "- 统一领域语言为 `PeakHandle (PK-###)`（`SPEC-002`）。\n"
+            "- 采纳可逆优先策略：先交付 `WP-004` 键值存储，将 `WP-005` 置于 `KD-002` 书签保护之下。\n\n"
+            "## 3. 固化结论与常驻规范 (Crystallized Knowledge)\n\n"
+            "- `SPEC-002` 标准词红线已生效；`src/spectral_store.py` 通过自动化回归校验。\n\n"
+            "## 4. 知识债对账单与未决地平线 (Debt Reckoning & Open Horizons)\n\n"
+            "- **已清偿知识债 (`resolved_kd_refs`):** 无\n"
+            "- **仍开放边界 (`open_kd_refs`):** `KD-002`（待多人并发冲突场景出现时重审，目前本篇保持 `draft` 供责任人审阅签注）",
+        ),
+    ]
+    for meta, body in syntheses:
+        (syn_root / f"{meta['id']}.md").write_text(
+            format_front_matter(meta, body), encoding="utf-8"
+        )
 
     # 7. Execute deterministic formal verification receipt so initial state carries real SHA-256 hashes
     run_formal_verification(target)

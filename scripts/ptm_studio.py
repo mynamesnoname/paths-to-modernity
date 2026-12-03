@@ -793,6 +793,12 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   .toggle-pill.cross-on { border-color: #6E5DC6; background: #F3F1FC; color: #44338A; font-weight: 600; }
   .toggle-pill.verify-on { border-color: #6CA888; background: #ECF7F0; color: #1B5E37; font-weight: 600; }
   .toggle-pill.verify-attn { border-color: #DF8A52; background: #FFF1E6; color: #8F3D14; font-weight: 700; }
+  .toggle-pill.syn-pill { border-color: #BFA882; background: #FAF6EE; color: #5C431D; font-weight: 600; }
+  .toggle-pill.syn-pill:hover { background: #F4ECDD; border-color: #A68B5B; }
+  .toggle-pill.syn-pill .cnt {
+    font-size: 9.5px; font-variant-numeric: tabular-nums;
+    padding: 0 5px; border-radius: 4px; background: rgba(92, 67, 29, 0.12); color: #4A3516;
+  }
   .toggle-pill:disabled { opacity: 0.42; cursor: default; }
 
   /* Legend Strip */
@@ -859,6 +865,7 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   .s-badge.base { background: #E6EFFA; color: #2B5488; }
   .s-badge.flip { background: #FDF3DC; color: #8C5811; border: 1px solid #E9C77B; }
   .s-badge.thr { background: #ECF7F4; color: #19574E; border: 1px solid #96CFC5; }
+  .s-badge.syn { background: #FAF4E6; color: #66491D; border: 1px solid #D4BC8B; }
   .s-id { font-weight: 600; color: #3E4C59; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; flex: none; }
   .s-title { color: #1F2933; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
   .s-via { font-size: 10.5px; color: #8C5811; white-space: nowrap; flex: none; }
@@ -967,6 +974,42 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   .rel-summary span.eval-ok { border-color: #AEB8E8; background: #EEF1FC; color: #364584; font-weight: 600; }
   .rel-summary span.eval-warn { border-color: #E5A882; background: #FFF0E6; color: #8F3D14; font-weight: 600; }
   .rel-summary span.thr-cnt { border-color: #96CFC5; background: #EBF7F5; color: #19574E; font-weight: 600; }
+  .rel-summary span.syn-cnt { border-color: #CFAF7A; background: #FAF4E6; color: #5C431D; font-weight: 600; cursor: pointer; }
+
+  /* Stage & Topic Synthesis Chronicles (SYN-### · 认知结晶 / 阶段志) */
+  .syn-card {
+    border: 1px solid #D9CBB3; border-radius: 10px; padding: 11px 13px;
+    background: #FCFBF8; margin: 8px 0;
+  }
+  .syn-card.draft {
+    border-style: dashed; border-color: #D9A962; background: #FFFDF8;
+  }
+  .syn-card.endorsed {
+    border-left: 3.5px solid #8A6834;
+  }
+  .syn-prompt-box {
+    margin-top: 6px; padding: 6px 9px; border-radius: 6px;
+    background: #F4EFE4; border-left: 3px solid #9B743B;
+    font-size: 11.3px; color: #3D2E16;
+  }
+  .syn-subhead {
+    margin: 9px 0 4px; font-size: 10.5px; font-weight: 700; color: #5C4B32;
+    letter-spacing: 0.04em;
+  }
+  .syn-list { margin: 3px 0 0 16px; padding: 0; font-size: 11.5px; color: #26323D; }
+  .syn-list li { margin: 3px 0; line-height: 1.46; }
+  .syn-kd-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .syn-kd-badge {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px;
+    padding: 2px 7px; border-radius: 5px; cursor: pointer; font-weight: 600;
+  }
+  .syn-kd-badge.resolved { background: #EBF7EF; border: 1px solid #9ACBA9; color: #1B5732; }
+  .syn-kd-badge.open { background: #FFF5E5; border: 1px solid #E3BA78; color: #804D0E; }
+  .syn-body-pre {
+    margin-top: 7px; padding: 8px 10px; border-radius: 7px;
+    background: #F6F5F1; border: 1px solid #E2DFD7; font-size: 11.2px;
+    line-height: 1.52; white-space: pre-wrap; color: #2C3640;
+  }
 
   /* Disentangled Episodic Topic Threads (Turn -> Span -> Thread) */
   .thr-card {
@@ -1178,6 +1221,7 @@ STUDIO_HTML = r"""<!DOCTYPE html>
     <button class="lens-btn" data-lens="scripts">5 · 脚本依赖图 <span class="cnt">{scripts_count}</span></button>
   </div>
   <div class="bar-cluster">
+    <button id="open-syntheses" class="toggle-pill syn-pill" type="button" title="打开阶段性认知结晶与用户指定专题总结卷宗 (_aiHumanInteract/syntheses/)">📚 阶段志 <span class="cnt">{syn_count}</span></button>
     <button id="toggle-verify" class="toggle-pill verify-on" type="button" title="点击切换：双轨徽章 / 聚焦待测与存疑 / 隐藏">✓ 双轨验证: 徽章</button>
     <button id="toggle-cross" class="toggle-pill cross-on" type="button">跨域连线</button>
     <button id="toggle-hebbian" class="toggle-pill on" type="button" title="点击切换：智能聚焦 / 全局网格 / 隐藏">⚡ 赫布: 智能聚焦</button>
@@ -1291,6 +1335,7 @@ let probeActive = false;
 let k = 1, tx = 0, ty = 0, dragging = false, lx = 0, ly = 0, moved = false;
 
 const nodesById = new Map(DATA.nodes.map(n => [n.id, n]));
+const synthesesById = new Map((DATA.syntheses || []).map(s => [s.id, s]));
 const synapsesByNode = new Map();
 DATA.synapses.forEach(s => {
   if (!synapsesByNode.has(s.from)) synapsesByNode.set(s.from, []);
@@ -2072,6 +2117,14 @@ function renderHeaderRelSummary(id) {
       tSpan.append(htmlEl('b', null, String(epr.thread_count)));
       box.append(tSpan);
     }
+    const nodeSyns = node.raw.syntheses || [];
+    if (nodeSyns.length > 0) {
+      const sSpan = htmlEl('span', 'syn-cnt', '📚 阶段志 ');
+      sSpan.append(htmlEl('b', null, String(nodeSyns.length)));
+      sSpan.title = '点击查看收录本节点的认知结晶 / 阶段志';
+      sSpan.addEventListener('click', () => openSynthesesDrawer(nodeSyns[0].id));
+      box.append(sSpan);
+    }
   }
   if (rel) {
     const counts = [
@@ -2596,6 +2649,9 @@ function selectNode(id, focusThreadId = null) {
     }
   }
 
+  const synSection = renderNodeSyntheses(n);
+  if (synSection) body.append(synSection);
+
   const epSection = renderEpisodicThreads(n, focusThreadId);
   if (epSection) body.append(epSection);
 
@@ -2617,6 +2673,264 @@ function selectNode(id, focusThreadId = null) {
   history.replaceState(null, '', '#' + encodeURIComponent(id));
 }
 
+const SYN_STATUS_MAP = {
+  endorsed: ['verified', '✓ ENDORSED · 已签注确证'],
+  draft: ['concerns', '✎ DRAFT · 待主体审阅'],
+  superseded: ['noted', '↓ SUPERSEDED · 已更替']
+};
+const SYN_TRIGGER_MAP = {
+  user_directed: '🎯 用户指定总结',
+  milestone_boundary: '🏛 阶段边界沉淀',
+  kd_reckoning: '⚖ 知识债专项盘点'
+};
+
+function highlightSynthesisConstellation(syn) {
+  if (!syn) return;
+  if (currentLens !== 'overview') setLens('overview');
+  clearProbeAndBlast();
+  const targetSet = new Set([
+    ...(syn.intent_refs || []),
+    ...(syn.spec_refs || []),
+    ...(syn.plan_refs || []),
+    ...(syn.resolved_kd_refs || []),
+    ...(syn.open_kd_refs || []),
+    ...(syn.script_refs || []).map(s => 'SCR:' + s)
+  ].filter(id => nodesById.has(id)));
+  if (!targetSet.size) return;
+  probeActive = true;
+  nodeLayer.querySelectorAll('.g-node').forEach(g => {
+    if (targetSet.has(g.dataset.id)) g.classList.add('probe-base');
+    else g.classList.add('dimmed');
+  });
+  [...structLayer.children, ...crossLayer.children].forEach(p => {
+    if (targetSet.has(p.dataset.from) && targetSet.has(p.dataset.to)) p.classList.add('edge-hot');
+  });
+  const banner = document.getElementById('probe-banner');
+  document.getElementById('probe-label').textContent =
+    `📚 阶段志星座聚焦 (${syn.id})：共关联 ${targetSet.size} 个五图节点`;
+  banner.classList.add('on');
+}
+
+function renderNodeSyntheses(n) {
+  const raw = n.raw || {};
+  const briefSyns = raw.syntheses || [];
+  if (!briefSyns.length) return null;
+
+  const wrap = htmlEl('div');
+  wrap.append(htmlEl('div', 'sec-title', `所属认知结晶与阶段志 (Synthesis Chronicles · ${briefSyns.length})`));
+
+  briefSyns.forEach(bs => {
+    const full = synthesesById.get(bs.id) || bs;
+    const card = htmlEl('div', 'syn-card ' + (full.status || 'draft'));
+    const head = htmlEl('div', 'ver-head');
+    const [bCls, bTxt] = SYN_STATUS_MAP[full.status] || ['noted', full.status];
+    head.append(
+      htmlEl('span', null, `${full.id} · ${full.title}`),
+      htmlEl('span', 'ver-pill ' + bCls, bTxt)
+    );
+    card.append(head);
+
+    const meta = htmlEl('div', 'p-meta');
+    meta.textContent = `${SYN_TRIGGER_MAP[full.trigger_mode] || full.trigger_mode} · ${full.kind} · ${full.updated}`;
+    card.append(meta);
+
+    if (full.user_prompt) {
+      card.append(htmlEl('div', 'syn-prompt-box', `用户指定范围：“${full.user_prompt}”`));
+    }
+    if (full.summary) {
+      card.append(htmlEl('div', 'quote-box', full.summary));
+    }
+    const actRow = htmlEl('div', 'p-actions');
+    const openBtn = htmlEl('button', 'p-btn', '📖 阅读完整阶段志 →');
+    openBtn.addEventListener('click', () => openSynthesesDrawer(full.id));
+    const hlBtn = htmlEl('button', 'p-btn hebb', '⚡ 在画布聚焦本篇星座');
+    hlBtn.addEventListener('click', () => highlightSynthesisConstellation(full));
+    actRow.append(openBtn, hlBtn);
+    card.append(actRow);
+    wrap.append(card);
+  });
+  return wrap;
+}
+
+function openSynthesesDrawer(focusSynId = null) {
+  const wasHidden = panelEl.hidden;
+  selectedId = null;
+  panelEl.hidden = false;
+  document.body.classList.add('panel-open');
+  if (wasHidden) fitOverview();
+  reapplyHighlights();
+
+  const head = document.getElementById('panel-head');
+  const body = document.getElementById('panel-body');
+  head.style.background = '#F7F3EA';
+  head.style.borderBottomColor = '#DFD3BE';
+
+  const allSyns = DATA.syntheses || [];
+  const endorsedCnt = allSyns.filter(s => s.status === 'endorsed').length;
+  const draftCnt = allSyns.filter(s => s.status === 'draft').length;
+
+  document.getElementById('p-kicker').textContent = 'SINNESGENESIS & ERFAHRUNG · 认知结晶与阶段志卷宗';
+  document.getElementById('p-title').textContent = `📚 阶段性知识固定 (_aiHumanInteract/syntheses/)`;
+  document.getElementById('p-meta').textContent =
+    `共 ${allSyns.length} 篇卷宗 · 已签注确证 ${endorsedCnt} 篇 · 待审草稿 ${draftCnt} 篇`;
+
+  const relBox = document.getElementById('p-rel-summary');
+  relBox.replaceChildren();
+  relBox.append(
+    htmlEl('span', 'ver-ok', `✓ 已签注 ${endorsedCnt}`),
+    htmlEl('span', 'ver-warn', `✎ 待审草稿 ${draftCnt}`),
+    htmlEl('span', null, '支持里程碑沉淀 & 用户命令定向总结')
+  );
+
+  const actions = document.getElementById('p-actions');
+  actions.replaceChildren();
+  if (focusSynId && synthesesById.has(focusSynId)) {
+    const focusSyn = synthesesById.get(focusSynId);
+    const hlBtn = htmlEl('button', 'p-btn hebb', `⚡ 在画布聚焦 ${focusSyn.id} 涉及节点`);
+    hlBtn.addEventListener('click', () => highlightSynthesisConstellation(focusSyn));
+    actions.append(hlBtn);
+  }
+
+  body.replaceChildren();
+  body.scrollTop = 0;
+
+  const cmdHint = htmlEl('div', 'cmd-preview');
+  cmdHint.textContent = 'python3 -B scripts/ptm.py synthesis pack <repo> --topic "指定总结的主题或问题"';
+  body.append(htmlEl('div', 'sec-title', '用户指定内容触发命令 (User-Directed Consolidation CLI)'), cmdHint);
+
+  if (!allSyns.length) {
+    body.append(htmlEl('p', 'p-meta', '当前仓库尚未建立 SYN-### 阶段志。可在里程碑边界或随时向 Agent 指定主题触发总结固定。'));
+    return;
+  }
+
+  allSyns.forEach(syn => {
+    const card = htmlEl('div', 'syn-card ' + (syn.status || 'draft'));
+    card.dataset.synId = syn.id;
+    const h = htmlEl('div', 'ver-head');
+    const [bCls, bTxt] = SYN_STATUS_MAP[syn.status] || ['noted', syn.status];
+    h.append(
+      htmlEl('span', null, `${syn.id} · ${syn.title}`),
+      htmlEl('span', 'ver-pill ' + bCls, bTxt)
+    );
+    card.append(h);
+
+    card.append(
+      htmlEl(
+        'div',
+        'p-meta',
+        `${SYN_TRIGGER_MAP[syn.trigger_mode] || syn.trigger_mode} · 类型: ${syn.kind} · 更新: ${syn.updated}` +
+          (syn.endorsed_date ? ` · 签注: ${syn.endorsed_date}` : '')
+      )
+    );
+
+    if (syn.user_prompt) {
+      card.append(htmlEl('div', 'syn-prompt-box', `🎯 用户指定总结指令：“${syn.user_prompt}”`));
+    }
+    if (syn.summary) {
+      card.append(htmlEl('div', 'quote-box', syn.summary));
+    }
+    if (syn.origin_question) {
+      card.append(htmlEl('div', 'syn-subhead', '1 · 原初问题与语境 (Origin & Urstiftung)'));
+      card.append(htmlEl('div', 'p-meta', syn.origin_question));
+    }
+    if ((syn.pivotal_shifts || []).length) {
+      card.append(htmlEl('div', 'syn-subhead', '2 · 认知转折与探针印证 (Sinnesgenesis & Shifts)'));
+      const ul = htmlEl('ul', 'syn-list');
+      syn.pivotal_shifts.forEach(s => ul.append(htmlEl('li', null, s)));
+      card.append(ul);
+    }
+    if ((syn.crystallized_conclusions || []).length) {
+      card.append(htmlEl('div', 'syn-subhead', '3 · 固化结论与常驻规范 (Crystallized Knowledge)'));
+      const ul = htmlEl('ul', 'syn-list');
+      syn.crystallized_conclusions.forEach(c => ul.append(htmlEl('li', null, c)));
+      card.append(ul);
+    }
+
+    const dr = syn.debt_reckoning || {};
+    const resDebts = dr.resolved_debts || [];
+    const openDebts = dr.open_debts || [];
+    if (resDebts.length || openDebts.length || (syn.open_horizons || []).length) {
+      card.append(htmlEl('div', 'syn-subhead', '4 · 知识债对账单与未决地平线 (Debt Reckoning & Open Horizons)'));
+      if (resDebts.length || openDebts.length) {
+        const kdRow = htmlEl('div', 'syn-kd-row');
+        resDebts.forEach(d => {
+          const b = htmlEl('span', 'syn-kd-badge resolved', `✓ 已清偿 ${d.id}: ${d.term} (${d.status})`);
+          b.addEventListener('click', () => {
+            if (!activePositions()[d.id]) setLens('overview');
+            selectNode(d.id);
+          });
+          kdRow.append(b);
+        });
+        openDebts.forEach(d => {
+          const b = htmlEl('span', 'syn-kd-badge open', `⏳ 仍开放 ${d.id}: ${d.term}`);
+          b.addEventListener('click', () => {
+            if (!activePositions()[d.id]) setLens('overview');
+            selectNode(d.id);
+          });
+          kdRow.append(b);
+        });
+        card.append(kdRow);
+      }
+      (dr.drift_warnings || []).forEach(w => {
+        const wRow = htmlEl('div', 'qual-row risk');
+        wRow.append(htmlEl('span', null, '⚠ 状态演进提示: ' + w));
+        card.append(wRow);
+      });
+      if ((syn.open_horizons || []).length) {
+        const ul = htmlEl('ul', 'syn-list');
+        syn.open_horizons.forEach(oh => ul.append(htmlEl('li', null, oh)));
+        card.append(ul);
+      }
+    }
+
+    const linkedTargets = [
+      ...(syn.intent_refs || []),
+      ...(syn.spec_refs || []),
+      ...(syn.plan_refs || []),
+      ...(syn.script_refs || []).map(s => 'SCR:' + s)
+    ].filter(tid => nodesById.has(tid));
+    if (linkedTargets.length) {
+      card.append(htmlEl('div', 'syn-subhead', '5 · 关联五图节点锚点'));
+      const rw = htmlEl('div', 'rel-values');
+      linkedTargets.forEach(tid => rw.append(makeRelationPill(tid)));
+      card.append(rw);
+    }
+
+    const actBar = htmlEl('div', 'p-actions');
+    const hlBtn = htmlEl('button', 'p-btn hebb', '⚡ 在画布聚焦本篇星座');
+    hlBtn.addEventListener('click', () => highlightSynthesisConstellation(syn));
+    actBar.append(hlBtn);
+    card.append(actBar);
+
+    if (syn.status === 'draft') {
+      const endCmd = htmlEl('div', 'cmd-preview');
+      endCmd.textContent = `python3 -B scripts/ptm.py synthesis endorse <repo> ${syn.id} --note "已审阅确认本篇结论与未决边界"`;
+      card.append(endCmd);
+    }
+
+    if (syn.body) {
+      const det = htmlEl('details', 'thr-details');
+      if (focusSynId === syn.id) det.open = true;
+      det.append(htmlEl('summary', null, `展开完整 Markdown 原文 (${syn.source})`));
+      det.append(htmlEl('div', 'syn-body-pre', syn.body));
+      card.append(det);
+    }
+
+    body.append(card);
+  });
+
+  if (focusSynId) {
+    const targetCard = body.querySelector(`.syn-card[data-syn-id="${CSS.escape(focusSynId)}"]`);
+    if (targetCard) {
+      targetCard.scrollIntoView({ block: 'start' });
+      highlightSynthesisConstellation(synthesesById.get(focusSynId));
+    }
+    history.replaceState(null, '', '#' + encodeURIComponent(focusSynId));
+  } else {
+    history.replaceState(null, '', '#syntheses');
+  }
+}
+
 function closePanel() {
   selectedId = null;
   panelEl.hidden = true;
@@ -2636,6 +2950,7 @@ function setLens(lens) {
 document.querySelectorAll('.lens-btn').forEach(btn => {
   btn.addEventListener('click', () => setLens(btn.dataset.lens));
 });
+document.getElementById('open-syntheses').addEventListener('click', () => openSynthesesDrawer());
 document.getElementById('toggle-verify').addEventListener('click', (e) => {
   const order = ['badges', 'attention', 'off'];
   verifyMode = order[(order.indexOf(verifyMode) + 1) % order.length];
@@ -2720,16 +3035,38 @@ function renderSearchDropdown() {
   }
   const hits = runSpreadingProbe(q, false);
   const qLower = q.toLowerCase();
+  const synHits = (DATA.syntheses || []).filter(syn => {
+    const blob = (
+      syn.id + ' ' + syn.title + ' ' + (syn.summary || '') + ' ' +
+      (syn.user_prompt || '') + ' ' + (syn.origin_question || '') + ' ' +
+      (syn.pivotal_shifts || []).join(' ') + ' ' +
+      (syn.crystallized_conclusions || []).join(' ')
+    ).toLowerCase();
+    return qLower.split(/\s+/).filter(Boolean).every(tok => blob.includes(tok));
+  }).slice(0, 3);
   const threadHits = (DATA.episodic_threads || []).filter(th => {
     const blob = (th.id + ' ' + th.title + ' ' + (th.capsule_summary || '') + ' ' +
       (th.spans || []).map(s => s.user_slice + ' ' + s.assistant_slice).join(' ')).toLowerCase();
     return qLower.split(/\s+/).filter(Boolean).every(tok => blob.includes(tok));
   }).slice(0, 3);
 
-  if (!hits.length && !threadHits.length) {
-    searchResults.append(htmlEl('div', 'p-meta', '未找到匹配或关联激活节点与对话线索。'));
+  if (!hits.length && !threadHits.length && !synHits.length) {
+    searchResults.append(htmlEl('div', 'p-meta', '未找到匹配或关联激活节点、阶段志与对话线索。'));
     return;
   }
+  synHits.forEach(syn => {
+    const row = htmlEl('div', 's-row');
+    row.append(
+      htmlEl('span', 's-badge syn', `📚 阶段志 (${syn.status})`),
+      htmlEl('span', 's-id', syn.id),
+      htmlEl('span', 's-title', syn.title)
+    );
+    row.addEventListener('click', () => {
+      searchSurface.hidden = true;
+      openSynthesesDrawer(syn.id);
+    });
+    searchResults.append(row);
+  });
   threadHits.forEach(th => {
     const targetNid = ((th.linked_nodes || [])[0] || {}).node_id;
     const row = htmlEl('div', 's-row');
@@ -2814,7 +3151,9 @@ window.addEventListener('resize', fitOverview);
 renderScene();
 fitOverview();
 const initHash = decodeURIComponent(location.hash.slice(1));
-if (initHash && nodesById.has(initHash)) selectNode(initHash);
+if (initHash === 'syntheses') openSynthesesDrawer();
+else if (initHash && synthesesById.has(initHash)) openSynthesesDrawer(initHash);
+else if (initHash && nodesById.has(initHash)) selectNode(initHash);
 </script>
 </body>
 </html>
@@ -3014,6 +3353,7 @@ def build_studio_html(
         "prototypes": prototypes,
         "verification_report": federated.get("verification_report", {}),
         "episodic_threads": federated.get("episodic_memory", {}).get("threads", []),
+        "syntheses": federated.get("syntheses", {}).get("nodes", []),
     }
 
     embed_model = str(hebbian_payload.get("embedding_model", "local"))
@@ -3030,6 +3370,7 @@ def build_studio_html(
         .replace("{plan_count}", str(len(federated.get("plan", {}).get("nodes", []))))
         .replace("{kd_count}", str(len(federated.get("knowledge_debt", {}).get("nodes", []))))
         .replace("{scripts_count}", str(len(federated.get("scripts", {}).get("nodes", []))))
+        .replace("{syn_count}", str(len(federated.get("syntheses", {}).get("nodes", []))))
         .replace(
             "{studio_payload}",
             json.dumps(studio_payload, ensure_ascii=False).replace("</", "<\\/"),

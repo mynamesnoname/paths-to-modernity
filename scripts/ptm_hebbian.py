@@ -467,6 +467,20 @@ def _eval_context_snippet(node: Mapping[str, Any]) -> str:
     return " Evaluations: " + " | ".join(parts)
 
 
+def _synthesis_context_snippet(node: Mapping[str, Any]) -> str:
+    syns = node.get("syntheses") or []
+    if not syns:
+        return ""
+    parts = []
+    for syn in syns:
+        shifts = "; ".join(syn.get("pivotal_shifts") or [])
+        parts.append(
+            f"[Synthesis {syn['id']} ({syn['status']} · {syn['kind']})] {syn['title']}: {syn['summary']}"
+            + (f" Shifts: {shifts}." if shifts else "")
+        )
+    return " Syntheses: " + " | ".join(parts)
+
+
 def _unified_nodes_from_federated(federated: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Convert all 5 federated graphs into rich textual descriptors for associative indexing."""
     unified: list[dict[str, Any]] = []
@@ -485,6 +499,7 @@ def _unified_nodes_from_federated(federated: Mapping[str, Any]) -> list[dict[str
             f"Concepts & variants: {concepts_txt}. Alternatives: {alts_txt}. "
             f"Qualities: {'; '.join(n.get('qualities', []))}."
             + _eval_context_snippet(n)
+            + _synthesis_context_snippet(n)
         )
         unified.append(
             {
@@ -512,6 +527,7 @@ def _unified_nodes_from_federated(federated: Mapping[str, Any]) -> list[dict[str
             f"Contract/Schema: {n.get('signature_or_schema') or ''}. "
             f"Postconditions: {posts}."
             + _eval_context_snippet(n)
+            + _synthesis_context_snippet(n)
         )
         kws = _extract_keywords(text)
         if n.get("canonical_term"):
@@ -540,6 +556,7 @@ def _unified_nodes_from_federated(federated: Mapping[str, Any]) -> list[dict[str
             f"Approach: {n.get('approach', '')}. Problem: {ctx.get('problem', '')}. "
             f"Qualities: {'; '.join(n.get('qualities', []))}."
             + _eval_context_snippet(n)
+            + _synthesis_context_snippet(n)
         )
         unified.append(
             {
@@ -558,6 +575,7 @@ def _unified_nodes_from_federated(federated: Mapping[str, Any]) -> list[dict[str
             f"[KnowledgeDebt {n['id']}] {n['term']} ({n['kind']}, {n['status']}). "
             f"Revisit when: {n['revisit_when']}. "
             f"Counterproposal: {n.get('counterproposal') or ''}."
+            + _synthesis_context_snippet(n)
         )
         unified.append(
             {
@@ -1258,6 +1276,45 @@ class HebbianAssociativeEngine:
                 )
         related_threads.sort(key=lambda t: (-t["relevance_score"], t["id"]))
 
+        # Surface matching `SYN-###` stage & topic synthesis chronicles
+        related_syntheses: list[dict[str, Any]] = []
+        for syn in federated.get("syntheses", {}).get("nodes", []):
+            syn_targets = set(
+                [
+                    *syn.get("intent_refs", []),
+                    *syn.get("spec_refs", []),
+                    *syn.get("plan_refs", []),
+                    *syn.get("resolved_kd_refs", []),
+                    *syn.get("open_kd_refs", []),
+                    *(f"SCR:{s}" for s in syn.get("script_refs", [])),
+                ]
+            )
+            syn_kws = _extract_keywords(
+                f"{syn['title']} {syn['summary']} {syn.get('origin_question', '')} "
+                f"{syn.get('user_prompt') or ''} "
+                + " ".join(syn.get("pivotal_shifts", []))
+                + " "
+                + " ".join(syn.get("crystallized_conclusions", []))
+            )
+            kw_hit = len(anchor_kws & syn_kws) / max(1, len(anchor_kws)) if anchor_kws else 0.0
+            direct_hit = bool(anchor_nid and anchor_nid in syn_targets)
+            overlap_nodes = sorted(syn_targets & top_hit_ids)
+            if direct_hit or overlap_nodes or kw_hit > 0.08:
+                s_score = (1.0 if direct_hit else 0.0) + 0.25 * len(overlap_nodes) + kw_hit
+                related_syntheses.append(
+                    {
+                        "id": syn["id"],
+                        "title": syn["title"],
+                        "kind": syn["kind"],
+                        "status": syn["status"],
+                        "trigger_mode": syn["trigger_mode"],
+                        "summary": syn["summary"],
+                        "matched_nodes": overlap_nodes,
+                        "relevance_score": round(s_score, 4),
+                    }
+                )
+        related_syntheses.sort(key=lambda s: (-s["relevance_score"], s["id"]))
+
         return {
             "anchor": anchor_info,
             "embedding_backend": self.embedder.active_backend,
@@ -1267,6 +1324,7 @@ class HebbianAssociativeEngine:
             "novel_discoveries": novel_top,
             "related_evaluations": related_evals[:5],
             "related_threads": related_threads[:5],
+            "related_syntheses": related_syntheses[:5],
             "by_graph": by_graph,
         }
 
@@ -1336,3 +1394,385 @@ class HebbianAssociativeEngine:
             json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         return payload
+
+
+def collect_synthesis_dossier(
+    repo_root: Path,
+    federated: Mapping[str, Any],
+    engine: HebbianAssociativeEngine,
+    *,
+    topic: str | None = None,
+    scope: str | None = None,
+    nodes: Sequence[str] = (),
+    threads: Sequence[str] = (),
+    top_k: int = 8,
+    expand_neighbors: bool = True,
+) -> dict[str, Any]:
+    """Assemble a cross-graph + episodic Sinnesgenesis dossier for stage or user-directed synthesis.
+
+    Supports:
+    - User-directed custom consolidation (`topic="..."`, `nodes=[...]`, `threads=[...]`)
+    - Milestone boundary consolidation (`scope="MT-001"` / `scope="ST-001"`)
+    - Default stage snapshot when no filter is given
+    """
+    repo_root = repo_root.resolve()
+    clean_topic = topic.strip() if topic and topic.strip() else None
+    clean_scope = scope.strip().upper() if scope and scope.strip() else None
+
+    intent_by_id = {n["id"]: n for n in federated.get("intent", {}).get("nodes", [])}
+    spec_by_id = {n["id"]: n for n in federated.get("specs", {}).get("nodes", [])}
+    plan_by_id = {n["id"]: n for n in federated.get("plan", {}).get("nodes", [])}
+    kd_by_id = {n["id"]: n for n in federated.get("knowledge_debt", {}).get("nodes", [])}
+    script_by_id = {n["id"]: n for n in federated.get("scripts", {}).get("nodes", [])}
+    eval_by_id = {n["id"]: n for n in federated.get("evaluations", {}).get("nodes", [])}
+    thread_by_id = {t["id"]: t for t in federated.get("episodic_memory", {}).get("threads", [])}
+
+    selected_graph_ids: set[str] = set()
+    selected_eval_ids: set[str] = set()
+    selected_thread_ids: set[str] = set()
+    retrieval_trace: list[dict[str, Any]] = []
+
+    # 1. Explicit Plan subtree (`--scope MT-001` / `ST-001` / `LT-001` / `WP-001`)
+    if clean_scope:
+        if clean_scope not in plan_by_id:
+            raise ValueError(
+                f"Unknown plan scope {clean_scope!r}. Available plan IDs: "
+                + ", ".join(sorted(plan_by_id)[:10])
+            )
+        children_map: dict[str, list[str]] = defaultdict(list)
+        for pid, pn in plan_by_id.items():
+            parent = pn.get("parent")
+            if parent:
+                children_map[parent].append(pid)
+        queue = [clean_scope]
+        subtree_plans: set[str] = set()
+        while queue:
+            cur = queue.pop(0)
+            if cur not in subtree_plans:
+                subtree_plans.add(cur)
+                queue.extend(sorted(children_map.get(cur, ())))
+        selected_graph_ids.update(subtree_plans)
+
+    # 2. Explicit `--nodes`
+    for raw_n in nodes:
+        cand = raw_n.strip()
+        if not cand:
+            continue
+        resolved = engine.resolve_node_id(cand)
+        if resolved:
+            selected_graph_ids.add(resolved)
+        elif cand.upper() in eval_by_id:
+            selected_eval_ids.add(cand.upper())
+        else:
+            raise ValueError(f"Unknown node reference {cand!r} in --nodes")
+
+    # 3. Explicit `--threads`
+    for raw_t in threads:
+        tid = raw_t.strip().upper()
+        if not tid:
+            continue
+        if thread_by_id and tid not in thread_by_id:
+            raise ValueError(f"Unknown episodic thread {tid!r} in --threads")
+        selected_thread_ids.add(tid)
+        th = thread_by_id.get(tid)
+        if th:
+            for lnk in th.get("linked_nodes", []):
+                nid = lnk.get("node_id")
+                if nid and nid in engine.nodes:
+                    selected_graph_ids.add(nid)
+
+    # 4. User-directed natural-language `--topic` (Dual-Path Hebbian + SQLite Episodic hybrid search)
+    if clean_topic:
+        q_res = engine.query(
+            clean_topic,
+            top_k=max(2, top_k),
+            max_flipped=min(4, max(2, top_k // 2)),
+            reinforce=False,
+        )
+        if q_res.get("resolved_anchor_node"):
+            selected_graph_ids.add(q_res["resolved_anchor_node"])
+        for r in q_res.get("results", []):
+            # Keep strong semantic/keyword hits or spreading flips; avoid irrelevant zero-score tails
+            if (
+                r.get("final_score", 0.0) >= 0.18
+                or r.get("keyword_overlap", 0.0) > 0.0
+                or len(retrieval_trace) < 4
+            ):
+                selected_graph_ids.add(r["id"])
+                retrieval_trace.append(
+                    {
+                        "id": r["id"],
+                        "graph": r["graph"],
+                        "title": r["title"],
+                        "path": r["path"],
+                        "final_score": r["final_score"],
+                    }
+                )
+        turns_jsonl = repo_root / "_aiHumanInteract" / "episodes" / "turns.jsonl"
+        sqlite_db = repo_root / "_aiHumanInteract" / ".cache" / "memory.sqlite"
+        if turns_jsonl.is_file() or sqlite_db.is_file():
+            ep_store = engine.make_episodic_store()
+            if turns_jsonl.is_file():
+                ep_store.sync_portable_episodes(federated)
+            span_hits = ep_store.search_spans(clean_topic, top_k=max(4, top_k))
+            for sh in span_hits.get("results", []):
+                tid = sh.get("primary_thread_id") or sh.get("thread_id")
+                if tid:
+                    selected_thread_ids.add(tid)
+                    th = thread_by_id.get(tid)
+                    if th:
+                        for lnk in th.get("linked_nodes", []):
+                            nid = lnk.get("node_id")
+                            if nid and nid in engine.nodes:
+                                selected_graph_ids.add(nid)
+
+    # 5. Default stage snapshot if no filter was passed
+    if not (clean_topic or clean_scope or nodes or threads):
+        for iid, inode in intent_by_id.items():
+            if inode.get("status") in {"crystallized", "clarified", "reopened"}:
+                selected_graph_ids.add(iid)
+        for sid, snode in spec_by_id.items():
+            if snode.get("status") == "enforced":
+                selected_graph_ids.add(sid)
+        for pid, pnode in plan_by_id.items():
+            if pnode.get("status") in {"done", "in_progress"}:
+                selected_graph_ids.add(pid)
+        selected_graph_ids.update(kd_by_id.keys())
+        selected_eval_ids.update(eval_by_id.keys())
+        selected_thread_ids.update(thread_by_id.keys())
+
+    # 6. Expand 1-hop declared cross-graph context around seed nodes so Why/Spec/KD stay coherent
+    if expand_neighbors and selected_graph_ids:
+        seed_snapshot = set(selected_graph_ids)
+        for edge in federated.get("cross_edges", []):
+            u, v = edge.get("from"), edge.get("to")
+            if u in seed_snapshot and v:
+                # Only auto-pull scripts if scope/nodes explicitly targeted, or top-3 scripts later
+                if not v.startswith("SCR:") or clean_scope or nodes:
+                    selected_graph_ids.add(v)
+            elif v in seed_snapshot and u:
+                if not u.startswith("SCR:") or clean_scope or nodes:
+                    selected_graph_ids.add(u)
+
+    # Also pull matching evaluations & threads touching selected_graph_ids
+    for eid, ev in eval_by_id.items():
+        ev_targets = {
+            *ev.get("evaluates_intents", []),
+            *ev.get("evaluates_specs", []),
+            *ev.get("evaluates_plans", []),
+            *(f"SCR:{s}" for s in ev.get("evaluates_scripts", [])),
+        }
+        if ev_targets & selected_graph_ids:
+            selected_eval_ids.add(eid)
+
+    for tid, th in thread_by_id.items():
+        th_targets = {lnk["node_id"] for lnk in th.get("linked_nodes", [])}
+        if th_targets & selected_graph_ids:
+            selected_thread_ids.add(tid)
+
+    # Partition IDs cleanly by graph type
+    intent_refs = sorted(x for x in selected_graph_ids if x in intent_by_id)
+    spec_refs = sorted(x for x in selected_graph_ids if x in spec_by_id)
+    plan_refs = sorted(x for x in selected_graph_ids if x in plan_by_id)
+    kd_all = sorted(x for x in selected_graph_ids if x in kd_by_id)
+    resolved_kd_refs = [k for k in kd_all if kd_by_id[k].get("status") in {"affirmed", "rejected"}]
+    open_kd_refs = [k for k in kd_all if kd_by_id[k].get("status") == "open"]
+    script_refs = sorted(
+        script_by_id[x]["path"]
+        for x in selected_graph_ids
+        if x in script_by_id and script_by_id[x].get("status") != "planned_missing"
+    )[:10]
+    eval_refs = sorted(selected_eval_ids)
+    thread_refs = sorted(selected_thread_ids)
+
+    # Determine trigger_mode & suggested_kind
+    if clean_topic or nodes or threads:
+        trigger_mode = "user_directed"
+        if clean_topic and any(
+            kw in clean_topic.lower() for kw in ("kd", "知识债", "debt", "书签", "未决")
+        ):
+            suggested_kind = "kd_reckoning"
+        elif clean_scope:
+            suggested_kind = "stage_milestone"
+        else:
+            suggested_kind = "topic_synthesis"
+    elif clean_scope:
+        trigger_mode = "milestone_boundary"
+        suggested_kind = "stage_milestone"
+    else:
+        trigger_mode = "milestone_boundary"
+        suggested_kind = "stage_milestone"
+
+    # Build rich Sinnesgenesis evidence blocks
+    origins_and_utterances = []
+    for iid in intent_refs:
+        inode = intent_by_id[iid]
+        chosen_vars: list[str] = []
+        rejected_vars: list[str] = []
+        for c in inode.get("concepts", []):
+            sel_v = c.get("selected_variant")
+            for v in c.get("interpretive_variants", []):
+                desc = f"{c.get('name', '')} -> {v.get('id', '')}: {v.get('meaning', '')}"
+                if sel_v == v.get("id") or v.get("selected"):
+                    chosen_vars.append(desc)
+                else:
+                    rejected_vars.append(desc)
+        sel_alts = [
+            a.get("approach", "")
+            for a in inode.get("implementation_alternatives", [])
+            if a.get("selected")
+        ]
+        protos = [
+            a.get("prototype")
+            for a in inode.get("implementation_alternatives", [])
+            if a.get("prototype")
+        ]
+        origins_and_utterances.append(
+            {
+                "id": iid,
+                "title": inode["title"],
+                "status": inode["status"],
+                "raw_utterance": inode["raw_utterance"],
+                "chosen_variants": chosen_vars,
+                "rejected_variants": rejected_vars,
+                "selected_alternatives": sel_alts,
+                "prototypes": protos,
+                "qualities": inode.get("qualities", []),
+            }
+        )
+
+    normative_specs = [
+        {
+            "id": sid,
+            "title": spec_by_id[sid]["title"],
+            "kind": spec_by_id[sid]["kind"],
+            "canonical_term": spec_by_id[sid].get("canonical_term"),
+            "summary": spec_by_id[sid]["summary"],
+            "do_rules": spec_by_id[sid].get("do_rules", []),
+            "dont_rules": spec_by_id[sid].get("dont_rules", []),
+        }
+        for sid in spec_refs
+    ]
+
+    plan_milestones = [
+        {
+            "id": pid,
+            "level": plan_by_id[pid]["level"],
+            "title": plan_by_id[pid]["title"],
+            "status": plan_by_id[pid]["status"],
+            "objective": plan_by_id[pid]["objective"],
+            "approach": plan_by_id[pid].get("approach"),
+            "verification_status": (plan_by_id[pid].get("verification") or {}).get(
+                "status", "unverified"
+            ),
+        }
+        for pid in plan_refs
+    ]
+
+    evaluations_and_surprises = [
+        {
+            "id": eid,
+            "title": eval_by_id[eid]["title"],
+            "verdict": eval_by_id[eid]["verdict"],
+            "perspective": eval_by_id[eid]["perspective"],
+            "summary": eval_by_id[eid]["summary"],
+            "preserved_qualities": eval_by_id[eid].get("preserved_qualities", []),
+            "at_risk_qualities": eval_by_id[eid].get("at_risk_qualities", []),
+        }
+        for eid in eval_refs
+    ]
+
+    resolved_debts = [
+        {
+            "id": kid,
+            "term": kd_by_id[kid]["term"],
+            "status": kd_by_id[kid]["status"],
+            "resolution_note": kd_by_id[kid].get("resolution_note"),
+            "counterproposal": kd_by_id[kid].get("counterproposal"),
+        }
+        for kid in resolved_kd_refs
+    ]
+    open_debts = [
+        {
+            "id": kid,
+            "term": kd_by_id[kid]["term"],
+            "status": kd_by_id[kid]["status"],
+            "revisit_when": kd_by_id[kid]["revisit_when"],
+        }
+        for kid in open_kd_refs
+    ]
+
+    episodic_threads = []
+    for tid in thread_refs:
+        th = thread_by_id.get(tid)
+        if not th:
+            continue
+        episodic_threads.append(
+            {
+                "id": tid,
+                "title": th["title"],
+                "status": th["status"],
+                "span_count": th["span_count"],
+                "capsule_summary": th.get("capsule_summary"),
+                "sample_spans": [
+                    {
+                        "turn_id": sp.get("turn_id"),
+                        "user_slice": sp.get("user_slice", "")[:240],
+                        "assistant_slice": sp.get("assistant_slice", "")[:240],
+                    }
+                    for sp in th.get("spans", [])[:4]
+                ],
+            }
+        )
+
+    selected_union = set(intent_refs) | set(spec_refs) | set(plan_refs) | set(kd_all)
+    overlapping_syntheses = []
+    for syn in federated.get("syntheses", {}).get("nodes", []):
+        syn_union = {
+            *syn.get("intent_refs", []),
+            *syn.get("spec_refs", []),
+            *syn.get("plan_refs", []),
+            *syn.get("resolved_kd_refs", []),
+            *syn.get("open_kd_refs", []),
+        }
+        ov = sorted(selected_union & syn_union)
+        if ov:
+            overlapping_syntheses.append(
+                {
+                    "id": syn["id"],
+                    "title": syn["title"],
+                    "status": syn["status"],
+                    "kind": syn["kind"],
+                    "overlapping_nodes": ov,
+                }
+            )
+
+    return {
+        "trigger_mode": trigger_mode,
+        "suggested_kind": suggested_kind,
+        "user_prompt": clean_topic,
+        "scope_root": clean_scope,
+        "retrieval_trace": retrieval_trace,
+        "recommended_refs": {
+            "intent_refs": intent_refs,
+            "spec_refs": spec_refs,
+            "plan_refs": plan_refs,
+            "resolved_kd_refs": resolved_kd_refs,
+            "open_kd_refs": open_kd_refs,
+            "eval_refs": eval_refs,
+            "script_refs": script_refs,
+            "thread_refs": thread_refs,
+        },
+        "sinnesgenesis_materials": {
+            "origins_and_utterances": origins_and_utterances,
+            "normative_specs": normative_specs,
+            "plan_milestones": plan_milestones,
+            "evaluations_and_surprises": evaluations_and_surprises,
+            "debt_reckoning": {
+                "resolved_debts": resolved_debts,
+                "open_debts": open_debts,
+            },
+            "episodic_threads": episodic_threads,
+            "overlapping_syntheses": overlapping_syntheses,
+        },
+    }
