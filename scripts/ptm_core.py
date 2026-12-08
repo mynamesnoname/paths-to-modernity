@@ -3104,15 +3104,204 @@ def attach_syntheses_to_federated(
 
 
 def build_synthesis_views(repo_root: Path) -> dict[str, Any]:
-    """Validate syntheses and write `_aiHumanInteract/syntheses/structure/index.json` if present."""
+    """Validate syntheses and write `index.json`, `graph.md`, and Obsidian `graph.canvas`."""
     repo_root = repo_root.resolve()
     federated = load_all_federated_graphs(repo_root)
     payload = dict(federated.get("syntheses") or {})
-    if payload.get("node_count", 0) > 0 or (repo_root / "_aiHumanInteract" / "syntheses").is_dir():
+    syn_nodes: list[dict[str, Any]] = list(payload.get("nodes") or [])
+    if syn_nodes or (repo_root / "_aiHumanInteract" / "syntheses").is_dir():
         struct_dir = repo_root / "_aiHumanInteract" / "syntheses" / "structure"
         struct_dir.mkdir(parents=True, exist_ok=True)
         (struct_dir / "index.json").write_text(
             json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
+        # 1. Human-readable Markdown + Mermaid summary (`structure/graph.md`)
+        md_lines = [
+            "# Synthesis Chronicles Overview (`SYN-###`)",
+            "",
+            "```mermaid",
+            "flowchart LR",
+        ]
+        for s in syn_nodes:
+            safe_t = s["title"].replace('"', "'")
+            sid_u = s["id"].replace("-", "_")
+            dr = s.get("debt_reckoning") or {}
+            md_lines.append(
+                f'    {sid_u}["{s["id"]}: {safe_t}<br/>({s["status"]} · {s["trigger_mode"]} · '
+                f'KD ✓{dr.get("resolved_count", 0)} / ⏳{dr.get("open_count", 0)})"]'
+            )
+        for i in range(len(syn_nodes) - 1):
+            u = syn_nodes[i]["id"].replace("-", "_")
+            v = syn_nodes[i + 1]["id"].replace("-", "_")
+            md_lines.append(f"    {u} -.->|chronology| {v}")
+        for s in syn_nodes:
+            u = s["id"].replace("-", "_")
+            for old_id in s.get("supersedes") or []:
+                md_lines.append(f'    {u} ==>|supersedes| {old_id.replace("-", "_")}')
+        md_lines.extend(
+            [
+                "```",
+                "",
+                "| ID | Title | Status | Trigger | Intents / Specs / Plans | KD Reckoning |",
+                "|---|---|---|---|---|---|",
+            ]
+        )
+        for s in syn_nodes:
+            dr = s.get("debt_reckoning") or {}
+            isp = ", ".join(
+                [*s.get("intent_refs", []), *s.get("spec_refs", []), *s.get("plan_refs", [])][:6]
+            ) or "—"
+            kd_txt = f"✓{dr.get('resolved_count', 0)} resolved / ⏳{dr.get('open_count', 0)} open"
+            md_lines.append(
+                f"| `{s['id']}` | [{s['title']}](../{s['id']}.md) | `{s['status']}` | `{s['trigger_mode']}` | {isp} | {kd_txt} |"
+            )
+        md_lines.append("")
+        (struct_dir / "graph.md").write_text("\n".join(md_lines), encoding="utf-8")
+
+        # 2. Obsidian JSON Canvas v1.0 (`structure/graph.canvas`)
+        intent_src = {
+            n["id"]: n.get("source", f"_aiHumanInteract/intent/nodes/{n['id']}.md")
+            for n in federated.get("intent", {}).get("nodes", [])
+        }
+        spec_src = {
+            n["id"]: n.get("source", f"_aiHumanInteract/specs/nodes/{n['id']}.md")
+            for n in federated.get("specs", {}).get("nodes", [])
+        }
+        plan_src = {
+            n["id"]: n.get("source", f"_aiHumanInteract/plan/work-package/{n['id']}.md")
+            for n in federated.get("plan", {}).get("nodes", [])
+        }
+        kd_src = {
+            n["id"]: n.get("source", f"_aiHumanInteract/knowledge-debt/nodes/{n['id']}.md")
+            for n in federated.get("knowledge_debt", {}).get("nodes", [])
+        }
+
+        canvas_nodes: list[dict[str, Any]] = []
+        canvas_edges: list[dict[str, Any]] = []
+        edge_seq = 0
+        col_stride = 1040
+
+        for idx, s in enumerate(syn_nodes):
+            sid = s["id"]
+            base_x = idx * col_stride
+            color_code = (
+                "4" if s["status"] == "endorsed" else ("3" if s["status"] == "draft" else "0")
+            )
+            file_node_id = f"syn-file-{sid}"
+            canvas_nodes.append(
+                {
+                    "id": file_node_id,
+                    "type": "file",
+                    "file": s["source"],
+                    "x": base_x,
+                    "y": 0,
+                    "width": 520,
+                    "height": 580,
+                    "color": color_code,
+                }
+            )
+
+            # Satellite 1: Origin, Shifts & Epistemic/Normative Links
+            int_links = ", ".join(
+                f"[[{intent_src.get(i, i)}|{i}]]" for i in s.get("intent_refs", [])
+            ) or "—"
+            sp_links = ", ".join(
+                f"[[{spec_src.get(sp, sp)}|{sp}]]" for sp in s.get("spec_refs", [])
+            ) or "—"
+            shifts_md = "\n".join(f"- {sh}" for sh in (s.get("pivotal_shifts") or [])[:3])
+            sat_ep_id = f"syn-ep-{sid}"
+            canvas_nodes.append(
+                {
+                    "id": sat_ep_id,
+                    "type": "text",
+                    "x": base_x + 570,
+                    "y": 0,
+                    "width": 390,
+                    "height": 265,
+                    "color": "6",
+                    "text": (
+                        f"### 认知起源与转折 ({sid})\n"
+                        f"**Intents:** {int_links} · **Specs:** {sp_links}\n\n"
+                        f"> {s.get('origin_question') or s['summary']}\n\n"
+                        f"{shifts_md}"
+                    ).strip(),
+                }
+            )
+            canvas_edges.append(
+                {
+                    "id": f"syn-edge-{edge_seq}",
+                    "fromNode": sat_ep_id,
+                    "fromSide": "left",
+                    "toNode": file_node_id,
+                    "toSide": "right",
+                    "label": "sinnesgenesis",
+                }
+            )
+            edge_seq += 1
+
+            # Satellite 2: Pragmatic Conclusions & KD Debt Reckoning
+            pl_links = ", ".join(
+                f"[[{plan_src.get(p, p)}|{p}]]" for p in s.get("plan_refs", [])
+            ) or "—"
+            res_kds = ", ".join(
+                f"✓ [[{kd_src.get(k, k)}|{k}]]" for k in s.get("resolved_kd_refs", [])
+            ) or "无"
+            open_kds = ", ".join(
+                f"⏳ [[{kd_src.get(k, k)}|{k}]]" for k in s.get("open_kd_refs", [])
+            ) or "无"
+            conc_md = "\n".join(f"- {c}" for c in (s.get("crystallized_conclusions") or [])[:2])
+            sat_kd_id = f"syn-kd-{sid}"
+            canvas_nodes.append(
+                {
+                    "id": sat_kd_id,
+                    "type": "text",
+                    "x": base_x + 570,
+                    "y": 295,
+                    "width": 390,
+                    "height": 285,
+                    "color": "3" if s.get("open_kd_refs") else "4",
+                    "text": (
+                        f"### 固化结论与知识债对账 ({sid})\n"
+                        f"**Plans:** {pl_links}\n"
+                        f"- **已清偿 KD:** {res_kds}\n"
+                        f"- **仍开放 KD:** {open_kds}\n\n"
+                        f"{conc_md}"
+                    ).strip(),
+                }
+            )
+            canvas_edges.append(
+                {
+                    "id": f"syn-edge-{edge_seq}",
+                    "fromNode": file_node_id,
+                    "fromSide": "right",
+                    "toNode": sat_kd_id,
+                    "toSide": "left",
+                    "label": "debt_reckoning",
+                }
+            )
+            edge_seq += 1
+
+        syn_id_set = {s["id"] for s in syn_nodes}
+        for s in syn_nodes:
+            for old_id in s.get("supersedes") or []:
+                if old_id in syn_id_set:
+                    canvas_edges.append(
+                        {
+                            "id": f"syn-edge-{edge_seq}",
+                            "fromNode": f"syn-file-{s['id']}",
+                            "fromSide": "bottom",
+                            "toNode": f"syn-file-{old_id}",
+                            "toSide": "bottom",
+                            "label": "supersedes",
+                        }
+                    )
+                    edge_seq += 1
+
+        (struct_dir / "graph.canvas").write_text(
+            json.dumps({"nodes": canvas_nodes, "edges": canvas_edges}, ensure_ascii=False, indent=2)
+            + "\n",
+            encoding="utf-8",
         )
     return payload
 

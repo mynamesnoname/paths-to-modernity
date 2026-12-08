@@ -1,0 +1,56 @@
+\begin{table*}[t]
+\centering
+\small
+\renewcommand\arraystretch{1.2}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{ccc|c|cc|ccc|cc|c}
+\hline
+
+\hline
+
+\hline
+ 
+\hline
+\textbf{Reward} & \textbf{Generation} & \textbf{Repre-} & \multirow{2}{*}{\textbf{Status}}
+& \multicolumn{2}{c|}{\textit{\textbf{Functional}}} 
+& \multicolumn{3}{c|}{\textit{\textbf{Interactive}}} 
+& \multicolumn{2}{c|}{\textit{\textbf{Emotional}}} 
+& \multirow{2}{*}{\textbf{Overall}} \\
+\textbf{design} & \textbf{paradigm} & \textbf{sentation} &
+& QIC & TaskEff 
+& Usability & Learnability & IC 
+& ASA & IES 
+& \\
+\hline
+\multicolumn{12}{l}{\textit{Full GenUI: Adaptive, Iterative, Structured}} \\ \hline
+\multirow{3}{*}{Static} &   \multirow{3}{*}{One-shot} & \multirow{3}{*}{Natural}
+& Win & 8\%  & 16\% & 11\% & 19\% & 15\% & 10\% & 13\% & 13\% \\
+&&& Tie  & 20\% & 20\% & 22\% & 16\% & 15\% & 13\% & 15\% & 5\% \\
+ \rowcolor[gray]{.9} \cellcolor{white}&\cellcolor{white}&\cellcolor{white}& Loss & 72\% & 64\% & 67\% & 65\% & 70\% & 77\% & 72\% & 82\% \\
+\hline
+
+\multirow{3}{*}{Static}  & \multirow{3}{*}{One-shot} & \multirow{3}{*}{Structured}  
+& Win & 11\% & 18\% & 18\% & 18\% & 16\% & 15\% & 14\% & 17\% \\
+&&& Tie  & 20\% & 12\% & 12\% & 15\% & 10\% & 10\% & 13\% & 5\% \\
+ \rowcolor[gray]{.9} \cellcolor{white}&\cellcolor{white}&\cellcolor{white}& Loss & 69\% & 70\% & 70\% & 67\% & 74\% & 75\% & 73\% & 78\% \\
+\hline
+
+\multirow{3}{*}{Static} & \multirow{3}{*}{Iterative} & \multirow{3}{*}{Structured}  
+& Win & 28\% & 30\% & 30\% & 27\% & 27\% & 34\% & 27\% & 31\% \\
+&&& Tie  & 32\% & 26\% & 24\% & 30\% & 27\% & 17\% & 28\% & 15\% \\
+ \rowcolor[gray]{.9} \cellcolor{white}&\cellcolor{white}&\cellcolor{white}& Loss & 40\% & 44\% & 46\% & 43\% & 46\% & 49\% & 45\% & 54\% \\
+\hline
+
+\hline
+
+\hline
+
+\hline
+\end{tabular}
+\caption{\textbf{Ablation study.} 
+The control group is the full GenUI framework (\textit{adaptive} reward, \textit{iterative} generation, and \textit{structured} representation). 
+All ablations are compared against this full version, where “Loss” indicates that GenUI outperforms the variant.
+Note that ``\textit{Static}'' refers to static reward design, ``\textit{One-shot}" denotes generation without refinement, and ``\textit{Natural}" indicates natural language representations.
+}
+\label{tab:ablation_human}
+\end{table*}

@@ -1,0 +1,32 @@
+\begin{figure*}[h]
+  \centering
+  % 用户查询文本 + 横线
+  \begin{minipage}{\linewidth}
+    \centering
+    \textit{\textbf{User query:} “How do I conduct market research?”} \\
+    \rule{0.95\linewidth}{0.4pt}
+    \vspace{0.8em}
+  \end{minipage}
+
+  % 设置边框参数：紧贴图像 + 指定粗细
+  \setlength{\fboxsep}{0pt}
+  \setlength{\fboxrule}{0.1pt}
+
+  % 左右子图
+  \begin{subfigure}[t]{0.49\linewidth}
+    \centering
+    \fcolorbox{black}{white}{\includegraphics[height=5cm]{figures/examples/6-visual_structure_convui.png}}
+    \caption{\textbf{ConvUI.} Presents information as plain linear text without visual hierarchy, making it harder to navigate.}
+    \label{fig:visual_structure_convui}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.49\linewidth}
+    \centering
+    \fcolorbox{black}{white}{\includegraphics[height=5cm]{figures/examples/6-visual_structure_genui.png}}
+    \caption{\textbf{GenUI.} Organizes content into modular sections with clear structure, guiding users through the research process.}
+    \label{fig:visual_structure_genui}
+  \end{subfigure}
+
+  \caption{\textbf{Visual structure enhances perceived professionalism.} Despite conveying similar content, GenUI was consistently rated as more trustworthy and well-organized due to its structured layout and visual clarity.}
+  \label{fig:visual_structure}
+\end{figure*}

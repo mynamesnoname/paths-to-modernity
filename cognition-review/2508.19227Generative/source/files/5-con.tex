@@ -1,0 +1,20 @@
+\section{Conclusion}
+We introduce \textbf{Generative Interfaces} for Language Models, a paradigm in which LLMs proactively generate adaptive, interactive interfaces to better support complex user goals.  
+Our evaluation demonstrates clear advantages over traditional conversational approaches, particularly in structured and information-dense tasks.  
+Our findings further clarify when generative interfaces are most effective and when conversational formats remain competitive.
+Future directions include integrating multimodal input, domain-specific templates, and collaborative multi-user environments.
+
+\section*{Limitations}  
+First, the system only supports HTML/JavaScript frontends without backend logic, which restricts the complexity of generated interfaces. As tasks grow more complex, more expressive representations beyond interaction flows and finite state machines may be needed.  
+Second, the iterative refinement process introduces latency of up to several minutes, which may be undesirable in real-time settings. Advances in model efficiency and infrastructure could help mitigate this issue.  
+Third, the system generates interfaces for all queries, even when interaction is unnecessary. Future work could incorporate a classifier to determine whether an input requires interaction in context and selectively invoke the generative UI system.
+
+\section*{Ethical Considerations}
+Generative interfaces may create accessibility barriers for users relying on assistive technologies.
+By shaping user interpretation and decision-making, they may raise risks of unintended persuasion or biased framing, particularly in high-stakes contexts.
+The polished, tool-like presentation of outputs may also increase user trust and lead to overconfidence, while the outputs might contain misinformation and hallucinations.
+Addressing these issues will require improved transparency and oversight mechanisms to ensure that generative interfaces remain both usable and trustworthy.
+
+\section*{Acknowledgments}
+We thank anonymous reviewers and SALT Lab members for their valuable feedback on this work.
+This work is supported by ONR N000142412532, NSF IIS 2247357, and Stanford HAI.

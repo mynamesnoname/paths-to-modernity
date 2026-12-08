@@ -1,0 +1,87 @@
+\section{Generative Interface for LMs}
+\label{sec:prototype}
+We introduce the structured interface-specific representation (Sec .~\ref {sec:representation}), outline the generation pipeline (Sec .~\ref {sec:inference}), and finally describe the iterative refinement using adaptive reward functions (Sec .~\ref {sec:iterative_refinement}).
+
+\input{figures/2-method}
+\subsection{Structured Interface-specific Representation}
+\label{sec:representation}
+Directly generating interfaces is challenging due to the vast search space and the complexity of interactive contexts.
+To address this, we prompt LLMs to translate user queries into a \textbf{structured interface-specific representation} that anchors and guides the generation process.
+
+This representation operates at two complementary levels: \textbf{(I)} \emph{high-level} interaction flows that capture user trajectories and task phases, and \textbf{(II)} \emph{low-level} finite state machines (FSMs) that define component behaviors and UI logic.
+
+\noindent
+\textbf{Interaction flows}
+The high-level interaction flow provides a symbolic abstraction of user behavior across primary interface stages. It represents user task progression as a directed graph, where transitions are triggered by UI events such as clicking.
+We denote this abstraction as a directed graph $\mathcal{G} = (\mathcal{V}, \mathcal{T})$, where nodes $\mathcal{V}$ represent interface views or subgoals, and edges $\mathcal{T}$ denote possible transitions (See Appendix~\ref{appendix:representation} for detail definition).
+In the example shown in Figure~\ref{fig:method}, the natural language query \textit{I want to understand quantum physics principles''} is grounded into a coherent interaction trajectory: \texttt{Open Home View~$\rightarrow$Explore Tutorials$\rightarrow$Run Simulation$\rightarrow$~Glossary Lookup}''.
+This abstraction captures the high-level intent and interaction logic of potential users, while concrete UI behaviors (e.g., state toggles and modal updates) are specified separately in the FSM.
+
+\noindent
+\textbf{Finite state machines} 
+We further use Finite State Machines (FSMs) to describe how individual UI modules respond to user actions and update their states accordingly.
+Formally, we model each UI component as
+$\mathcal{M} = (\mathcal{S}, \mathcal{E}, \delta, s_0)$,
+where $\mathcal{S}$ is the set of atomic interface states (\textit{e.g.}, \texttt{isModalOpen=true}), $\mathcal{E}$ is the set of user-triggered events (\textit{e.g.}, click, hover), $\delta$ is the state transition function, and $s_0$ is the initial state (See Appendix~\ref{appendix:representation}). This structure explicitly defines how the interface should behave given a particular state and a triggered event.
+
+\subsection{Generation pipeline}
+\label{sec:inference}
+
+The whole generation pipeline is built on multiple LLM generation steps at runtime.
+
+\noindent
+\textbf{(I) Requirement specification} Starting from the user query, we first generate a requirement specification that captures the main goal, desired features, UI components, interaction styles, and problem-solving strategies. This specification serves as a bridge between the user’s natural language intent and formal interface design.
+
+\noindent
+\textbf{(II) Representation generation} Second, we generate a structured interface-specific representation (Sec.~\ref{sec:representation}) based on the requirement specification.
+This representation serves as a modular and interpretable scaffold for UI generation, where the hierarchy of interaction flows and finite state machines ensures that the resulting interfaces are both coherent and functional.
+
+\noindent
+\textbf{(III) UI generation} To support the UI generation based on structured representations, we build a complementary codebase containing reusable implementations of common UI elements (\textit{e.g.}, clock, map, calculator, video player, code viewer, and chart).
+Additionally, a web retrieval module\footnote{We use \url{exa.ai} as the search API.} gathers relevant UI examples and data sources.
+Finally, the entire context, including the natural language query, requirement specification, structured representation, predefined components, and retrieved content examples, is passed to an LLM to synthesize executable HTML/CSS/JS code, which is rendered into an interface, as illustrated in Figure~\ref{fig:method}.
+
+\subsection{Iterative UI Refinement}
+\label{sec:iterative_refinement}
+
+Generating an effective and well-structured user interface is usually an iterative process \citep{li2024sketch2code}. To this end, we introduce an adaptive, reward-driven iterative refinement procedure that progressively improves UI quality by generating evaluation metrics, scoring candidates, and regenerating interfaces through multiple cycles.
+
+\noindent
+\textbf{(I) Adaptive reward function}
+To support task-specific and context-aware evaluation, we employ an LLM to construct a reward function tailored to each user query adaptively. As shown in Figure~\ref{fig:method}(e), for query \textit{“I want to understand quantum physics principles,”} the system automatically generates a set of fine-grained evaluation metrics—such as \textit{Visual Structure}, \textit{Explain Physics Concept}, and \textit{Clarity}—each with associated weights and verification rules. These dimensions are scored independently and aggregated to compute the final overall score, which ranges from 0 to 100. See Appendix~\ref{appendix:reward_function} for examples of adaptive reward functions.
+
+\noindent
+\textbf{(II) Iterative refinement}
+As depicted in Figure~\ref{fig:method}(d), at each iteration, multiple UI candidates are generated, then the adaptive reward function evaluates these candidates.
+In the next iteration, we will regenerate the UI using the highest-scoring candidate from the previous iteration, along with its evaluation.
+This feedback loop guides the LLM to address issues related to structure, semantics, or visual design. The process continues until a candidate reaches an overall score of 90 or higher, or until we have completed five iterations.
+
+\section{Evaluation Framework}
+To enable systematic evaluation, we developed a comprehensive evaluation framework, which includes a diverse user query suite named \textbf{\textit{U}}ser \textbf{\textit{I}}nterface e\textbf{\textit{X}}perience (UIX), covering various scenarios, styles, and intents (Sec.~\ref{sec:prompt_suite}); a set of multidimensional evaluation metrics (Sec.~\ref{sec:evaluation_metrics}); and an integrated human study (Sec.~\ref{sec:human_study}).
+% We construct UIX with 100 carefully curated prompts to ensure controlled and reproducible experimental conditions that eliminate confounding factors such as generation speed and system reliability. This approach enables scalable, reproducible comparisons while avoiding the prohibitive costs required for large-scale free-query evaluation \citep{chiang2024chatbot}.
+
+\label{sec:evaluation}
+\subsection{User Queries}
+\label{sec:prompt_suite}
+In UIX, we generate a test set of 100 user queries using Claude 3.7 that spans multiple domains, supports varying specificity levels, and captures different query complexities (See Appendix~\ref{appendix:prompt_suite} for details).
+Specifically, we follow best practices from prior work around how people engage with LLMs as follows. 
+\textbf{(I) Topic coverage}: Prompts are uniformly distributed across the ten domains defined in Clio \citep{tamkin2024clio}, covering a wide range of real-world user scenarios.
+% 
+\textbf{(II) Query detail level}: Following \citet{Cao_2025}, each domain contains an equal split of concise and detailed prompts.
+% 
+Concise prompts express intent abstractly in fewer than 15 words (\textit{e.g.}, “\textit{Create a SWOT analysis for my small business}”), while detailed prompts provide explicit goals and rich context.
+% 
+\textbf{(III) Query Type}: As user queries shift from casual dialogue to actionable tasks, our design maintains a balanced mixture between general conversational prompts (\textit{e.g.}, ``\textit{How can I improve my public speaking?}”) and interactive, task-oriented queries (\textit{e.g.}, ``\textit{I want to visualize my company's sales data}”).
+
+\subsection{Evaluation Metrics}
+\label{sec:evaluation_metrics}
+To assess the quality of LLM interfaces, we adopt a comprehensive set of evaluation metrics adapted from \citet{nielsen2012usability} and \citet{hartmann2008towards}, capturing three core dimensions of user perception: functional, interactive, and emotional. \textit{Functional Perception} includes \textbf{Query-Interface Consistency (QIC)}, which evaluates how well the generated interface aligns with and fulfills the user's query intent~\citep{duan2025systematic}, and \textbf{Task Efficiency (TaskEff)}, which measures how efficiently users can achieve their goals with minimal effort or time~\citep{nielsen2012usability, duan2025systematic}. \textit{Interactive Perception} comprises \textbf{Usability}, assessing interface clarity and actionable structure~\citep{hartmann2008towards,nielsen2012usability}; \textbf{Learnability}, indicating how easily new users can begin using the interface without prior experience~\citep{nielsen2012usability}; and \textbf{Information Clarity (IC)}, which evaluates information organization, readability, and interpretability~\citep{hartmann2008towards, Cao_2025}. Finally, \textit{Emotional Perception} covers \textbf{Aesthetic or Stylistic Appeal (ASA)}, reflecting the visual consistency and attractiveness of the design~\citep{hartmann2008towards, Duan_2024}, and \textbf{Interaction Experience Satisfaction (IES)}, capturing the user's overall satisfaction and engagement with the interface~\citep{duan2025systematic}.
+This enables a comprehensive assessment of user experience by tracing the full perceptual process—``how users understand the interface'' $\rightarrow$ ``how they operate it'' $\rightarrow$ ``how they emotionally respond''.
+Instead of using the traditional Likert scale, we adopt a pairwise comparison approach, following \cite{zheng2023lmsyschat1m, si2024design2code}. That is, for each query, we present two interfaces to human annotators and ask for their preferences on all seven dimensions, as well as their overall preferences.
+
+\subsection{Human Evaluation}
+\label{sec:human_study}
+
+We conducted a pairwise human evaluation study on Prolific\footnote{\url{https://app.prolific.com}}. Each evaluation instance consisted of a user query paired with two UI outputs (Example 1 and Example 2) generated by different methods. Annotators were asked to judge which output better satisfied seven evaluation dimensions as well as overall quality, selecting among “Example 1 wins,” “Example 2 wins,” or “Tie.” Each instance was evaluated by three annotators, and we aggregated their responses via majority voting to obtain a final decision. Despite the inherent subjectivity of interface evaluation, inter-annotator agreement measured by Fleiss’ Kappa~\citep{landis1977measurement} reached 0.525, indicating a moderate level of consistency among annotators.
+
+Our study involved a total of 428 unique annotators, who were compensated at a rate of \$16/hour. All participants were native English speakers based in the United States and regular users of AI chatbot systems (e.g., ChatGPT). They were experienced annotators, each having completed over 1,000 prior tasks with an approval rate exceeding 90\%. All held at least a bachelor’s degree and were employed either part-time or full-time. The age distribution of annotators was as follows: 18–24 (5.8\%), 25–34 (29.4\%), 35–44 (31.1\%), 45–54 (21.0\%), 55–64 (10.3\%), and 65+ (2.3\%).

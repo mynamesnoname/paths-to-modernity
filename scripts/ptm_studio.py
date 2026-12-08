@@ -25,6 +25,10 @@ CARD_H = 78
 GAP_X = 56
 GAP_Y = 66
 LEAF_GAP = 24
+FRIEZE_W = 356
+FRIEZE_H = 108
+DOSSIER_W = 556
+DOSSIER_H = 560
 
 LEVEL_Z = {"long-term": 36, "mid-term": 24, "short-term": 12, "work-package": 0}
 DEPTH_X = 0.34
@@ -404,6 +408,7 @@ def _compute_all_layouts(federated: Mapping[str, Any]) -> tuple[dict[str, Any], 
     plan_nodes = federated.get("plan", {}).get("nodes", [])
     kd_nodes = federated.get("knowledge_debt", {}).get("nodes", [])
     script_nodes = federated.get("scripts", {}).get("nodes", [])
+    syn_nodes = federated.get("syntheses", {}).get("nodes", [])
 
     int_items = [
         TreeItem(
@@ -459,8 +464,37 @@ def _compute_all_layouts(federated: Mapping[str, Any]) -> tuple[dict[str, Any], 
     pragmatic_w = plan_w + (band_gap_x + scr_w if scr_w > 0 and plan_w > 0 else scr_w)
     pragmatic_h = max(plan_h + 44, scr_h, CARD_H)
 
-    overview_inner_w = max(epistemic_w, normative_w, pragmatic_w, 720.0)
-    epistemic_top = margin + 48.0
+    frieze_gap_x = 44.0
+    frieze_gap_y = 26.0
+    base_inner_w = max(epistemic_w, normative_w, pragmatic_w, 720.0)
+    max_frieze_cols = 4 if base_inner_w >= 1520.0 else 3
+    frieze_cols = max(1, min(max_frieze_cols, len(syn_nodes))) if syn_nodes else 0
+    frieze_rows = math.ceil(len(syn_nodes) / frieze_cols) if frieze_cols else 0
+    frieze_w = (
+        frieze_cols * FRIEZE_W + max(0, frieze_cols - 1) * frieze_gap_x if syn_nodes else 0.0
+    )
+    frieze_h = (
+        frieze_rows * FRIEZE_H + max(0, frieze_rows - 1) * frieze_gap_y if syn_nodes else 0.0
+    )
+
+    overview_inner_w = max(base_inner_w, frieze_w)
+    frieze_positions: dict[str, list[float]] = {}
+    if syn_nodes:
+        frieze_top = margin + 46.0
+        for r in range(frieze_rows):
+            row_syns = syn_nodes[r * frieze_cols : (r + 1) * frieze_cols]
+            row_w = len(row_syns) * FRIEZE_W + max(0, len(row_syns) - 1) * frieze_gap_x
+            rx = margin + (overview_inner_w - row_w) / 2.0
+            ry = frieze_top + r * (FRIEZE_H + frieze_gap_y)
+            for c, sn in enumerate(row_syns):
+                frieze_positions[sn["id"]] = [
+                    round(rx + c * (FRIEZE_W + frieze_gap_x), 1),
+                    round(ry, 1),
+                ]
+        epistemic_top = frieze_top + frieze_h + stratum_gap_y + 24.0
+    else:
+        epistemic_top = margin + 48.0
+
     if spec_nodes:
         normative_top = epistemic_top + epistemic_h + stratum_gap_y
         pragmatic_top = normative_top + normative_h + stratum_gap_y
@@ -517,7 +551,7 @@ def _compute_all_layouts(federated: Mapping[str, Any]) -> tuple[dict[str, Any], 
     strata_dict: dict[str, Any] = {
         "epistemic": {
             "x": round(margin - 32, 1),
-            "y": round(margin, 1),
+            "y": round(epistemic_top - 48, 1),
             "w": round(overview_inner_w + 64, 1),
             "h": round(epistemic_h + 78, 1),
         },
@@ -528,6 +562,13 @@ def _compute_all_layouts(federated: Mapping[str, Any]) -> tuple[dict[str, Any], 
             "h": round(pragmatic_h + 76, 1),
         },
     }
+    if syn_nodes:
+        strata_dict["syntheses"] = {
+            "x": round(margin - 32, 1),
+            "y": round(margin, 1),
+            "w": round(overview_inner_w + 64, 1),
+            "h": round(frieze_h + 74, 1),
+        }
     if spec_nodes:
         strata_dict["normative"] = {
             "x": round(margin - 32, 1),
@@ -536,9 +577,26 @@ def _compute_all_layouts(federated: Mapping[str, Any]) -> tuple[dict[str, Any], 
             "h": round(normative_h + 70, 1),
         }
 
+    # Dedicated Lens 6 (`syntheses`): full-size Archival Dossier gallery plates
+    dos_pad = 84.0
+    dos_gap_x = 68.0
+    dos_gap_y = 64.0
+    dos_cols = max(1, min(3 if len(syn_nodes) >= 5 else 2, len(syn_nodes))) if syn_nodes else 1
+    dos_rows = math.ceil(len(syn_nodes) / dos_cols) if syn_nodes else 1
+    dos_inner_w = dos_cols * DOSSIER_W + max(0, dos_cols - 1) * dos_gap_x
+    dos_inner_h = dos_rows * DOSSIER_H + max(0, dos_rows - 1) * dos_gap_y
+    dossier_positions: dict[str, list[float]] = {}
+    for idx, sn in enumerate(syn_nodes):
+        c, r = idx % dos_cols, idx // dos_cols
+        dossier_positions[sn["id"]] = [
+            round(dos_pad + c * (DOSSIER_W + dos_gap_x), 1),
+            round(dos_pad + 48.0 + r * (DOSSIER_H + dos_gap_y), 1),
+        ]
+
     layouts = {
         "overview": {
             "positions": {k: [v[0], v[1]] for k, v in overview_pos.items()},
+            "frieze_positions": frieze_positions,
             "width": round(overview_inner_w + margin * 2, 1),
             "height": round(pragmatic_top + pragmatic_h + margin, 1),
             "strata": strata_dict,
@@ -548,6 +606,18 @@ def _compute_all_layouts(federated: Mapping[str, Any]) -> tuple[dict[str, Any], 
         "plan": _shift(plan_pos, plan_w, plan_h + 44),
         "knowledge_debt": _shift(kd_pos, kd_w, kd_h),
         "scripts": _shift(scr_pos, scr_w, scr_h, scr_bands),
+        "syntheses": {
+            "positions": {},
+            "dossier_positions": dossier_positions,
+            "width": round(max(dos_inner_w, 620.0) + dos_pad * 2, 1),
+            "height": round(max(dos_inner_h, 420.0) + dos_pad * 2 + 56.0, 1),
+            "gallery_box": {
+                "x": round(dos_pad - 28.0, 1),
+                "y": round(dos_pad, 1),
+                "w": round(max(dos_inner_w, 620.0) + 56.0, 1),
+                "h": round(max(dos_inner_h, 380.0) + 74.0, 1),
+            },
+        },
     }
     return layouts, (int_stacked | spec_stacked | plan_stacked)
 
@@ -745,13 +815,15 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   #canvas.dragging { cursor: grabbing; }
   #canvas text { user-select: none; -webkit-user-select: none; }
 
-  /* Responsive Top Bar — shifts left smoothly when right inspector opens */
+  /* Responsive Top Bar — shifts left cleanly when right inspector opens */
   #topbar {
     position: fixed; top: 14px; left: 16px; right: 16px; z-index: 30;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    pointer-events: none; transition: right .2s ease;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    pointer-events: none;
   }
   body.panel-open #topbar { right: calc(var(--panel-w) + 16px); }
+  body.panel-open #bottombar,
+  body.panel-open #legend { max-width: calc(100vw - var(--panel-w) - 32px); flex-wrap: wrap; }
 
   .bar-cluster {
     pointer-events: auto;
@@ -1162,8 +1234,91 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   /* SVG Scene Styling */
   .stratum-box { fill: rgba(255,255,255,0.48); stroke: #DDDAD2; stroke-width: 1.2; stroke-dasharray: 6 4; }
   .stratum-box.normative { fill: rgba(235, 246, 244, 0.42); stroke: #B6D4CE; }
+  .stratum-box.chronicle { fill: rgba(251, 247, 238, 0.72); stroke: #D6C3A1; stroke-width: 1.35; }
   .stratum-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; fill: #6E7A86; }
   .stratum-sub { font-size: 10.5px; fill: #9AA5B1; }
+
+  .lens-btn.syn-lens { color: #5C431D; }
+  .lens-btn.syn-lens:hover { background: #F4ECDD; color: #3D2B10; }
+  .lens-btn.syn-lens.active { background: #5C431D; color: #FFFFFF; }
+
+  .g-frieze { cursor: pointer; transition: opacity .16s ease, filter .14s ease; }
+  .g-frieze:hover .frieze-bg { filter: brightness(0.975); }
+  .g-frieze.dimmed { opacity: 0.24; }
+  .g-frieze.active-syn .frieze-halo { opacity: 1; }
+  .frieze-halo { fill: none; stroke: #9B7030; stroke-width: 3; opacity: 0; pointer-events: none; }
+  .syn-beam {
+    fill: none; stroke: #9B7030; stroke-width: 1.85; stroke-dasharray: 6 4;
+    opacity: 0.86; pointer-events: none;
+  }
+  .syn-timeline-edge {
+    fill: none; stroke: #B79B6C; stroke-width: 1.5; stroke-dasharray: 5 3; opacity: 0.85;
+  }
+  .syn-supersede-edge {
+    fill: none; stroke: #7E5A26; stroke-width: 2.0; opacity: 0.92;
+  }
+
+  /* Lens 6: Full-Content Archival Dossier Plates on Canvas */
+  .dossier-plate {
+    box-sizing: border-box; width: 100%; min-height: 100%;
+    background: #FCFBF8; border: 1.5px solid #D5C5A8; border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(48, 36, 18, 0.07);
+    display: flex; flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif;
+    color: #1F2933;
+  }
+  .dossier-plate.endorsed { border-left: 5px solid #8A6834; }
+  .dossier-plate.draft { border-style: dashed; border-color: #D69E49; border-left: 5px solid #D69E49; background: #FFFDF8; }
+  .dossier-plate.superseded { border-color: #C5CCD3; background: #F4F5F7; opacity: 0.82; }
+  .dossier-head {
+    padding: 11px 14px 9px; background: #F6F1E6; border-bottom: 1px solid #E5DAC5; flex: none;
+  }
+  .dossier-plate.draft .dossier-head { background: #FCF5E6; border-bottom-color: #ECD7B0; }
+  .dossier-toprow {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px;
+  }
+  .dossier-id {
+    font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; font-weight: 700; color: #5C431D;
+  }
+  .dossier-trig {
+    font-size: 10px; font-weight: 600; color: #6B532E; background: rgba(255,255,255,0.72);
+    border: 1px solid #DFCFAF; border-radius: 4px; padding: 0.5px 6px;
+  }
+  .dossier-title { margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.36; color: #1F2933; }
+  .dossier-prompt {
+    margin-top: 5px; padding: 4px 8px; border-radius: 5px;
+    background: rgba(155, 116, 59, 0.10); border-left: 2.5px solid #9B743B;
+    font-size: 10.6px; color: #4A3516; line-height: 1.38;
+  }
+  .dossier-summary {
+    margin-top: 5px; font-size: 11px; color: #3E4C59; line-height: 1.42;
+  }
+  .dossier-scroll {
+    flex: 1; padding: 8px 14px 10px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .dossier-sec {
+    background: #FFFFFF; border: 1px solid #EAE4D8; border-radius: 7px; padding: 6px 9px;
+  }
+  .dossier-sec-lbl {
+    font-size: 10px; font-weight: 700; color: #6E552F; letter-spacing: 0.04em; margin-bottom: 3px;
+  }
+  .dossier-sec p { margin: 0; font-size: 11px; line-height: 1.44; color: #2B3742; }
+  .dossier-sec ul { margin: 2px 0 0 15px; padding: 0; font-size: 10.8px; line-height: 1.42; color: #26323D; }
+  .dossier-sec li { margin: 2px 0; }
+  .dossier-foot {
+    padding: 7px 14px; background: #F8F6F1; border-top: 1px solid #E6E0D3; flex: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .dossier-chips {
+    display: flex; flex-wrap: wrap; gap: 4px; flex: 1; min-width: 0; max-height: 44px; overflow: hidden;
+  }
+  .dossier-mini-pill {
+    font-size: 10px; font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 600;
+    padding: 1px 6px; border-radius: 4px; border: 1px solid #D5DCE2;
+    background: #FFFFFF; color: #24476B; cursor: pointer; white-space: nowrap;
+  }
+  .dossier-mini-pill:hover { background: #EDF3FA; border-color: #9EC0E2; }
 
   .script-band { fill: rgba(255, 255, 255, 0.56); stroke: #DFE4EA; stroke-width: 1; rx: 12; }
   .script-band.test { fill: rgba(238, 246, 252, 0.55); stroke: #CBE0F0; }
@@ -1214,17 +1369,18 @@ STUDIO_HTML = r"""<!DOCTYPE html>
     </div>
     <span class="sep"></span>
     <button class="lens-btn active" data-lens="overview">0 · 三层总览 <span class="cnt">{total_count}</span></button>
-    <button class="lens-btn" data-lens="intent">1 · 意图图谱 <span class="cnt">{intent_count}</span></button>
-    <button class="lens-btn" data-lens="specs">2 · 规范契约 <span class="cnt">{spec_count}</span></button>
-    <button class="lens-btn" data-lens="plan">3 · 规划树 2.5D <span class="cnt">{plan_count}</span></button>
-    <button class="lens-btn" data-lens="knowledge_debt">4 · 知识债书签 <span class="cnt">{kd_count}</span></button>
-    <button class="lens-btn" data-lens="scripts">5 · 脚本依赖图 <span class="cnt">{scripts_count}</span></button>
+    <button class="lens-btn" data-lens="intent">1 · 意图 <span class="cnt">{intent_count}</span></button>
+    <button class="lens-btn" data-lens="specs">2 · 规范 <span class="cnt">{spec_count}</span></button>
+    <button class="lens-btn" data-lens="plan">3 · 规划 2.5D <span class="cnt">{plan_count}</span></button>
+    <button class="lens-btn" data-lens="knowledge_debt">4 · 知识债 <span class="cnt">{kd_count}</span></button>
+    <button class="lens-btn" data-lens="scripts">5 · 脚本图 <span class="cnt">{scripts_count}</span></button>
+    <button class="lens-btn syn-lens" data-lens="syntheses">6 · 阶段志展板 <span class="cnt">{syn_count}</span></button>
   </div>
   <div class="bar-cluster">
-    <button id="open-syntheses" class="toggle-pill syn-pill" type="button" title="打开阶段性认知结晶与用户指定专题总结卷宗 (_aiHumanInteract/syntheses/)">📚 阶段志 <span class="cnt">{syn_count}</span></button>
-    <button id="toggle-verify" class="toggle-pill verify-on" type="button" title="点击切换：双轨徽章 / 聚焦待测与存疑 / 隐藏">✓ 双轨验证: 徽章</button>
-    <button id="toggle-cross" class="toggle-pill cross-on" type="button">跨域连线</button>
-    <button id="toggle-hebbian" class="toggle-pill on" type="button" title="点击切换：智能聚焦 / 全局网格 / 隐藏">⚡ 赫布: 智能聚焦</button>
+    <button id="open-syntheses" class="toggle-pill syn-pill" type="button" title="在右侧栏打开阶段志全文阅读器 (_aiHumanInteract/syntheses/)">📚 卷宗侧栏 <span class="cnt">{syn_count}</span></button>
+    <button id="toggle-verify" class="toggle-pill verify-on" type="button" title="点击切换：双轨徽章 / 聚焦待测与存疑 / 隐藏">✓ 双轨验证</button>
+    <button id="toggle-cross" class="toggle-pill cross-on" type="button">跨域线</button>
+    <button id="toggle-hebbian" class="toggle-pill on" type="button" title="点击切换：智能聚焦 / 全局网格 / 隐藏">⚡ 赫布</button>
   </div>
 </div>
 
@@ -1244,12 +1400,16 @@ STUDIO_HTML = r"""<!DOCTYPE html>
     <marker id="arr-cross" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7C69C8"/>
     </marker>
+    <marker id="arr-syn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8A6834"/>
+    </marker>
   </defs>
   <g id="viewport">
     <g id="stratum-layer"></g>
     <g id="ground-layer"></g>
     <g id="hebbian-layer"></g>
     <g id="cross-layer"></g>
+    <g id="syn-beam-layer"></g>
     <g id="struct-layer"></g>
     <g id="node-layer"></g>
     <g id="card-mark-layer"></g>
@@ -1293,12 +1453,15 @@ const stratumLayer = document.getElementById('stratum-layer');
 const groundLayer = document.getElementById('ground-layer');
 const hebbLayer = document.getElementById('hebbian-layer');
 const crossLayer = document.getElementById('cross-layer');
+const synBeamLayer = document.getElementById('syn-beam-layer');
 const structLayer = document.getElementById('struct-layer');
 const nodeLayer = document.getElementById('node-layer');
 const cardMarkLayer = document.getElementById('card-mark-layer');
 const panelEl = document.getElementById('panel');
 
 const CARD_W = 264, CARD_H = 78;
+const FRIEZE_W = 356, FRIEZE_H = 108;
+const DOSSIER_W = 556, DOSSIER_H = 560;
 const STACKED_IDS = new Set(DATA.stacked_ids || []);
 const RELATIONS = DATA.relations || {};
 
@@ -1516,6 +1679,7 @@ function renderScene() {
   groundLayer.replaceChildren();
   hebbLayer.replaceChildren();
   crossLayer.replaceChildren();
+  synBeamLayer.replaceChildren();
   structLayer.replaceChildren();
   nodeLayer.replaceChildren();
   cardMarkLayer.replaceChildren();
@@ -1527,10 +1691,24 @@ function renderScene() {
   crossBtn.disabled = currentLens !== 'overview';
   document.getElementById('leg-cross').style.display = currentLens === 'overview' ? 'inline-flex' : 'none';
 
+  if (currentLens === 'syntheses') {
+    renderSynthesisDossierGallery(layout);
+    return;
+  }
+
   if (currentLens === 'overview' && layout.strata) {
+    const sy = layout.strata.syntheses;
     const ep = layout.strata.epistemic;
     const nm = layout.strata.normative;
     const pr = layout.strata.pragmatic;
+    if (sy) {
+      stratumLayer.append(
+        svgEl('rect', { x: sy.x, y: sy.y, width: sy.w, height: sy.h, rx: 14, class: 'stratum-box chronicle' }),
+        svgEl('text', { x: sy.x + 18, y: sy.y + 24, class: 'stratum-label', fill: '#6B4F24' }, 'CHRONICLE FRIEZE · 阶段性认知结晶纪年带（悬停显影跨层收束光束 · 点击开卷 · 按 6 切至大卡展板直读全文）'),
+        svgEl('text', { x: sy.x + sy.w - 18, y: sy.y + 24, 'text-anchor': 'end', class: 'stratum-sub', fill: '#8F7347' }, 'Husserlian Sinnesgenesis · Benjaminian Erfahrung · Debt Reckoning')
+      );
+      renderSynthesisFrieze(layout);
+    }
     stratumLayer.append(
       svgEl('rect', { x: ep.x, y: ep.y, width: ep.w, height: ep.h, rx: 14, class: 'stratum-box' }),
       svgEl('text', { x: ep.x + 18, y: ep.y + 24, class: 'stratum-label' }, 'EPISTEMIC LAYER · 认知探索层（Intent 意图与概念拆解  +  Knowledge Debt 认知书签）'),
@@ -1862,9 +2040,13 @@ function clearProbeAndBlast() {
     vb.textContent = '✓ 双轨验证: 徽章';
     vb.className = 'toggle-pill verify-on';
   }
+  synBeamLayer.replaceChildren();
   document.getElementById('probe-banner').classList.remove('on');
   document.querySelectorAll('.g-node').forEach(g => {
     g.classList.remove('dimmed', 'probe-base', 'probe-flip', 'blast-hit', 'verify-attn-hit');
+  });
+  document.querySelectorAll('.g-frieze').forEach(g => {
+    g.classList.remove('dimmed', 'active-syn');
   });
   document.querySelectorAll('.edge-hot, .edge-hebb-hot, .edge-blast').forEach(e => {
     e.classList.remove('edge-hot', 'edge-hebb-hot', 'edge-blast');
@@ -2684,27 +2866,402 @@ const SYN_TRIGGER_MAP = {
   kd_reckoning: '⚖ 知识债专项盘点'
 };
 
-function highlightSynthesisConstellation(syn) {
-  if (!syn) return;
-  if (currentLens !== 'overview') setLens('overview');
-  clearProbeAndBlast();
-  const targetSet = new Set([
+const SYN_TRIGGER_SHORT = {
+  user_directed: '🎯 用户指定',
+  milestone_boundary: '🏛 里程碑',
+  kd_reckoning: '⚖ 债盘点'
+};
+
+function getSynthesisTargetIds(syn) {
+  return [
     ...(syn.intent_refs || []),
     ...(syn.spec_refs || []),
     ...(syn.plan_refs || []),
     ...(syn.resolved_kd_refs || []),
     ...(syn.open_kd_refs || []),
     ...(syn.script_refs || []).map(s => 'SCR:' + s)
-  ].filter(id => nodesById.has(id)));
+  ].filter(id => nodesById.has(id));
+}
+
+function drawSynBeams(syn) {
+  synBeamLayer.replaceChildren();
+  if (!syn || currentLens !== 'overview') return;
+  const ovLayout = DATA.layouts.overview || {};
+  const fPos = (ovLayout.frieze_positions || {})[syn.id];
+  const nPos = ovLayout.positions || {};
+  if (!fPos) return;
+  const sx = fPos[0] + FRIEZE_W / 2;
+  const sy = fPos[1] + FRIEZE_H;
+  for (const tid of getSynthesisTargetIds(syn)) {
+    const tp = nPos[tid];
+    if (!tp) continue;
+    const tx = tp[0] + CARD_W / 2;
+    const ty = tp[1];
+    const dy = Math.max(40, ty - sy);
+    const d = `M ${sx} ${sy} C ${sx} ${sy + dy * 0.36}, ${tx} ${ty - dy * 0.38}, ${tx} ${ty}`;
+    synBeamLayer.append(svgEl('path', { d, class: 'syn-beam', 'marker-end': 'url(#arr-syn)' }));
+  }
+}
+
+function renderSynthesisFrieze(layout) {
+  const fPos = layout.frieze_positions || {};
+  const syns = DATA.syntheses || [];
+  if (!syns.length) return;
+
+  // Chronological & supersedes connectors along Stratum 0
+  for (let i = 0; i < syns.length - 1; i++) {
+    const a = syns[i], b = syns[i + 1];
+    const p1 = fPos[a.id], p2 = fPos[b.id];
+    if (p1 && p2 && Math.abs(p1[1] - p2[1]) < 10) {
+      const sx = p1[0] + FRIEZE_W, sy = p1[1] + FRIEZE_H / 2;
+      const tx = p2[0], ty = p2[1] + FRIEZE_H / 2;
+      structLayer.append(svgEl('path', {
+        d: `M ${sx} ${sy} L ${tx} ${ty}`,
+        class: 'syn-timeline-edge',
+        'marker-end': 'url(#arr-syn)'
+      }));
+    }
+  }
+  for (const syn of syns) {
+    const p1 = fPos[syn.id];
+    if (!p1) continue;
+    for (const oldId of (syn.supersedes || [])) {
+      const p2 = fPos[oldId];
+      if (!p2) continue;
+      const sx = p1[0] + FRIEZE_W / 2, sy = p1[1];
+      const tx = p2[0] + FRIEZE_W / 2, ty = p2[1];
+      const arcY = Math.min(sy, ty) - 24;
+      structLayer.append(svgEl('path', {
+        d: `M ${sx} ${sy} Q ${(sx + tx) / 2} ${arcY} ${tx} ${ty}`,
+        class: 'syn-supersede-edge',
+        'marker-end': 'url(#arr-syn)'
+      }));
+    }
+  }
+
+  for (const syn of syns) {
+    const p = fPos[syn.id];
+    if (!p) continue;
+    const [x, y] = p;
+    const isDraft = syn.status === 'draft';
+    const isSup = syn.status === 'superseded';
+    const bgFill = isSup ? '#F3F4F6' : (isDraft ? '#FFFDF8' : '#FCF9F2');
+    const strokeCol = isSup ? '#C5CCD3' : (isDraft ? '#D69E49' : '#CBB58D');
+    const accentCol = isSup ? '#8B95A1' : (isDraft ? '#D48817' : '#8A6834');
+    const stBadge = isSup
+      ? { txt: '↓ 已更替', fill: '#EBEEF2', stroke: '#CBD2D9', text: '#52606D' }
+      : (isDraft
+          ? { txt: '✎ DRAFT · 草稿', fill: '#FFF2DF', stroke: '#E3AC62', text: '#8A480E' }
+          : { txt: '✓ ENDORSED', fill: '#E7F5EC', stroke: '#84C39B', text: '#185A34' });
+
+    const g = svgEl('g', { class: 'g-frieze', 'data-syn-id': syn.id });
+    const bgAttrs = {
+      class: 'frieze-bg',
+      d: cardPath(x, y, FRIEZE_W, FRIEZE_H, 8),
+      fill: bgFill,
+      stroke: strokeCol,
+      'stroke-width': 1.45
+    };
+    if (isDraft || isSup) bgAttrs['stroke-dasharray'] = '6 3';
+    g.append(
+      svgEl('rect', { class: 'frieze-halo', x: x - 5, y: y - 5, width: FRIEZE_W + 10, height: FRIEZE_H + 10, rx: 11 }),
+      svgEl('path', bgAttrs),
+      svgEl('rect', { x, y, width: 7, height: FRIEZE_H, fill: accentCol }),
+      svgEl('text', { x: x + 15, y: y + 19, class: 'n-id', fill: '#5C431D' }, syn.id),
+      svgEl('text', { x: x + 76, y: y + 19, class: 'n-sub', fill: '#6E552F' }, `${SYN_TRIGGER_SHORT[syn.trigger_mode] || syn.trigger_mode} · ${syn.updated}`)
+    );
+
+    const bw = estimateLabelWidth(stBadge.txt) - 6;
+    const bx = x + FRIEZE_W - bw - 10, by = y + 7;
+    g.append(
+      svgEl('rect', { x: bx, y: by, width: bw, height: 15, rx: 7.5, fill: stBadge.fill, stroke: stBadge.stroke, 'stroke-width': 1 }),
+      svgEl('text', { x: bx + bw / 2, y: by + 7.8, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'medallion-txt', fill: stBadge.text }, stBadge.txt)
+    );
+
+    const titleLines = syn.wrapped_frieze_title || [syn.title.slice(0, 26)];
+    titleLines.forEach((ln, idx) => {
+      g.append(svgEl('text', { x: x + 15, y: y + 39 + idx * 15.5, class: 'n-title', fill: '#1F2933' }, ln));
+    });
+
+    const sumLine = (syn.wrapped_frieze_summary || [])[0] || '';
+    if (sumLine) {
+      const syLine = titleLines.length > 1 ? y + 72 : y + 58;
+      g.append(svgEl('text', { x: x + 15, y: syLine, class: 'n-sub', fill: '#4A5562' }, sumLine));
+    }
+
+    const dr = syn.debt_reckoning || {};
+    const tCnt = getSynthesisTargetIds(syn).length;
+    const footTxt = `KD 对账: ✓清偿 ${dr.resolved_count || 0} · ⏳开放 ${dr.open_count || 0}   |   收束 ${tCnt} 个跨图节点`;
+    g.append(
+      svgEl('line', { x1: x + 14, y1: y + FRIEZE_H - 24, x2: x + FRIEZE_W - 12, y2: y + FRIEZE_H - 24, stroke: '#EAE2D3', 'stroke-width': 1 }),
+      svgEl('text', { x: x + 15, y: y + FRIEZE_H - 9, class: 'n-sub', fill: '#6B532E', 'font-weight': 600 }, footTxt)
+    );
+
+    g.addEventListener('mouseenter', () => {
+      if (probeActive || blastKdId) return;
+      drawSynBeams(syn);
+      const tSet = new Set(getSynthesisTargetIds(syn));
+      nodeLayer.querySelectorAll('.g-node').forEach(ng => {
+        if (tSet.has(ng.dataset.id)) ng.classList.add('probe-base');
+      });
+    });
+    g.addEventListener('mouseleave', () => {
+      if (probeActive || blastKdId) return;
+      synBeamLayer.replaceChildren();
+      nodeLayer.querySelectorAll('.g-node.probe-base').forEach(ng => ng.classList.remove('probe-base'));
+    });
+    g.addEventListener('click', (ev) => {
+      if (moved) return;
+      ev.stopPropagation();
+      openSynthesesDrawer(syn.id);
+    });
+    nodeLayer.append(g);
+  }
+}
+
+function renderSynthesisDossierGallery(layout) {
+  const gBox = layout.gallery_box;
+  let gBoxRect = null;
+  if (gBox) {
+    gBoxRect = svgEl('rect', { x: gBox.x, y: gBox.y, width: gBox.w, height: gBox.h, rx: 16, class: 'stratum-box chronicle' });
+    stratumLayer.append(
+      gBoxRect,
+      svgEl('text', { x: gBox.x + 20, y: gBox.y + 26, class: 'stratum-label', fill: '#6B4F24' }, 'SYNTHESIS CHRONICLES GALLERY · 阶段志档案展板画布（直接阅读四段发生学脉络 · 点击胶囊跳回五图节点）'),
+      svgEl('text', { x: gBox.x + gBox.w - 20, y: gBox.y + 26, 'text-anchor': 'end', class: 'stratum-sub', fill: '#8F7347' }, '_aiHumanInteract/syntheses/SYN-###.md · 支持拖拽缩放浏览')
+    );
+  }
+
+  const syns = DATA.syntheses || [];
+  const dPos = layout.dossier_positions || {};
+  if (!syns.length) {
+    const fo = svgEl('foreignObject', { x: 110, y: 140, width: 520, height: 180 });
+    const emptyBox = htmlEl('div', 'dossier-plate draft');
+    const hd = htmlEl('div', 'dossier-head');
+    hd.append(htmlEl('h3', 'dossier-title', '当前仓库尚未建立 SYN-### 阶段志'));
+    const bd = htmlEl('div', 'dossier-scroll');
+    bd.append(
+      htmlEl('p', 'p-meta', '可在阶段边界或随时向 Agent 指定主题触发总结固定：'),
+      htmlEl('div', 'cmd-preview', 'python3 -B scripts/ptm.py synthesis scaffold <repo> --topic "指定总结的主题" --auto-from-pack')
+    );
+    emptyBox.append(hd, bd);
+    fo.append(emptyBox);
+    nodeLayer.append(fo);
+    return;
+  }
+
+  const createdItems = [];
+  for (const syn of syns) {
+    const p = dPos[syn.id];
+    if (!p) continue;
+    const [x, y] = p;
+    const fo = svgEl('foreignObject', { x, y, width: DOSSIER_W, height: 1200, 'data-syn-id': syn.id });
+    const plate = htmlEl('div', 'dossier-plate ' + (syn.status || 'draft'));
+    plate.style.minHeight = '0';
+
+    const head = htmlEl('div', 'dossier-head');
+    const topRow = htmlEl('div', 'dossier-toprow');
+    const leftMeta = htmlEl('div', null);
+    leftMeta.style.display = 'flex';
+    leftMeta.style.alignItems = 'center';
+    leftMeta.style.gap = '6px';
+    leftMeta.append(
+      htmlEl('span', 'dossier-id', syn.id),
+      htmlEl('span', 'dossier-trig', SYN_TRIGGER_MAP[syn.trigger_mode] || syn.trigger_mode),
+      htmlEl('span', 'p-meta', syn.updated)
+    );
+    const [bCls, bTxt] = SYN_STATUS_MAP[syn.status] || ['noted', syn.status];
+    topRow.append(leftMeta, htmlEl('span', 'ver-pill ' + bCls, bTxt));
+    head.append(topRow, htmlEl('h3', 'dossier-title', syn.title));
+    if (syn.user_prompt) {
+      head.append(htmlEl('div', 'dossier-prompt', `🎯 用户指令：“${syn.user_prompt}”`));
+    }
+    if (syn.summary) {
+      head.append(htmlEl('div', 'dossier-summary', syn.summary));
+    }
+
+    const scroll = htmlEl('div', 'dossier-scroll');
+
+    if (syn.origin_question) {
+      const s1 = htmlEl('div', 'dossier-sec');
+      s1.append(htmlEl('div', 'dossier-sec-lbl', '① 原初问题与语境 · Origin & Urstiftung'), htmlEl('p', null, syn.origin_question));
+      scroll.append(s1);
+    }
+
+    if ((syn.pivotal_shifts || []).length) {
+      const s2 = htmlEl('div', 'dossier-sec');
+      s2.append(htmlEl('div', 'dossier-sec-lbl', '② 认知转折与探针印证 · Sinnesgenesis & Shifts'));
+      const ul = htmlEl('ul');
+      syn.pivotal_shifts.forEach(item => ul.append(htmlEl('li', null, item)));
+      s2.append(ul);
+      scroll.append(s2);
+    }
+
+    if ((syn.crystallized_conclusions || []).length) {
+      const s3 = htmlEl('div', 'dossier-sec');
+      s3.append(htmlEl('div', 'dossier-sec-lbl', '③ 固化结论与常驻规范 · Crystallized Knowledge'));
+      const ul = htmlEl('ul');
+      syn.crystallized_conclusions.forEach(item => ul.append(htmlEl('li', null, item)));
+      s3.append(ul);
+      scroll.append(s3);
+    }
+
+    const dr = syn.debt_reckoning || {};
+    const resDebts = dr.resolved_debts || [];
+    const openDebts = dr.open_debts || [];
+    if (resDebts.length || openDebts.length || (syn.open_horizons || []).length) {
+      const s4 = htmlEl('div', 'dossier-sec');
+      s4.append(htmlEl('div', 'dossier-sec-lbl', '④ 知识债对账单与未决地平线 · Debt Reckoning'));
+      if (resDebts.length || openDebts.length) {
+        const kdRow = htmlEl('div', 'syn-kd-row');
+        resDebts.forEach(d => {
+          const b = htmlEl('span', 'syn-kd-badge resolved', `✓ ${d.id}: ${d.term}`);
+          b.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            setLens('overview');
+            selectNode(d.id);
+          });
+          kdRow.append(b);
+        });
+        openDebts.forEach(d => {
+          const b = htmlEl('span', 'syn-kd-badge open', `⏳ ${d.id}: ${d.term}`);
+          b.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            setLens('overview');
+            selectNode(d.id);
+          });
+          kdRow.append(b);
+        });
+        s4.append(kdRow);
+      }
+      if ((syn.open_horizons || []).length) {
+        const ul = htmlEl('ul');
+        syn.open_horizons.forEach(oh => ul.append(htmlEl('li', null, oh)));
+        s4.append(ul);
+      }
+      scroll.append(s4);
+    }
+
+    const foot = htmlEl('div', 'dossier-foot');
+    const chips = htmlEl('div', 'dossier-chips');
+    const jumpIds = [
+      ...(syn.intent_refs || []),
+      ...(syn.spec_refs || []),
+      ...(syn.plan_refs || [])
+    ].filter(id => nodesById.has(id)).slice(0, 8);
+    jumpIds.forEach(tid => {
+      const mp = htmlEl('span', 'dossier-mini-pill', tid);
+      mp.title = `跳至总览查看 ${tid}`;
+      mp.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        setLens('overview');
+        selectNode(tid);
+      });
+      chips.append(mp);
+    });
+    const actWrap = htmlEl('div', null);
+    actWrap.style.display = 'flex';
+    actWrap.style.gap = '5px';
+    actWrap.style.flexShrink = '0';
+    const starBtn = htmlEl('button', 'p-btn hebb', '⚡ 总览星座');
+    starBtn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      highlightSynthesisConstellation(syn);
+    });
+    const fullBtn = htmlEl('button', 'p-btn', '📖 原文');
+    fullBtn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      openSynthesesDrawer(syn.id, false);
+    });
+    actWrap.append(starBtn, fullBtn);
+    foot.append(chips, actWrap);
+
+    plate.append(head, scroll, foot);
+    fo.append(plate);
+    nodeLayer.append(fo);
+    createdItems.push({ syn, fo, plate, x, origY: y });
+  }
+
+  // Dynamically measure natural unclipped height per row so 0 lines are ever clipped!
+  const rowGroups = new Map();
+  for (const item of createdItems) {
+    const rowKey = Math.round(item.origY);
+    if (!rowGroups.has(rowKey)) rowGroups.set(rowKey, []);
+    rowGroups.get(rowKey).push(item);
+  }
+  const sortedRowKeys = [...rowGroups.keys()].sort((a, b) => a - b);
+  const measuredBoxes = new Map();
+  let curY = sortedRowKeys.length ? sortedRowKeys[0] : 132;
+  for (const rk of sortedRowKeys) {
+    const items = rowGroups.get(rk);
+    let rowMaxH = 440;
+    for (const it of items) {
+      const naturalH = Math.ceil(it.plate.offsetHeight || it.plate.scrollHeight || DOSSIER_H) + 4;
+      if (naturalH > rowMaxH) rowMaxH = naturalH;
+    }
+    for (const it of items) {
+      it.fo.setAttribute('y', String(curY));
+      it.fo.setAttribute('height', String(rowMaxH));
+      it.plate.style.minHeight = '100%';
+      measuredBoxes.set(it.syn.id, { x: it.x, y: curY, h: rowMaxH });
+    }
+    curY += rowMaxH + 64;
+  }
+
+  if (gBox && gBoxRect && measuredBoxes.size > 0) {
+    const maxBottom = Math.max(...[...measuredBoxes.values()].map(b => b.y + b.h));
+    const newBoxH = Math.round(maxBottom - gBox.y + 30);
+    gBoxRect.setAttribute('height', String(newBoxH));
+    layout.height = Math.round(gBox.y + newBoxH + 84);
+  }
+
+  // Draw chronological & supersedes connectors using exact measured centers
+  for (let i = 0; i < syns.length - 1; i++) {
+    const b1 = measuredBoxes.get(syns[i].id), b2 = measuredBoxes.get(syns[i + 1].id);
+    if (b1 && b2 && Math.abs(b1.y - b2.y) < 12) {
+      structLayer.append(svgEl('path', {
+        d: `M ${b1.x + DOSSIER_W} ${b1.y + b1.h / 2} L ${b2.x} ${b2.y + b2.h / 2}`,
+        class: 'syn-timeline-edge',
+        'marker-end': 'url(#arr-syn)'
+      }));
+    }
+  }
+  for (const syn of syns) {
+    const b1 = measuredBoxes.get(syn.id);
+    if (!b1) continue;
+    for (const oldId of (syn.supersedes || [])) {
+      const b2 = measuredBoxes.get(oldId);
+      if (!b2) continue;
+      const sx = b1.x + DOSSIER_W / 2, sy = b1.y;
+      const tx = b2.x + DOSSIER_W / 2, ty = b2.y;
+      const arcY = Math.min(sy, ty) - 34;
+      structLayer.append(svgEl('path', {
+        d: `M ${sx} ${sy} Q ${(sx + tx) / 2} ${arcY} ${tx} ${ty}`,
+        class: 'syn-supersede-edge',
+        'marker-end': 'url(#arr-syn)'
+      }));
+    }
+  }
+}
+
+function highlightSynthesisConstellation(syn) {
+  if (!syn) return;
+  if (currentLens !== 'overview') setLens('overview');
+  clearProbeAndBlast();
+  const targetSet = new Set(getSynthesisTargetIds(syn));
   if (!targetSet.size) return;
   probeActive = true;
   nodeLayer.querySelectorAll('.g-node').forEach(g => {
     if (targetSet.has(g.dataset.id)) g.classList.add('probe-base');
     else g.classList.add('dimmed');
   });
+  nodeLayer.querySelectorAll('.g-frieze').forEach(g => {
+    if (g.dataset.synId === syn.id) g.classList.add('active-syn');
+    else g.classList.add('dimmed');
+  });
   [...structLayer.children, ...crossLayer.children].forEach(p => {
     if (targetSet.has(p.dataset.from) && targetSet.has(p.dataset.to)) p.classList.add('edge-hot');
   });
+  drawSynBeams(syn);
   const banner = document.getElementById('probe-banner');
   document.getElementById('probe-label').textContent =
     `📚 阶段志星座聚焦 (${syn.id})：共关联 ${targetSet.size} 个五图节点`;
@@ -2752,7 +3309,7 @@ function renderNodeSyntheses(n) {
   return wrap;
 }
 
-function openSynthesesDrawer(focusSynId = null) {
+function openSynthesesDrawer(focusSynId = null, autoHighlight = true) {
   const wasHidden = panelEl.hidden;
   selectedId = null;
   panelEl.hidden = false;
@@ -2923,7 +3480,9 @@ function openSynthesesDrawer(focusSynId = null) {
     const targetCard = body.querySelector(`.syn-card[data-syn-id="${CSS.escape(focusSynId)}"]`);
     if (targetCard) {
       targetCard.scrollIntoView({ block: 'start' });
-      highlightSynthesisConstellation(synthesesById.get(focusSynId));
+      if (autoHighlight && currentLens !== 'syntheses') {
+        highlightSynthesisConstellation(synthesesById.get(focusSynId));
+      }
     }
     history.replaceState(null, '', '#' + encodeURIComponent(focusSynId));
   } else {
@@ -2996,6 +3555,12 @@ document.getElementById('probe-clear').addEventListener('click', () => { clearPr
 document.getElementById('panel-close').addEventListener('click', closePanel);
 
 svg.addEventListener('wheel', (e) => {
+  const scrollBox = e.target.closest && e.target.closest('.dossier-scroll');
+  if (scrollBox && !e.ctrlKey && !e.metaKey && scrollBox.scrollHeight > scrollBox.clientHeight + 2) {
+    const atTop = scrollBox.scrollTop <= 0 && e.deltaY < 0;
+    const atBot = scrollBox.scrollTop + scrollBox.clientHeight >= scrollBox.scrollHeight - 1 && e.deltaY > 0;
+    if (!atTop && !atBot) return;
+  }
   e.preventDefault();
   const r = svg.getBoundingClientRect();
   const mx = e.clientX - r.left, my = e.clientY - r.top;
@@ -3007,7 +3572,7 @@ svg.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 svg.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('.g-node')) return;
+  if (e.target.closest('.g-node, .g-frieze, button, .dossier-mini-pill, .syn-kd-badge')) return;
   dragging = true; moved = false; lx = e.clientX; ly = e.clientY;
   svg.classList.add('dragging');
 });
@@ -3125,8 +3690,8 @@ document.addEventListener('keydown', (e) => {
     if (!searchSurface.hidden) { syncSearchTop(); renderSearchDropdown(); searchInput.focus(); }
     return;
   }
-  if (document.activeElement !== searchInput && ['0','1','2','3','4','5'].includes(e.key)) {
-    const map = { '0': 'overview', '1': 'intent', '2': 'specs', '3': 'plan', '4': 'knowledge_debt', '5': 'scripts' };
+  if (document.activeElement !== searchInput && ['0','1','2','3','4','5','6'].includes(e.key)) {
+    const map = { '0': 'overview', '1': 'intent', '2': 'specs', '3': 'plan', '4': 'knowledge_debt', '5': 'scripts', '6': 'syntheses' };
     setLens(map[e.key]);
   }
   if (e.key === 'Escape') {
@@ -3341,6 +3906,15 @@ def build_studio_html(
         ]
     )
 
+    syntheses_ui = [
+        {
+            **s,
+            "wrapped_frieze_title": _wrap(s["title"], max_w=318, max_lines=2),
+            "wrapped_frieze_summary": _wrap(s.get("summary") or "", max_w=318, max_lines=1),
+        }
+        for s in federated.get("syntheses", {}).get("nodes", [])
+    ]
+
     synapses = hebbian_payload.get("synapses", [])[:80]
     studio_payload = {
         "nodes": ui_nodes,
@@ -3353,7 +3927,7 @@ def build_studio_html(
         "prototypes": prototypes,
         "verification_report": federated.get("verification_report", {}),
         "episodic_threads": federated.get("episodic_memory", {}).get("threads", []),
-        "syntheses": federated.get("syntheses", {}).get("nodes", []),
+        "syntheses": syntheses_ui,
     }
 
     embed_model = str(hebbian_payload.get("embedding_model", "local"))

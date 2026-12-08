@@ -772,7 +772,19 @@ class PtmFourGraphEcosystemTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn('id="open-syntheses"', studio_html)
+        self.assertIn('data-lens="syntheses"', studio_html)
+        self.assertIn("frieze_positions", studio_html)
+        self.assertIn("dossier_positions", studio_html)
         self.assertIn("SYN-003", studio_html)
+
+        canvas_path = self.repo / "_aiHumanInteract" / "syntheses" / "structure" / "graph.canvas"
+        self.assertTrue(canvas_path.is_file())
+        canvas_json = json.loads(canvas_path.read_text(encoding="utf-8"))
+        file_cards = [n for n in canvas_json["nodes"] if n.get("type") == "file"]
+        self.assertEqual(len(file_cards), 3)
+        self.assertTrue(
+            any(e.get("label") == "supersedes" for e in canvas_json["edges"])
+        )
 
         agents_md = (self.repo / "AGENTS.md").read_text(encoding="utf-8")
         self.assertIn("认知结晶与阶段志", agents_md)

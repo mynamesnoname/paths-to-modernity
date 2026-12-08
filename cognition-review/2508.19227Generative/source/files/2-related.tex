@@ -1,0 +1,19 @@
+\section{Related work}
+
+\noindent
+\textbf{Context-Aware and Adaptive Interface}
+Context-aware interfaces have been widely explored since the rise of ubiquitous computing, aiming to improve usability, reduce cognitive load, and better support user goals~\citep{dey2000towards, horvitz1999principles, theng2008ubiquitous}. As computing systems have become more complex and pervasive, the ability to adjust interfaces dynamically has been critical for creating more effective and accessible user experiences~\citep{gajos2004supple, gajos2007automatically, nichols2002generating, nichols2006uniform, nichols2006huddle}. Prior systems often adapted functionality through a finite set of predefined states. While effective in constrained settings, these approaches faced challenges with scalability and sometimes reduced predictability and user control~\citep{findlater2009design}.
+Recent advances in LLMs have enabled new forms of adaptive interfaces that dynamically generate interface elements in response to user prompts~\citep{wu2022promptchainer, dibia2023lida, cha2024shared, cheng2024biscuit, nandy2024bespoke}, marking a shift from static outputs toward model-driven, interactive systems.
+
+To improve interaction efficiency between humans and LLMs, prior studies ~\citep{jiang2023graphologue,ma2024beyond,ross2023programmer} have proposed combining text-based ConvUIs with Graphical User Interfaces (GUIs). For example, OpenAI Canvas enables users to directly edit documents and code on a canvas, avoiding repeated prompt inputs; Graphologue~\citep{jiang2023graphologue} transforms lengthy and complex LLM responses into graphical diagrams to support information exploration and question answering.
+However, although these approaches leverage LLMs to generate displayed content, the UIs they employ are predesigned. 
+In contrast, GenerativeGUI~\citep{hojo2025generativegui} explores the usability of dynamically generated interfaces in clarifying question (CQ) interactions. ClarifyGPT~\citep{mu2023clarifygpt} also introduces CQs, but in the narrower domain of code generation.
+Beyond CQ scenarios, DynaVis~\citep{vaithilingam2024dynavis} proposes a system that combines natural language with dynamically synthesized UI widgets to support chart editing tasks, without exploring broader, general-purpose scenarios.
+Unlike prior systems that modify fixed UI components~\citep{Cao_2025}, our framework generates complete interfaces customized to diverse user queries.
+
+\noindent
+\textbf{Automatic UI Generation}
+This direction has evolved from early vision-based approaches to reverse engineering mobile interfaces \citep{nguyen2015reverse} to neural network-based end-to-end synthesis systems \citep{beltramelli2018pix2code, Robinson2019Sketch2codeGA, 8741736}. Recent advances in LLMs have substantially improved UI generation from natural language descriptions \citep{laurenon2024unlocking}, screenshots \citep{si2024design2code}, and sketches \citep{li2024sketch2code} and iterative refinement via LLM-generated feedback \citep{li2024sketch2code}.
+Alternatively, our work requires no UI specifications from users.
+More fine-grained control of the UI code generation process encompasses diverse intermediate representation approaches: (I) graph-based representation to capture hierarchical relationships and dependencies between UI elements \citep{jiang2024graph4gui}, (II) UI grammar \citep{kong2008adaptive} to help LLMs for more intuitive and precise layout description \citep{lu2023uilayout}, and (III) data schema-driven UI specification synthesis to guide subsequent generation processes \citep{Cao_2025}.
+Similarly, our framework employs interaction flows and finite state machines to model the reaction to user actions and the evolution of interfaces.

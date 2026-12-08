@@ -1,0 +1,51 @@
+\begin{table*}[h]
+\centering
+\small
+\renewcommand\arraystretch{1.2}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l|cc|ccc|cc}
+\hline
+
+\hline
+
+\hline
+
+\hline
+\multirow{2}{*}{\textbf{Framework}} 
+ & \multicolumn{2}{c|}{\textit{Functional}} 
+ & \multicolumn{3}{c|}{\textit{Interactive}} 
+ & \multicolumn{2}{c}{\textit{Emotional}} \\
+& QIC & TaskEff 
+& Usability & Learnability & IC 
+& ASA & IES  \\
+\hline
+\multicolumn{3}{l}{\textit{- Score:}} \\
+\hline
+ConvUI (Claude 3.7) & 65.8 & 47.6 & 34.7 & 72.4 & 76.1 & 47.7 & 41.1 \\
+ConvUI (GPT-4o)     & 70.2 & 51.0 & 36.8 & 74.9 & 80.2 & 48.1 & 43.1 \\
+IUI                 & 68.0 & 58.0 & 57.9 & 73.8 & 72.5 & 70.8 & 56.0 \\
+\rowcolor[gray]{.9}
+GenUI               & \textbf{86.1} & \textbf{84.2} & \textbf{87.0} & \textbf{84.0} & \textbf{88.5} & \textbf{88.9} & \textbf{87.2} \\
+\hline
+\multicolumn{3}{l}{\textit{- Relative Improvement (\%):}} \\
+\hline
+\textit{vs.} ConvUI (Claude 3.7) 
+& 30.9\% & 76.6\% & 151.0\% & 16.0\% & 16.2\% & 86.2\% & 112.4\% \\
+\textit{vs.} ConvUI (GPT-4o) 
+& 22.7\% & 65.1\% & 136.2\% & 12.2\% & 10.4\% & 84.8\% & 102.3\% \\
+\textit{vs.} IUI 
+& 26.7\% & 45.0\% & 50.2\% & 13.8\% & 22.0\% & 25.5\% & 55.7\% \\
+\hline
+
+\hline
+
+\hline
+
+\hline
+\end{tabular}
+\caption{
+\textbf{LLM-Based Evaluation Scores Across Perception Dimensions.}
+Automatic assessment (0–100 scale) of UI frameworks across functional, interactive, and emotional perception categories.
+}
+\label{tab:llm_evaluation_results}
+\end{table*}

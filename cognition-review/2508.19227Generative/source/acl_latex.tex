@@ -1,0 +1,234 @@
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[11pt]{article}
+
+% Change "review" to "final" to generate the final (sometimes called camera-ready) version.
+% Change to "preprint" to generate a non-anonymous version with page numbers.
+\usepackage[final]{acl}
+
+% Standard package includes
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{xcolor}            % load exactly once, no options here
+\usepackage[most]{tcolorbox}
+\usepackage{listings}          % 支持代码高亮与 lstlisting 环境
+\usepackage{makecell}
+\usepackage{titlesec}          % 可选，用于更好地控制标题样式
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{caption}
+\definecolor{royalblue(web)}{rgb}{0.25, 0.41, 0.88}
+\definecolor{blue-violet}{rgb}{0.54, 0.17, 0.89}
+\definecolor{brightmaroon}{rgb}{0.76, 0.13, 0.28}
+\definecolor{darkmagenta}{rgb}{0.55, 0.0, 0.55}
+\definecolor{bleudefrance}{rgb}{0.19, 0.55, 0.91}
+\definecolor{palatinateblue}{rgb}{0.15, 0.23, 0.89}
+\definecolor{royalblue(web)}{rgb}{0.25, 0.41, 0.88}
+\definecolor{whitesmoke}{rgb}{0.96, 0.96, 0.96}
+\definecolor{thulianpink}{rgb}{0.87, 0.44, 0.63}
+\definecolor{amber(sae/ece)}{rgb}{1.0, 0.49, 0.0}
+\definecolor{darkblue}{rgb}{0.0, 0.0, 0.55}
+\definecolor{alizarin}{rgb}{0.82, 0.1, 0.26}
+\definecolor{asparagus}{rgb}{0.53, 0.66, 0.42}
+\definecolor{darkspringgreen}{rgb}{0.09, 0.45, 0.27}
+\definecolor{columbiablue}{rgb}{0.61, 0.87, 1.0}
+\definecolor{wildblueyonder}{rgb}{0.64, 0.68, 0.82}
+\definecolor{trolleygrey}{rgb}{0.5, 0.5, 0.5}
+\definecolor{paleaqua}{rgb}{0.74, 0.83, 0.9}
+\definecolor{bubblegum}{rgb}{0.99, 0.76, 0.8}
+\definecolor{coralred}{rgb}{1.0, 0.25, 0.25}
+\definecolor{green(ryb)}{rgb}{0.4, 0.69, 0.2}
+\definecolor{flame}{rgb}{0.89, 0.35, 0.13}
+\definecolor{bittersweet}{rgb}{1.0, 0.44, 0.37}
+\definecolor{darksalmon}{rgb}{0.91, 0.59, 0.48}
+\definecolor{emerald}{rgb}{0.31, 0.78, 0.47}
+\definecolor{green(pigment)}{rgb}{0.0, 0.65, 0.31}
+
+\lstdefinestyle{PythonCode}{
+    language=Python,
+    frame=none,
+    basicstyle=\ttfamily,
+    breaklines=true,
+    breakatwhitespace=false, 
+    breakautoindent=true, 
+    keywordstyle=\bfseries\color{bleudefrance},
+    morekeywords={},
+    emph={self},
+    emphstyle=\bfseries\color{darkmagenta},
+    commentstyle=\itshape\color{black!50!white},
+    stringstyle=\bfseries\color{darkblue},
+    columns=flexible,
+    breaklines=true,
+    breakatwhitespace=true
+}
+
+
+% ---- pseudo code coloring ----
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepink}{RGB}{252, 142, 172}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+% \definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{backcolour}{RGB}{245,245,245}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{magenta},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\fontfamily{\ttdefault}\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    % captionpos=b,                    
+    keepspaces=true,    
+    frame=single,
+    % numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    classoffset=1, % starting new class
+    % otherkeywords={range},
+    keywordstyle=\color{violet}, %whitesmoke
+    classoffset=0,
+}
+\lstset{style=mystyle}
+
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\input{math_commands.tex}
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs} 
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{wrapfig}
+\usepackage{subcaption}
+
+\usepackage{tikz}
+\usepackage[export]{adjustbox} % for valig
+
+\newcommand{\diyi}[1]{{\color{blue}{[Diyi: #1]}}}
+\newcommand{\yanzhe}[1]{{\color{purple}{[Yanzhe: #1]}}}
+\newcommand{\yutong}[1]{{\color{orange}{[Yutong: #1]}}}
+\newcommand{\yijia}[1]{\textcolor{red}{[Yijia: #1]}}
+\newcommand{\jiaqi}[1]{\textcolor{teal}{[Jiaqi: #1]}}
+\newcommand{\todo}[1]{\textcolor{blue}{[TODO: #1]}}
+
+% For proper rendering and hyphenation of words containing Latin characters (including in bib files)
+\usepackage[T1]{fontenc}
+% For Vietnamese characters
+% \usepackage[T5]{fontenc}
+% See https://www.latex-project.org/help/documentation/encguide.pdf for other character sets
+
+% This assumes your files are encoded as UTF8
+\usepackage[utf8]{inputenc}
+
+% This is not strictly necessary, and may be commented out,
+% but it will improve the layout of the manuscript,
+% and will typically save some space.
+\usepackage{microtype}
+
+% This is also not strictly necessary, and may be commented out.
+% However, it will improve the aesthetics of text in
+% the typewriter font.
+\usepackage{inconsolata}
+
+%Including images in your LaTeX document requires adding
+%additional package(s)
+\usepackage{graphicx}
+
+% If the title and author information does not fit in the area allocated, uncomment the following
+%
+%\setlength\titlebox{<dim>}
+%
+% and set <dim> to something 5cm or larger.
+
+\title{Generative Interfaces for Language Models}
+
+% Author information can be set in various styles:
+% For several authors from the same institution:
+% \author{Author 1 \and ... \and Author n \\
+%         Address line \\ ... \\ Address line}
+% if the names do not fit well on one line use
+%         Author 1 \\ {\bf Author 2} \\ ... \\ {\bf Author n} \\
+% For authors from different institutions:
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+%         \And  ... \And
+%         Author n \\ Address line \\ ... \\ Address line}
+% To start a separate ``row'' of authors use \AND, as in
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+%         \AND
+%         Author 2 \\ Address line \\ ... \\ Address line \And
+%         Author 3 \\ Address line \\ ... \\ Address line}
+
+\author{
+  Jiaqi Chen\thanks{\ First two authors contributed equally.}\thanks{\ Project done while visiting Stanford.}$^1$, 
+  Yanzhe Zhang\footnotemark[1]$^2$, 
+  Yutong Zhang$^1$, 
+  Yijia Shao$^1$, 
+  Diyi Yang$^1$ \\
+  $^1$Stanford University
+  $^2$Georgia Tech \\
+  \texttt{chenjq24@stanford.edu}, \texttt{z\_yanzhe@gatech.edu}, \texttt{diyiy@stanford.edu}\\
+}
+
+%\author{
+%  \textbf{First Author\textsuperscript{1}},
+%  \textbf{Second Author\textsuperscript{1,2}},
+%  \textbf{Third T. Author\textsuperscript{1}},
+%  \textbf{Fourth Author\textsuperscript{1}},
+%\\
+%  \textbf{Fifth Author\textsuperscript{1,2}},
+%  \textbf{Sixth Author\textsuperscript{1}},
+%  \textbf{Seventh Author\textsuperscript{1}},
+%  \textbf{Eighth Author \textsuperscript{1,2,3,4}},
+%\\
+%  \textbf{Ninth Author\textsuperscript{1}},
+%  \textbf{Tenth Author\textsuperscript{1}},
+%  \textbf{Eleventh E. Author\textsuperscript{1,2,3,4,5}},
+%  \textbf{Twelfth Author\textsuperscript{1}},
+%\\
+%  \textbf{Thirteenth Author\textsuperscript{3}},
+%  \textbf{Fourteenth F. Author\textsuperscript{2,4}},
+%  \textbf{Fifteenth Author\textsuperscript{1}},
+%  \textbf{Sixteenth Author\textsuperscript{1}},
+%\\
+%  \textbf{Seventeenth S. Author\textsuperscript{4,5}},
+%  \textbf{Eighteenth Author\textsuperscript{3,4}},
+%  \textbf{Nineteenth N. Author\textsuperscript{2,5}},
+%  \textbf{Twentieth Author\textsuperscript{1}}
+%\\
+%\\
+%  \textsuperscript{1}Affiliation 1,
+%  \textsuperscript{2}Affiliation 2,
+%  \textsuperscript{3}Affiliation 3,
+%  \textsuperscript{4}Affiliation 4,
+%  \textsuperscript{5}Affiliation 5
+%\\
+%  \small{
+%    \textbf{Correspondence:} \href{mailto:email@domain}{email@domain}
+%  }
+%}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{files/0-abs}
+\end{abstract}
+\input{files/1-intro}
+\input{files/3-method}
+\input{files/4-exp}
+\input{files/2-related}
+\input{files/5-con}
+% \input{files/limitations}
+\bibliography{cited}
+% \bibliographystyle{iclr2025_conference}
+
+\appendix
+% \section{Appendix}
+\input{files/appendix}
+
+\end{document}

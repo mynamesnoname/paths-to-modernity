@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>缔造现代 · Paths to Modernity — Foundations of Human–Agent Co-Thought</title>
+  <link rel="stylesheet" href="slides.css?v=2">
+  <script src="extended-mind.js?v=2" defer></script>
+  <script src="cezanne-scenes.js?v=2" defer></script>
+  <script src="phenomenology-scenes.js?v=2" defer></script>
+  <script src="slides.js?v=2" defer></script>
+</head>
+<body>
+  <main id="deck" class="is-dark" aria-label="Paths to Modernity presentation">
+
+    <!-- 01. COVER (SILENT-CINEMA TITLE CARD) -->
+    <section class="slide cover intertitle active" data-era="dark" data-act="0" data-title="缔造现代 · Paths to Modernity" aria-labelledby="title-1">
+      <h1 id="title-1">
+        <span class="cover-cn">缔造现代</span>
+        <span class="cover-en">Paths to Modernity</span>
+      </h1>
+      <div class="cover-rule" aria-hidden="true"></div>
+      <p class="cover-subtitle">
+        From Epistemic Action &amp; Extended Mind<br>
+        to Merleau-Ponty &amp; Husserl:<br>
+        The Crisis of Subjectivity in the Age of Agents
+      </p>
+      <div class="cover-art" aria-hidden="true">
+        <svg id="cover-canvas" viewBox="0 0 348 516"></svg>
+      </div>
+      <aside class="speaker-notes">《缔造现代》（Paths to Modernity）中文名源自上海浦东美术馆与巴黎奥赛博物馆联合大展。本讲从当代个体面对 Agent 时的“现代性危机”出发：先以 Kirsh &amp; Maglio (1994) 与 Clark &amp; Chalmers (1998) 建立二维认知耦合平面，并诊断默认背书与“外包主体性”（从现代性危机坠入《罗斯玛丽的婴儿》式后现代）的两道裂缝；再以梅洛-庞蒂早期与晚期哲学及胡塞尔超越论现象学劈开第三维（意义赋予与规范性真理），简述人机共思的四个支点，并反思 OpenAI 与 Anthropic 的 AI 辅助“理论证明”，最终收束于“去把握世界的意义吧，世界的意义正在诞生”。</aside>
+    </section>
+
+    <!-- 02. PROLOGUE: INDIVIDUAL CRISIS OF MODERNITY & 1839 MIRROR -->
+    <section class="slide archival phenom-slide" data-era="light" data-act="0" data-title="The individual crisis of modernity — and 1839" data-phenom-scene="crisis" aria-labelledby="title-2">
+      <h2 id="title-2">The individual crisis of modernity — and 1839.</h2>
+      <svg class="ph-scene" id="ph-crisis" viewBox="0 0 1132 438" role="img" aria-label="Left: Simmel's exponential machine output overwhelming finite human attention. Right: 1839 Daguerreotype camera liberating modern painting toward new meaning"></svg>
+      <p class="plate-caption">Agents compress the process yet hollow lived experience — repeating 1839’s camera shock.</p>
+      <aside class="speaker-notes">序章：为什么 Agent 大大缩短了做事的“进程”，却没有让人更快乐或更有获得感？第一，齐美尔所谓“客观文化对主观文化的碾压”与本雅明“经验（Erfahrung）的贫乏”：海量无法辨伪的生成文本淹没了人最稀缺的注意力；第二，形式化与重复试错领域的替代焦虑。这正重演了 1839 年达盖尔照相机诞生时写实画家的生存恐慌——而奥赛博物馆“缔造现代（Paths to Modernity）”给出的回答是：把机械复制交给机器，人去开辟机器无法抵达的知觉生成与意义立法。</aside>
+    </section>
+
+    <!-- =====================================================================
+         PART I: EPISTEMIC ACTION, EXTENDED MIND & THE TWO CRACKS
+         ===================================================================== -->
+    <section class="slide archival" data-era="light" data-act="1" data-title="On Distinguishing Epistemic from Pragmatic Action, 1994" data-paper="../onDistinguishing/On%20Distinguishing%20Epistemic%20from%20Pragmatic%20Action.pdf" aria-labelledby="title-3">
+      <div class="intro-layout">
+        <div class="arcade">
+          <div class="arcade-top mono"><span>TETRIS</span><span>1994</span></div>
+          <svg id="intro-board" viewBox="0 0 240 440" role="img" aria-label="A monochrome Tetris board with an animated falling and rotating T-shaped piece"></svg>
+          <div class="arcade-bottom mono">ROTATE · TRANSLATE · DROP</div>
+        </div>
+        <div class="intro-copy">
+          <span class="era-badge">COGNITIVE SCIENCE · 1994</span>
+          <h2 id="title-3"><em>On Distinguishing<br>Epistemic from<br>Pragmatic Action</em></h2>
+          <p class="intro-statement">David Kirsh &amp; Paul Maglio</p>
+          <p class="intro-question">Why do skilled Tetris players perform extra rotations under severe time pressure?</p>
+        </div>
+      </div>
+      <aside class="speaker-notes">第一部分文献一：Kirsh &amp; Maglio, Cognitive Science 18 (1994), 513–549。在高时间压力的俄罗斯方块中，老手做出的旋转次数远超到达目标落位所需的物理动作——说明外部动作本身正在替大脑分担计算。</aside>
+    </section>
+
+    <section class="slide archival" data-era="light" data-act="1" data-title="From a falling piece to a placement" data-paper="../onDistinguishing/On%20Distinguishing%20Epistemic%20from%20Pragmatic%20Action.pdf" aria-labelledby="title-4">
+      <h2 id="title-4">From a falling piece to a placement.</h2>
+      <div class="task-layout">
+        <figure class="game-figure">
+          <figcaption><span class="mono">FIG. 1</span> The game</figcaption>
+          <button class="figure-zoom" data-figure="assets/fig-01.png" data-caption="Kirsh &amp; Maglio (1994), Figure 1 — Rotate, translate, and drop." aria-label="Enlarge original Figure 1">
+            <img src="assets/fig-01.png" alt="Original Figure 1 showing rotation, horizontal translation and dropping a Tetris piece">
+          </button>
+        </figure>
+        <div class="model-side">
+          <figure>
+            <figcaption><span class="mono">FIG. 5</span> Classical internal matching</figcaption>
+            <div class="figure-labels mono"><span>ICONIC BUFFER</span><span>WORKING MEMORY</span></div>
+            <button class="figure-zoom" data-figure="assets/fig-05.png" data-caption="Kirsh &amp; Maglio (1994), Figure 5 — Matching a piece fragment to a contour fragment." aria-label="Enlarge original Figure 5">
+              <img src="assets/fig-05.png" alt="Original Figure 5: piece and contour fragments are represented and compared in working memory">
+            </button>
+          </figure>
+          <p class="model-caption">Classical view: compute the plan inside the head, then execute.</p>
+          <div class="pipeline mono"><span>ENCODE</span><i>→</i><span>INTERNAL PLAN</span><i>→</i><span>ACT</span></div>
+        </div>
+      </div>
+      <aside class="speaker-notes">Kirsh &amp; Maglio (1994), Figs. 1 &amp; 5。经典单向流水线假设：先在颅内工作记忆做完心理旋转与规划，最后把手当作纯粹执行器去落子。</aside>
+    </section>
+
+    <section class="slide archival" data-era="light" data-act="1" data-title="More rotations than placement predicts" data-paper="../onDistinguishing/On%20Distinguishing%20Epistemic%20from%20Pragmatic%20Action.pdf" aria-labelledby="title-5">
+      <div class="evidence-layout">
+        <div class="evidence-copy">
+          <span class="figure-index mono">FIG. 6 · EMPIRICAL ANOMALY</span>
+          <h2 id="title-5">More rotations<br>than placement<br>alone predicts.</h2>
+          <p>Observed rotations systematically exceed<br>the pragmatic baseline.</p>
+          <div class="legend">
+            <span><i class="hatch"></i> Needed to reach final pose</span>
+            <span><i class="dots"></i> Extra rotations observed</span>
+          </div>
+        </div>
+        <figure class="rotation-chart">
+          <div class="axis-label mono">MEAN NUMBER OF ROTATIONS</div>
+          <button class="figure-zoom" data-figure="assets/fig-06.png" data-caption="Kirsh &amp; Maglio (1994), Figure 6 — Average rotations by piece type; error bars are 95% confidence intervals." aria-label="Enlarge original Figure 6">
+            <img src="assets/fig-06.png" alt="Original Figure 6: bars exceed the crosshatched expected number of rotations for all five piece categories">
+          </button>
+          <div class="chart-shapes" aria-label="Piece categories O, I, S or Z, T, L or J">
+            <span data-mini-piece="O"></span><span data-mini-piece="I"></span><span data-mini-piece="Z"></span><span data-mini-piece="T"></span><span data-mini-piece="L"></span>
+          </div>
+          <figcaption class="mono">PIECE TYPE · 95% CI</figcaption>
+        </figure>
+      </div>
+      <aside class="speaker-notes">Kirsh &amp; Maglio (1994), Fig. 6。实测平均旋转次数在全部五类方块上系统性高于实用基线，甚至连旋转不变的 O 形方块也出现旋转。</aside>
+    </section>
+
+    <section class="slide archival" data-era="light" data-act="1" data-title="Too early to be only an overshoot" data-paper="../onDistinguishing/On%20Distinguishing%20Epistemic%20from%20Pragmatic%20Action.pdf" aria-labelledby="title-6">
+      <div class="timing-layout">
+        <figure class="timing-chart">
+          <div class="axis-label mono">TOTAL NUMBER OF ROTATIONS</div>
+          <button class="figure-zoom" data-figure="assets/fig-07.png" data-caption="Kirsh &amp; Maglio (1994), Figure 7 — Time course of rotations after a piece appears." aria-label="Enlarge original Figure 7">
+            <img src="assets/fig-07.png" alt="Original Figure 7: four histograms show substantial rotation activity before one second">
+          </button>
+          <figcaption class="mono">TIME SINCE APPEARANCE / ms</figcaption>
+        </figure>
+        <div class="timing-copy">
+          <span class="figure-index mono">FIG. 7 · TIMING</span>
+          <h2 id="title-6">Too early to be<br>only an overshoot.</h2>
+          <p class="timing-hypothesis">Not merely rotating past the target by mistake.</p>
+          <div class="time-callout">
+            <strong>400–600<span>ms</span></strong>
+            <p>Rotations fire while the piece<br>is still emerging at the top edge.</p>
+          </div>
+          <p class="timing-takeaway">Action begins <em>before</em> identification finishes.</p>
+        </div>
+      </div>
+      <aside class="speaker-notes">Kirsh &amp; Maglio (1994), Fig. 7。大量旋转发生在方块刚露头 400–600 ms 内，证明玩家是在用动作辅助识别，而非规划完后的手误转过头。</aside>
+    </section>
+
+    <section class="slide archival" data-era="light" data-act="1" data-title="Rotate to uncover hidden identity" data-paper="../onDistinguishing/On%20Distinguishing%20Epistemic%20from%20Pragmatic%20Action.pdf" aria-labelledby="title-7">
+      <div class="heading-row">
+        <h2 id="title-7">Rotate to uncover hidden identity.</h2>
+        <button class="text-button mono" id="view-fig8" data-figure="assets/fig-08.png" data-caption="Kirsh &amp; Maglio (1994), Figure 8 — Early rotation disambiguates partially hidden pieces.">ORIGINAL FIG. 8 ↗</button>
+      </div>
+      <svg id="reveal-diagram" viewBox="0 0 1120 410" role="img" aria-label="Animated reconstruction of Figure 8 showing how rotating a partially visible piece reveals its true shape earlier"></svg>
+      <div class="animation-bar mono">
+        <span>1 CELL / SEC</span>
+        <span>90° / 0.5 SEC</span>
+        <span class="playback-state">LOOPING</span>
+        <button id="reveal-pause" aria-pressed="false">PAUSE</button>
+        <button id="reveal-reset">REPLAY ↺</button>
+      </div>
+      <aside class="speaker-notes">Kirsh &amp; Maglio (1994), Fig. 8 动画重建：当方块在顶边只露出一两格时，立刻按键旋转即可把隐藏格转入视野，提早消除知觉歧义。</aside>
+    </section>
+
+    <section class="slide archival rotation-pop" data-era="light" data-act="1" data-title="Let the world do the rotation" data-paper="../onDistinguishing/On%20Distinguishing%20Epistemic%20from%20Pragmatic%20Action.pdf" aria-labelledby="title-8">
+      <h2 id="title-8">Let the world do the rotation: same or mirror?</h2>
+      <div class="comparison-layout">
+        <svg id="mental-grid" viewBox="0 0 552 448" role="img" aria-label="Sixteen static pairs of pieces requiring effortful mental rotation"></svg>
+        <svg id="physical-grid" viewBox="0 0 552 448" role="img" aria-label="The same sixteen pairs where physical rotation in the world makes comparison effortless"></svg>
+      </div>
+      <aside class="speaker-notes">左格强迫大脑做纯心理旋转（高负荷、慢、易错）；右格由外部物理旋转直接喂给视觉系统（物理旋转 100–200 ms vs 脑内心理旋转 800–1200 ms）。按 G 可重排配对，按 P 暂停。</aside>
+    </section>
+
+    <section class="slide archival conclusion" data-era="light" data-act="1" data-title="Two functions of action" data-paper="../onDistinguishing/On%20Distinguishing%20Epistemic%20from%20Pragmatic%20Action.pdf" aria-labelledby="title-9">
+      <h2 id="title-9">Two functions of action.</h2>
+      <div class="distinction-layout">
+        <article>
+          <span class="mono distinction-number">01</span>
+          <h3>Pragmatic<br>action</h3>
+          <p>Change the world<br>to bring physically closer a goal.</p>
+          <div class="distinction-example"><span data-mini-piece="T"></span><span class="example-arrow">↓</span><span>ROTATE TO FIT</span></div>
+        </article>
+        <article>
+          <span class="mono distinction-number">02</span>
+          <h3>Epistemic<br>action</h3>
+          <p>Change the world<br>to uncover or simplify computation.</p>
+          <div class="distinction-example"><span data-mini-piece="T"></span><span class="example-arrow">↻</span><span>ROTATE TO SEE</span></div>
+        </article>
+      </div>
+      <div class="closing-line">Action in the world can do cognitive work.<span>Time · Bandwidth · Error Reduction</span></div>
+      <aside class="speaker-notes">Kirsh &amp; Maglio 小结：实用性动作改变世界以逼近物理目标；认识性动作改变外部世界以降低时间复杂度、空间工作记忆负荷与不可靠度。</aside>
+    </section>
+
+    <!-- PART I.2: CLARK & CHALMERS (1998) -->
+    <section class="slide archival mind-intro" data-era="light" data-act="2" data-title="The Extended Mind, 1998" data-mind-scene="intro" data-paper="../theExtendedMind/The%20Extended%20Mind.pdf" aria-labelledby="title-10">
+      <div class="intro-layout">
+        <svg class="mind-scene mind-intro-scene" id="mind-intro" viewBox="0 0 292 520" role="img" aria-label="A brain and external computer linked in a continuous two-way loop"></svg>
+        <div class="intro-copy">
+          <span class="era-badge">ANALYSIS · 1998</span>
+          <h2 id="title-10"><em>The Extended<br>Mind</em></h2>
+          <p class="intro-statement">Andy Clark &amp; David Chalmers</p>
+          <p class="intro-question">Where does the mind stop and the rest of the world begin?</p>
+        </div>
+      </div>
+      <aside class="speaker-notes">第一部分文献二：Clark &amp; Chalmers, Analysis 58 (1998), 7–19。从瞬时“认识性动作”推进到持久“延展心智”：心智的边界不必停在皮肤与颅骨之内。</aside>
+    </section>
+
+    <section class="slide archival mind-slide" data-era="light" data-act="2" data-title="Where does the rotation happen?" data-mind-scene="parity" data-paper="../theExtendedMind/The%20Extended%20Mind.pdf" aria-labelledby="title-11">
+      <h2 id="title-11">Where does the rotation happen?</h2>
+      <svg class="mind-scene" id="mind-parity" viewBox="0 0 1132 430" role="img" aria-label="Three rotation scenarios: mental rotation, on-screen rotation, and neural implant"></svg>
+      <p class="mind-thought">The Parity Principle: same cognitive role, no skin-and-skull prejudice.</p>
+      <aside class="speaker-notes">对等原则（Parity Principle）：脑内旋转、按键屏幕旋转与神经植入芯片旋转承担同构的计算角色，不能因皮肤隔阂而否认其认知地位。</aside>
+    </section>
+
+    <section class="slide archival mind-slide" data-era="light" data-act="2" data-title="Same inside. Different reference." data-mind-scene="twin-earth" data-paper="../theExtendedMind/The%20Extended%20Mind.pdf" aria-labelledby="title-12">
+      <h2 id="title-12">Same inside. Different reference.</h2>
+      <svg class="mind-scene" id="mind-twin-earth" viewBox="0 0 1132 430" role="img" aria-label="Earth H2O versus Twin Earth XYZ passive externalism"></svg>
+      <p class="mind-thought">Passive externalism: distant history changes reference, not present behavior.</p>
+      <aside class="speaker-notes">区分普特南的被动外在论（Twin Earth 远端历史只改变语义指称，不改变当下行动）与本文的主动外在论（Active Externalism）。</aside>
+    </section>
+
+    <section class="slide archival mind-slide" data-era="light" data-act="2" data-title="Objection: The Naked Mind" data-mind-scene="naked" data-paper="../theExtendedMind/The%20Extended%20Mind.pdf" aria-labelledby="title-13">
+      <h2 id="title-13">Objection: The Naked Mind.</h2>
+      <svg class="mind-scene" id="mind-naked" viewBox="0 0 1132 430" role="img" aria-label="The biological brain travels across home, transit, and street while external props change"></svg>
+      <p class="mind-thought">Aren’t external tools too easily detached to count as mind?</p>
+      <aside class="speaker-notes">反对意见：外部工具可轻易剥离或遗失，难道只有随身携带的生物“裸心智”才算真正心智？</aside>
+    </section>
+
+    <section class="slide archival mind-slide" data-era="light" data-act="2" data-title="Reliable coupling crosses the skin" data-mind-scene="coupling" data-paper="../theExtendedMind/The%20Extended%20Mind.pdf" aria-labelledby="title-14">
+      <h2 id="title-14">Reliable coupling crosses the skin.</h2>
+      <svg class="mind-scene" id="mind-coupling" viewBox="0 0 1132 430" role="img" aria-label="Person and notebook form one coupled cognitive system across changing surroundings"></svg>
+      <p class="mind-thought">What matters is reliable availability when needed — coupled into one loop.</p>
+      <aside class="speaker-notes">回应：决定性的不是颅骨位置，而是需要时稳定可用的“可靠耦合（reliable coupling）”。</aside>
+    </section>
+
+    <section class="slide archival mind-slide" data-era="light" data-act="2" data-title="Inga &amp; Otto: two ways to remember" data-mind-scene="recall" data-paper="../theExtendedMind/The%20Extended%20Mind.pdf" aria-labelledby="title-15">
+      <h2 id="title-15">Inga &amp; Otto: two ways to remember.</h2>
+      <svg class="mind-scene" id="mind-recall" viewBox="0 0 1132 430" role="img" aria-label="Inga recalls 53rd Street biologically while Otto consults his notebook; both walk to MoMA"></svg>
+      <p class="mind-thought">Notebook entries play the functional role of biological memory.</p>
+      <aside class="speaker-notes">Inga 靠生物大脑回忆 MoMA 在 53 街，Otto 靠翻阅随身笔记本查到 53 街，两者履行同一认知功能角色。</aside>
+    </section>
+
+    <section class="slide archival mind-slide" data-era="light" data-act="2" data-title="A standing belief before the lookup" data-mind-scene="standing" data-paper="../theExtendedMind/The%20Extended%20Mind.pdf" aria-labelledby="title-16">
+      <h2 id="title-16">A standing belief before the lookup.</h2>
+      <svg class="mind-scene" id="mind-standing" viewBox="0 0 1132 430" role="img" aria-label="Stored, consulted, and used stages above a continuous standing belief line"></svg>
+      <aside class="speaker-notes">不仅认知过程可延展，连“常驻信念（standing belief）”也在翻阅之前已栖居在可靠耦合的外部记录中。</aside>
+    </section>
+
+    <section class="slide archival mind-slide" data-era="light" data-act="2" data-title="Twin Otto: change the notebook, steer the walk" data-mind-scene="twin-otto" data-paper="../theExtendedMind/The%20Extended%20Mind.pdf" aria-labelledby="title-17">
+      <h2 id="title-17">Twin Otto: change the notebook, steer the walk.</h2>
+      <svg class="mind-scene" id="mind-twin-otto" viewBox="0 0 1132 430" role="img" aria-label="Otto walks to 53rd Street while Twin Otto consults a mistaken 51st Street entry and walks the wrong way"></svg>
+      <p class="mind-thought">Active externalism: external state directly drives present action — even when wrong.</p>
+      <aside class="speaker-notes">Twin Otto 脑内状态与 Otto 完全一致，只因笔记本误写 51 街便直接走向错误街区——外部状态实时驱动行为，也暴露了外部污染的风险。</aside>
+    </section>
+
+    <section class="slide archival mind-slide" data-era="light" data-act="2" data-title="What makes Otto’s notebook count as memory?" data-mind-scene="criteria" data-paper="../theExtendedMind/The%20Extended%20Mind.pdf" aria-labelledby="title-18">
+      <h2 id="title-18">What makes Otto’s notebook count as memory?</h2>
+      <svg class="mind-scene" id="mind-criteria" viewBox="0 0 1132 430" role="img" aria-label="Constant reliance, ready access, and automatic endorsement"></svg>
+      <p class="mind-thought">Criterion #03 — Automatic Endorsement — turns perilous when an AI writes fluently on its own.</p>
+      <aside class="speaker-notes">Clark &amp; Chalmers 的三条判准：持续依赖、随时可得、取出时自动默认背书（Automatic Endorsement）。当静态笔记本变成自动撰写万字方案的 Agent，第三条判准将直接引爆现代性危机。</aside>
+    </section>
+
+    <!-- 19. PART I.3A: THE 2D COORDINATE PLANE OF AGENT TOOLS & MEMORY -->
+    <section class="slide archival phenom-slide" data-era="light" data-act="3" data-title="The 2D plane of agent tools and memory" data-phenom-scene="plane-2d" aria-labelledby="title-19">
+      <h2 id="title-19">The 2D plane of agent tools and memory.</h2>
+      <svg class="ph-scene" id="ph-plane-2d" viewBox="0 0 1132 438" role="img" aria-label="2D orthogonal coordinate plane: horizontal axis links Epistemic and Pragmatic Action via Tool Use; vertical axis links Internal and External Cognitive Cores via Memory Save and Update"></svg>
+      <p class="plate-caption">Tool use bridges epistemic and pragmatic action; memory save &amp; update sustain reliable coupling.</p>
+      <aside class="speaker-notes">第一部分小结（二维认知坐标系）：把 Kirsh &amp; Maglio 的功能横轴（认识性探索 ↔ 实践性执行）与 Clark &amp; Chalmers 的核心纵轴（生物内部认知核心 ↔ 外部延展认知核心）正交展开——工具调用与空间界面（Tool Use）在横轴上贯通了认识性探针与实践性落子；而记忆的筛选保存（预测误差 / Surprise 更新）与赫布联想召回则在纵轴上把内外两座认知核心锻造成可靠耦合（Reliable Coupling）。</aside>
+    </section>
+
+    <!-- 20. PART I.3B: THE TWO CRACKS IN THE 2D COUPLING PLANE -->
+    <section class="slide archival phenom-slide" data-era="light" data-act="3" data-title="Where the 2D coupling plane fractures: two cracks" data-phenom-scene="two-cracks" aria-labelledby="title-20">
+      <h2 id="title-20">Where the 2D coupling plane fractures: two cracks.</h2>
+      <svg class="ph-scene" id="ph-two-cracks" viewBox="0 0 1132 438" role="img" aria-label="Left: Crack I, Automatic Endorsement locking Twin Otto's 51st Street AI flaw into shared state. Right: Crack II, Outsourcing Subjectivity across DeepSeek, Qwen, ChatGPT, Claude, and Gemini into smooth Das Glatte"></svg>
+      <p class="plate-caption">Efficiency scales on 2D axes — yet neither axis asks who authors meaning or bears doubt.</p>
+      <aside class="speaker-notes">二维耦合平面的两道裂痕：第一道裂痕是“自动默认背书（Automatic Endorsement）”——当流利生成的大模型替我们代笔，条件反射式的点击“Agree”会把孪生奥托的“51 街”错误直接锁入共享常驻状态；第二道裂痕是“外包主体性”——面对信息洪流责怪模型“不说人话”，在 DeepSeek → Qwen → ChatGPT → Claude → Gemini 之间轮番横跳乞求救赎（康德所谓不成熟状态与萨特的自欺），最终在平滑讨好的 AI（韩炳哲 Das Glatte）中彻底交出判断力。</aside>
+    </section>
+
+    <!-- 21. PART I.4: THE POSTMODERN THRESHOLD (ROSEMARY'S BABY) -->
+    <section class="slide archival phenom-slide" data-era="light" data-act="3" data-title="Where modernity ends and postmodernity descends" data-phenom-scene="rosemary" aria-labelledby="title-21">
+      <h2 id="title-21">Where modernity ends and postmodernity descends.</h2>
+      <svg class="ph-scene" id="ph-rosemary" viewBox="0 0 1132 438" role="img" aria-label="Left: Crisis of Modernity holding the knife of doubt in pain. Right: Postmodernity descending when Rosemary drops the knife and rocks the black bassinet under the coven's applause"></svg>
+      <p class="plate-caption">Modernity suffers in doubt; postmodernity begins the moment we lovingly cradle the alien simulacrum.</p>
+      <aside class="speaker-notes">波兰斯基《罗斯玛丽的婴儿》（1968）的哲学隐喻：海量信息冲击、替代焦虑与周遭狂热的“巫师集会”都只是后现代的引导仪式；只要人还握着怀疑之刃感到痛苦与眩晕，他仍处在“现代性危机”之中。唯有像片尾罗斯玛丽那样放下刀、走上前去，饱含母爱地摇晃黑色摇篮里自己并不理解的统计拟像（simulacrum）并引它为荣——就在主体性外包完成的这一刻，后现代才真正降临。</aside>
+    </section>
+
+    <!-- =====================================================================
+         PART II: MERLEAU-PONTY, HUSSERL & HUMAN–AGENT CO-WORK
+         ===================================================================== -->
+    <section class="slide archival cezanne-intro" data-era="light" data-act="4" data-title="Cézanne’s Doubt, 1945" data-cezanne-scene="intro" data-paper="../Cezanne%27s%20Doubt/Cezanne%27s%20Doubt.pdf" aria-labelledby="title-22">
+      <div class="intro-layout">
+        <svg class="cz-scene cz-intro-scene" id="cz-intro" viewBox="0 0 292 520" role="img" aria-label="Cézanne's studio easel with Mont Sainte-Victoire and still life emerging through hundredfold layered strokes"></svg>
+        <div class="intro-copy">
+          <span class="era-badge">PHENOMENOLOGY · 1945</span>
+          <h2 id="title-22"><em>Cézanne’s<br>Doubt</em></h2>
+          <p class="intro-statement">Maurice Merleau-Ponty</p>
+          <p class="intro-question">“One hundred working sessions for a still life — what we call his work was, for him, only an essay.”</p>
+        </div>
+      </div>
+      <aside class="speaker-notes">第二部分文献一：Merleau-Ponty, “Cézanne’s Doubt” (1945)。面对 1839 年照相机的冲击，塞尚没有交出观看主权，而是用一百次写生的“疑惑”拒绝一切现成套路，回到知觉与意义诞生的现场。</aside>
+    </section>
+
+    <section class="slide archival" data-era="light" data-act="4" data-title="Impressionism vs. Cézanne: atmosphere vs. solid weight" data-paper="../Cezanne%27s%20Doubt/Cezanne%27s%20Doubt.pdf#page=4" aria-labelledby="title-23">
+      <h2 id="title-23">Impressionism vs. Cézanne: atmosphere vs. solid weight.</h2>
+      <div class="painting-compare">
+        <figure class="painting-plate">
+          <div class="painting-kicker mono"><span>01 · IMPRESSIONISM · CLAUDE MONET</span><span class="painting-zoom-hint">ENLARGE ↗</span></div>
+          <button class="painting-frame" data-figure="assets/monet-impression-sunrise.jpg" data-caption="Claude Monet, Impression, Sunrise (1872, Musée Marmottan Monet) — Instantaneous atmospheric light dissolves local contour and inner weight." aria-label="Enlarge Claude Monet's Impression, Sunrise">
+            <img src="assets/monet-impression-sunrise.jpg" style="object-position: center 54%;" alt="Claude Monet's Impression, Sunrise (1872), where boats and harbor cranes dissolve into hazy orange and blue morning mist">
+          </button>
+          <figcaption class="painting-meta">
+            <p class="painting-work"><em>Impression, Sunrise</em> (1872)</p>
+            <p class="painting-contrast">7 prism colors capture fleeting light — yet submerge solid form into air.</p>
+          </figcaption>
+        </figure>
+        <figure class="painting-plate">
+          <div class="painting-kicker mono"><span>02 · CÉZANNE · RECOVERING GRAVITY</span><span class="painting-zoom-hint">ENLARGE ↗</span></div>
+          <button class="painting-frame" data-figure="assets/cezanne-mont-sainte-victoire.jpg" data-caption="Paul Cézanne, Mont Sainte-Victoire with Large Pine (c. 1887, The Courtauld) — Warm earths and cool blues rebuild geological density and solid weight from within." aria-label="Enlarge Paul Cézanne's Mont Sainte-Victoire with Large Pine">
+            <img src="assets/cezanne-mont-sainte-victoire.jpg" style="object-position: center 46%;" alt="Paul Cézanne's Mont Sainte-Victoire with Large Pine (c. 1887), constructed with solid faceted planes of warm ochre, green, and slate blue">
+          </button>
+          <figcaption class="painting-meta">
+            <p class="painting-work"><em>Mont Sainte-Victoire with Large Pine</em> (c. 1887)</p>
+            <p class="painting-contrast">18 colors (earths, ochres, blacks) rebuild inner weight behind the atmosphere.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="plate-caption">“To make of Impressionism something solid, like the art of the museums.” — Cézanne</p>
+      <aside class="speaker-notes">Merleau-Ponty, “Cézanne’s Doubt” PDF pp. 3–5：印象派（左：莫奈《日出·印象》，1872）试图捕捉光线与大气冲击视网膜的瞬时印象，只用光谱七色作画，结果“淹没了物体，使物体消失在大气之中”，丧失了内在重量与坚实轮廓；塞尚（右：《大松树与圣维克多山》，约 1887）则恢复包含赭石、土色与黑色在内的十八种颜色，通过冷暖色块的渐变调制（modulation）“在大气背后重新找回坚实的物体”——既有光气流动，又有岩石般从内部生长出来的密度与重力。</aside>
+    </section>
+
+    <section class="slide archival cezanne-slide" data-era="light" data-act="4" data-title="Lived perspective, not camera geometry" data-cezanne-scene="perspective" data-paper="../Cezanne%27s%20Doubt/Cezanne%27s%20Doubt.pdf#page=6" aria-labelledby="title-24">
+      <h2 id="title-24">Lived perspective, not camera geometry.</h2>
+      <svg class="cz-scene" id="cz-perspective" viewBox="0 0 1132 438" role="img" aria-label="Left: rigid single-outline geometric perspective. Right: Cézanne's lived perception with swelling saucer ends, shifted dado line, and multiple vibrating contours"></svg>
+      <p class="cz-thought">Multiple contours let the glance rebound — capturing matter as it takes on form.</p>
+      <aside class="speaker-notes">几何透视与相机用单线铁丝框死标本；塞尚的活生生透视（lived perspective）保留碟子两端的微鼓、错开的护墙板与多重颤动的轮廓线，让深度与重量在目光往返中涌现。</aside>
+    </section>
+
+    <section class="slide archival cezanne-slide" data-era="light" data-act="4" data-title="Germinating with the motif" data-cezanne-scene="motif" data-paper="../Cezanne%27s%20Doubt/Cezanne%27s%20Doubt.pdf#page=9" aria-labelledby="title-25">
+      <h2 id="title-25">Germinating with the motif.</h2>
+      <svg class="cz-scene" id="cz-motif" viewBox="0 0 1132 438" role="img" aria-label="Mont Sainte-Victoire emerging from geological strata through simultaneous monochrome brushwork across the entire canvas"></svg>
+      <p class="cz-thought">“The landscape thinks itself in me, and I am its consciousness.”</p>
+      <aside class="speaker-notes">塞尚先洞察圣维克多山的地质骨架，再让全画布色块同时推进，与母题共同萌发（germinating with the countryside）：“风景在我之中思考它自己，我是它的意识。”</aside>
+    </section>
+
+    <section class="slide archival cezanne-slide" data-era="light" data-act="4" data-title="Conception cannot precede execution" data-cezanne-scene="expression" data-paper="../Cezanne%27s%20Doubt/Cezanne%27s%20Doubt.pdf#page=11" aria-labelledby="title-26">
+      <h2 id="title-26">“Conception” cannot precede “execution.”</h2>
+      <svg class="cz-scene" id="cz-expression" viewBox="0 0 1132 438" role="img" aria-label="A vague pre-verbal fever strikes the canvas; the visible work rebounds to clarify thought and awakens recognition in another viewer"></svg>
+      <p class="cz-thought">Before expression there is only a vague fever; we never see our ideas face to face.</p>
+      <aside class="speaker-notes">“构想”不可能先于“执行”：动笔前只有一团模糊热病（vague fever），唯有落笔成形并经他人目光印证，言说之词（parole parlante / the first word）才真正把新意义带入人类世界。</aside>
+    </section>
+
+    <!-- PART II.2: SANDRA ALEXANDER (2005) — BEYOND 'CÉZANNE'S DOUBT' -->
+    <section class="slide archival phenom-intro" data-era="light" data-act="5" data-title="Beyond ‘Cézanne’s Doubt’, 2005" data-phenom-scene="beyond-intro" data-paper="../Beyond%20Czanne%27s%20Doubt.pdf" aria-labelledby="title-27">
+      <div class="intro-layout">
+        <svg class="ph-scene ph-intro-scene" id="ph-beyond-intro" viewBox="0 0 292 520" role="img" aria-label="Embodied eye, reversible figure-eight chiasm, expressive canvas lens, and multi-contour emerging form"></svg>
+        <div class="intro-copy">
+          <span class="era-badge">VISUAL ART PRACTICE · 2005</span>
+          <h2 id="title-27"><em>Beyond<br>‘Cézanne’s<br>Doubt’</em></h2>
+          <p class="intro-statement">Sandra Alexander</p>
+          <p class="intro-question">How Cézanne’s early doubt matured into Merleau-Ponty’s “chiasm,” “flesh,” and seeing-with.</p>
+        </div>
+      </div>
+      <aside class="speaker-notes">第二部分文献二：Sandra Alexander, “Beyond ‘Cézanne’s Doubt’”, Journal of Visual Art Practice 4:2–3 (2005), 97–109。打通梅洛-庞蒂 1945 年早期名篇与生命最后阶段《眼与心》（1961）及《可见的与不可见的》（1964）的本体论跃迁，揭示塞尚如何孕育出“交织（chiasm）”、“世界之肉（flesh）”与“借着作品去观看”。</aside>
+    </section>
+
+    <section class="slide archival phenom-slide" data-era="light" data-act="5" data-title="Chiasm and reversibility: active and open" data-phenom-scene="chiasm" data-paper="../Beyond%20Czanne%27s%20Doubt.pdf" aria-labelledby="title-28">
+      <h2 id="title-28">Chiasm and reversibility: active and open.</h2>
+      <svg class="ph-scene" id="ph-chiasm" viewBox="0 0 1132 438" role="img" aria-label="Left: Cartesian high-altitude gaze imposing a rigid grid. Right: Late Merleau-Ponty's Chiasm and Flesh uniting active grasping and passive openness"></svg>
+      <p class="plate-caption">Neither dictating from above nor passively yielding — seer and visible intertwine in one Flesh.</p>
+      <aside class="speaker-notes">梅洛-庞蒂晚期《眼与心》与《可见的与不可见的》摒弃凌空俯瞰的思维（pensée de survol），提出交织（Chiasm）、世界之肉（Flesh）与可逆性（Reversibility）：真正的主体性是主动把握与敞开倾听的张力统一。</aside>
+    </section>
+
+    <section class="slide archival phenom-slide" data-era="light" data-act="5" data-title="Seeing according to, or with, the work" data-phenom-scene="seeing-with" data-paper="../Beyond%20Czanne%27s%20Doubt.pdf#page=9" aria-labelledby="title-29">
+      <h2 id="title-29">Seeing according to, or with, the work.</h2>
+      <svg class="ph-scene" id="ph-seeing-with" viewBox="0 0 1132 438" role="img" aria-label="Human eye seeing not merely at an external artifact as dead object, but through and according to it to disclose hidden structure"></svg>
+      <p class="plate-caption">“Rather than seeing it, I see according to, or with it.” — Merleau-Ponty, <em>Eye and Mind</em></p>
+      <aside class="speaker-notes">《眼与心》点睛之句：“与其说我在看这幅画，不如说我是依据它、或者借着它去观看（I see according to, or with it）。”在共思中，外部原型、图谱与代码不再是被盯视的死客体，而成为长在主体身上的新视觉器官。</aside>
+    </section>
+
+    <!-- PART II.3: ROI BAR (2020) — THE FORGOTTEN PHENOMENOLOGY -->
+    <section class="slide archival phenom-intro" data-era="light" data-act="5" data-title="The Forgotten Phenomenology, 2020" data-phenom-scene="forgotten-intro" data-paper="../The%20Forgotten%20Phenomenology%20Enactive%20Perception%20in%20the%20Eyes%20of%20Husserl%20and%20Merleau-Ponty.pdf" aria-labelledby="title-30">
+      <div class="intro-layout">
+        <svg class="ph-scene ph-intro-scene" id="ph-forgotten-intro" viewBox="0 0 292 520" role="img" aria-label="Vertical spire rising from 2D sensorimotor Umwelt through Husserlian Epoché brackets into the intersubjective crystal of Welt"></svg>
+        <div class="intro-copy">
+          <span class="era-badge">FRENCH PHILOSOPHY · 2020</span>
+          <h2 id="title-30"><em>The Forgotten<br>Phenomenology</em></h2>
+          <p class="intro-statement">Roi Bar</p>
+          <p class="intro-question">“A naturalized phenomenology is no longer phenomenology” — why sensorimotor coupling alone misses human meaning and truth.</p>
+        </div>
+      </div>
+      <aside class="speaker-notes">第二部分文献三：Roi Bar, “The Forgotten Phenomenology: ‘Enactive Perception’ in the Eyes of Husserl and Merleau-Ponty”, Journal of French and Francophone Philosophy 28:1 (2020), 53–72。清算当代生成认知学派对现象学的自然主义矮化，找回被遗忘的超越论纵轴：精神世界（Welt）、本质直观（Wesenschau）、开放交互主体性与规范性真理（Wahrheit）。</aside>
+    </section>
+
+    <section class="slide archival phenom-slide" data-era="light" data-act="5" data-title="From animal Umwelt to the vertical human Welt" data-phenom-scene="z-axis" data-paper="../The%20Forgotten%20Phenomenology%20Enactive%20Perception%20in%20the%20Eyes%20of%20Husserl%20and%20Merleau-Ponty.pdf" aria-labelledby="title-31">
+      <h2 id="title-31">From animal <em>Umwelt</em> to the vertical human <em>Welt</em>.</h2>
+      <svg class="ph-scene" id="ph-z-axis" viewBox="0 0 1132 438" role="img" aria-label="Horizontal 2D sensorimotor coupling floor of reactive Verhalten contrasted with vertical transcendental axis of Sinngebung, Wesenschau, and responsible Handeln"></svg>
+      <p class="plate-caption">Enactive 2D coupling stays reactive (<em>Verhalten</em>) without the vertical axis of meaning-giving (<em>Sinngebung</em>).</p>
+      <aside class="speaker-notes">若把心智还原为刺激与反应的二维感觉运动闭环，便犯下以局部代整体的提喻谬误：抹平了动物受缚于本能的“周遭环境（Umwelt / Verhalten）”与人类朝向普遍理念、本质直观（Wesenschau）及自由负责之“行动（Handeln）”的“世界（Welt）”之间的本体论鸿沟。</aside>
+    </section>
+
+    <section class="slide archival phenom-slide" data-era="light" data-act="5" data-title="Perspective shading and normative truth" data-phenom-scene="abschattung" data-paper="../The%20Forgotten%20Phenomenology%20Enactive%20Perception%20in%20the%20Eyes%20of%20Husserl%20and%20Merleau-Ponty.pdf#page=13" aria-labelledby="title-32">
+      <h2 id="title-32">Perspective shading and normative truth.</h2>
+      <svg class="ph-scene" id="ph-abschattung" viewBox="0 0 1132 438" role="img" aria-label="Left: solitary perspective Abschattung yielding fallible doxa. Right: open intersubjectivity and collective recurrent verification sustaining Wahrheit"></svg>
+      <p class="plate-caption">Perception yields local <em>doxa</em>; truth (<em>Wahrheit</em>) lives in “the memory of the community of thinkers.”</p>
+      <aside class="speaker-notes">胡塞尔的侧显（Abschattung）与开放交互主体性：任何单一主体或单一上下文永远只能看见对象的一个侧面（局部意见 doxa），且随时面临幻觉风险；真正的规范性真理（Wahrheit）必须经由独立他者视角的交叉印证与可重复复核，沉淀在“思想者共同体的记忆”之中。</aside>
+    </section>
+
+    <!-- 33. PART II.4: CONCISE TEXT-ONLY SUMMARY OF HUMAN-AGENT CO-WORK ARCHITECTURE -->
+    <section class="slide intertitle typo-plate" data-era="dark" data-act="6" data-title="Human–Agent Co-Work · Paths to Modernity" aria-labelledby="title-33">
+      <span class="typo-kicker mono">II · HUMAN–AGENT CO-WORK · 缔造现代 (PATHS TO MODERNITY)</span>
+      <h2 id="title-33">Four enduring commitments beyond transient tools.</h2>
+      <div class="typo-divider" aria-hidden="true"></div>
+      <ul class="typo-lines">
+        <li><span class="num">01</span><span><strong>Seeing-With &amp; Living Qualities:</strong> Guard scarce human attention; dissolve premature outlines through reversible probes we <em>see according to</em> — honoring holistic <em>Qualities</em> alongside metrics.</span></li>
+        <li><span class="num">02</span><span><strong>Sovereign <em>Handeln</em> &amp; Knowledge Debt:</strong> Keep <code>Authorization ⊥ Understanding ⊥ Evidence</code>; replace reflexive <em>“Agree”</em> with explicit triage and revocable <em>Knowledge Debt</em>.</span></li>
+        <li><span class="num">03</span><span><strong>First Word &amp; Community Memory:</strong> Couple evolving <em>Intent</em> (<em>parole parlante</em>) with auditable standing norms, preventing both amnesia and dogma.</span></li>
+        <li><span class="num">04</span><span><strong>Overcoming <em>Abschattung</em>:</strong> Pair reproducible formal receipts with independent <em>other eyes</em> across a context firewall.</span></li>
+      </ul>
+      <p class="typo-coda">Software scaffolds will evolve; the defense of human authorship and understanding remains.</p>
+      <aside class="speaker-notes">第二部分简明收束（纯文字幕卡）：具体软件脚手架终会随技术演进而老去，但“缔造现代”在三维认知坐标系上确立了四个超越一时工具的常驻支点：一是以可逆探针实现“借之以看”并守护不可量化的体验品质；二是以授权⊥理解⊥证据的正交纪律与显式知识债捍卫自由行动（Handeln）；三是让未定型的首创言说与可审计的共同体规范螺旋共进；四是以确定性回执加跨上下文他者视角克服侧显盲区。</aside>
+    </section>
+
+    <!-- =====================================================================
+         PART III: PHENOMENOLOGICAL CRITIQUE OF AI THEORETICAL "PROOFS" & CODA
+         ===================================================================== -->
+    <section class="slide archival phenom-slide" data-era="light" data-act="7" data-title="AI proofs: certified fact vs. living thought" data-phenom-scene="proof-wall" aria-labelledby="title-34">
+      <h2 id="title-34">AI “proofs”: certified fact vs. living thought.</h2>
+      <svg class="ph-scene" id="ph-proof-wall" viewBox="0 0 1132 438" role="img" aria-label="Left: opaque 100,000-line certified algebraic wall blocking human vision. Right: transparent structural arch disclosing why the theorem must hold"></svg>
+      <p class="plate-caption">A verified black-box derivation gives us <em>that it holds</em> — never the essence of <em>why it must hold</em>.</p>
+      <aside class="speaker-notes">第三部分：反思 OpenAI 与 Anthropic 的 AI 辅助“理论证明”。10 万行通过形式化核验的暴力代数展开给出的是“已被核实的事实（certified fact）”，如同一堵密不透风的符号高墙；而真正的理论推进（如黎曼曲面或诺特定理）是一座让人得以“借着它看穿结构必然性”的透明拱券（Wesenschau）。</aside>
+    </section>
+
+    <section class="slide archival phenom-slide" data-era="light" data-act="7" data-title="Beyond extrapolation: re-founding the space" data-phenom-scene="space-fold" aria-labelledby="title-35">
+      <h2 id="title-35">Beyond extrapolation: re-founding the space.</h2>
+      <svg class="ph-scene" id="ph-space-fold" viewBox="0 0 1132 438" role="img" aria-label="Left: AI scaling from 3rd to 30th order inside a fixed coordinate grid. Right: Galois, Grothendieck, and Einstein folding the space itself"></svg>
+      <p class="plate-caption">Models push existing rules to 30th order; revolutions invent the manifold where calculation vanishes.</p>
+      <aside class="speaker-notes">即便大模型超越了简单插值与局部外推，它所做的仍是在既定公理网格（parole parlée）中把展开推到第 30 阶；而伽罗瓦发明群论、格罗滕迪克重铸概形、爱因斯坦弯曲时空，则是折叠并重建问题空间本身——让原本需要十万行硬算的难题在新范畴中自然消解。</aside>
+    </section>
+
+    <section class="slide archival phenom-slide" data-era="light" data-act="7" data-title="Technisierung and civilizational knowledge debt" data-phenom-scene="technisierung" aria-labelledby="title-36">
+      <h2 id="title-36"><em>Technisierung</em> and civilizational knowledge debt.</h2>
+      <svg class="ph-scene" id="ph-technisierung" viewBox="0 0 1132 438" role="img" aria-label="Diverging trajectories: formal machine-verified Evidence climbing upward while human intuitive Understanding hollows out into Sinnentleerung"></svg>
+      <p class="plate-caption">Husserl’s 1936 warning radicalized: verified theorems multiply while human intuition hollows out.</p>
+      <aside class="speaker-notes">胡塞尔《欧洲科学的危机》（1936）早年警示“技术化（Technisierung）”与“意义掏空（Sinnentleerung）”：当科学退化为忘记起源的形式符号操作，理性便陷入危机。AI 黑盒证明若未经人类重新消化便直接叠床架屋，将把个体知识债放大为整个人类科学共同体的“文明级知识债（Civilizational Knowledge Debt）”。</aside>
+    </section>
+
+    <section class="slide archival phenom-slide" data-era="light" data-act="7" data-title="How calculation rises into living thought" data-phenom-scene="probe" aria-labelledby="title-37">
+      <h2 id="title-37">How calculation rises into living thought.</h2>
+      <svg class="ph-scene" id="ph-probe" viewBox="0 0 1132 438" role="img" aria-label="Three stages: superhuman calculation reveals an anomalous cancellation; human vague fever asks why; the first word founds a new inheritable normative structure"></svg>
+      <p class="plate-caption">Superhuman algebra is the telescope; human questioning turns its anomaly into the first word.</p>
+      <aside class="speaker-notes">并非否定 AI 计算的价值：正如第谷的星表之于开普勒，AI 超人算力暴露出的“奇迹般抵消（anomalous cancellation）”是最锋利的认识性探针（Epistemic Probe）。当人类凝视这一反常并激起“这里一定藏着某种未知对称性”的模糊热病，进而说出重构概念的“第一句话”，机械演算便真正升华为人类思想。</aside>
+    </section>
+
+    <!-- 38. FINALE INTERTITLE CARD -->
+    <section class="slide intertitle finale-card" data-era="dark" data-act="8" data-title="去把握世界的意义吧，世界的意义正在诞生" aria-labelledby="title-38">
+      <div class="finale-ornament" aria-hidden="true">* * *</div>
+      <blockquote id="title-38">
+        <p class="finale-zh">“去把握世界的意义吧，<br>世界的意义正在诞生。”</p>
+        <p class="finale-en">“To seize the meaning of the world as that meaning comes into being.”</p>
+      </blockquote>
+      <p class="finale-cite mono">MAURICE MERLEAU-PONTY · BEYOND ‘CÉZANNE’S DOUBT’ · 缔造现代</p>
+      <aside class="speaker-notes">结语收束（引自 Sandra Alexander, Beyond ‘Cézanne’s Doubt’, PDF p. 7 引梅洛-庞蒂早期哲学总纲）：只要我们拒绝把主体性外包给平滑的统计拟像，握紧怀疑与立法的清醒，每一次与机器的共思都是回到意义创生的现场——去把握世界的意义吧，世界的意义正在诞生。</aside>
+    </section>
+
+    <nav class="deck-nav" aria-label="Slide navigation">
+      <button id="previous" aria-label="Previous slide">←</button>
+      <div id="slide-dots"></div>
+      <span id="page-number" class="mono" aria-live="polite">01 / 38</span>
+      <button id="next" aria-label="Next slide">→</button>
+      <button id="animation-toggle" aria-label="Pause animation" aria-pressed="false" title="Pause animation (P)" hidden>Ⅱ</button>
+      <button id="notes-toggle" aria-label="Toggle speaker notes" title="Speaker notes (N)">N</button>
+      <button id="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen (F)">⛶</button>
+    </nav>
+    <div class="progress-track" aria-hidden="true"><div id="progress"></div></div>
+    <aside id="notes-panel" hidden aria-label="Speaker notes">
+      <div class="mono">SPEAKER NOTES <button id="notes-close" aria-label="Close notes">×</button></div>
+      <p id="notes-content"></p>
+      <a id="paper-link" href="../onDistinguishing/On%20Distinguishing%20Epistemic%20from%20Pragmatic%20Action.pdf" target="_blank" rel="noopener">Open paper ↗</a>
+    </aside>
+  </main>
+
+  <dialog id="figure-dialog">
+    <button id="figure-close" aria-label="Close enlarged figure">×</button>
+    <img id="figure-image" alt="">
+    <p id="figure-caption"></p>
+  </dialog>
+</body>
+</html>

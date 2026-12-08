@@ -26,8 +26,14 @@ Without a dedicated synthesis chronicle, a project retains *what* rules and code
 ## Directory Layout & Source of Truth
 
 - **Editable Markdown Chronicles:** `_aiHumanInteract/syntheses/SYN-###.md`
-- **Generated Index View (never hand-edit):** `_aiHumanInteract/syntheses/structure/index.json` (`schema_version: "paths-to-modernity-synthesis-v1"`)
-- **Studio Reader & Canvas Constellation:** `_aiHumanInteract/studio/index.html` (`📚 阶段志` topbar drawer, per-node linked chronicle cards, `⌘K` search, and 1-click canvas constellation highlighting)
+- **Generated Views (never hand-edit):**
+  - `_aiHumanInteract/syntheses/structure/index.json` (`schema_version: "paths-to-modernity-synthesis-v1"`)
+  - `_aiHumanInteract/syntheses/structure/graph.md` (Mermaid timeline + Debt Reckoning summary table)
+  - `_aiHumanInteract/syntheses/structure/graph.canvas` (Obsidian JSON Canvas v1.0 embedding `SYN-###.md` file cards + *Sinnesgenesis* & *Debt Reckoning* satellite cards)
+- **Studio Canvas & Reader (`_aiHumanInteract/studio/index.html`):**
+  - **`0 · 三层总览` Stratum-0 Chronicle Frieze:** Top chronological frieze cards above the Epistemic layer; hovering or clicking illuminates golden-bronze cross-stratum constellation beams without cluttering the idle overview.
+  - **`6 · 阶段志展板` Dedicated Lens (shortcut `6`):** Full-size `496×456` Archival Dossier Plates directly rendering *Origin → Pivotal Shifts → Crystallized Conclusions → Debt Reckoning* on the pan/zoom canvas.
+  - **`📚 卷宗侧栏` Drawer & `⌘K` Search:** Side-by-side full Markdown reader from any lens.
 
 ---
 

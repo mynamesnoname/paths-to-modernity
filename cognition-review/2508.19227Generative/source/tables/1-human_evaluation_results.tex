@@ -1,0 +1,51 @@
+\begin{table*}[t]
+\centering
+\small
+\renewcommand\arraystretch{1.2}
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{l|c|cc|ccc|cc|c}
+\hline
+
+\hline
+
+\hline
+ 
+\hline
+\multirow{2}{*}{\textbf{Framework}} & \multirow{2}{*}{\textbf{Status}}
+& \multicolumn{2}{c|}{\textit{\textbf{Functional}}} 
+& \multicolumn{3}{c|}{\textit{\textbf{Interactive}}} 
+& \multicolumn{2}{c|}{\textit{\textbf{Emotional}}} 
+& \multirow{2}{*}{\textbf{Overall}} \\
+ & & QIC &TaskEff 
+& Usability & Learnability & IC 
+& ASA & IES 
+& \\
+\hline
+                \multirow{3}{*}{ConvUI (Claude 3.7) \textit{vs.} GenUI} & ConvUI & 11\% & 14\% & 13\% & 10\% & 9\% & 3\% & 6\% & 12\% \\
+                & Tie & 6\% & 5\% & 4\% & 6\% & 6\% & 8\% & 7\% & 4\% \\
+                \rowcolor[gray]{.9}
+                \cellcolor{white} &  GenUI & 83\% & 81\% & 83\% & 84\% & 85\% & 89\% & 87\% & 84\% \\
+\hline
+                \multirow{3}{*}{ConvUI (GPT-4o) \textit{vs.} GenUI} & ConvUI & 32\% & 41\% & 28\% & 35\% & 38\% & 13\% & 24\% & 30\%\\
+                & Tie & 11\% & 5\% & 7\% & 10\% & 8\% & 7\% & 6\% & 1\%\\
+                \rowcolor[gray]{.9}
+                \cellcolor{white} & GenUI & 57\% & 54\% & 65\% & 55\% & 54\% & 80\% & 70\% & 69\% \\
+\hline
+                \multirow{3}{*}{IUI \textit{vs.} GenUI} & IUI & 13\% & 17\% & 16\% & 14\% & 16\% & 20\% & 14\% & 17\% \\
+                & Tie & 18\% & 13\% & 18\% & 20\% & 15\% & 5\% & 15\% & 8\% \\
+                \rowcolor[gray]{.9}
+                \cellcolor{white} & GenUI & 69\% & 70\% & 66\% & 66\% & 69\% & 75\% & 71\% & 75\% \\
+
+\hline
+
+\hline
+
+\hline
+
+\hline
+\end{tabular}
+\caption{\textbf{Human Evaluation of UI Framework.} 
+Win, tie, and loss percentages of UI variants compared to our system (GenUI) across different perception dimensions: functional, interactive, and emotional.
+}
+\label{tab:main_human}
+\end{table*}
