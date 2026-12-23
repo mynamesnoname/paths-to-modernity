@@ -1,0 +1,31 @@
+{
+  "lexical-guard": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./hook_adapter.py --glossary ./glossary.md --index ./corpus_index.json",
+        "timeout": 5
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hook_adapter.py --glossary ./glossary.md --index ./corpus_index.json --autofix",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./hook_adapter.py --glossary ./glossary.md --index ./corpus_index.json",
+        "timeout": 5
+      }
+    ]
+  }
+}

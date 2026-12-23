@@ -1,0 +1,65 @@
+{
+  "ptm-lexical-guard": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ../../experiments/lexical-guard/hook_adapter.py --glossary ../../glossary.md --index ../../experiments/lexical-guard/corpus_index.json",
+        "timeout": 5
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ../../experiments/lexical-guard/hook_adapter.py --glossary ../../glossary.md --index ../../experiments/lexical-guard/corpus_index.json --autofix",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ../../experiments/lexical-guard/hook_adapter.py --glossary ../../glossary.md --index ../../experiments/lexical-guard/corpus_index.json",
+        "timeout": 5
+      }
+    ]
+  },
+  "ptm-result-grounding": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "run_command|read_file|view_file|ptm_.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./grounding_hook_adapter.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./grounding_hook_adapter.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./grounding_hook_adapter.py",
+        "timeout": 5
+      }
+    ]
+  }
+}
